@@ -1,11 +1,21 @@
 {
-  "MODEL_PRIMARY_REGION": "Vaud",
+  "MODEL_PRIMARY_REGION": "Schwyz",
   "SECTORS_TO_RUN": {
     "climate": ["climate"],
     "lifestyles": ["climate", "lifestyles"],
     "transport": ["lifestyles", "transport"],
     "buildings": ["climate", "lifestyles", "transport", "buildings"],
-    "energy": ["climate", "lifestyles", "transport", "buildings", "energy"]
+    "industry": ["climate", "lifestyles", "transport", "buildings", "industry"],
+    "agriculture": ["climate", "lifestyles", "transport", "buildings", "industry", "agriculture"],
+    "energy": [
+      "climate",
+      "lifestyles",
+      "transport",
+      "buildings",
+      "industry",
+      "agriculture",
+      "energy"
+    ]
   },
   "AVAILABLE_REGIONS": ["Vaud", "Switzerland", "Fribourg", "Schwyz", "EU27"]
 }
