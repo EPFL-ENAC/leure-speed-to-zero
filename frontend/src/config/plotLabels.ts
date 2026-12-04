@@ -7458,6 +7458,26 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Bahn',
     frFR: 'Ferroviaire',
   },
+  'tra_passenger_technology-share_new_LDV_BEV': {
+    enUS: 'Electric Cars',
+    deDE: 'Elektrofahrzeuge',
+    frFR: 'Voitures électriques',
+  },
+  'tra_passenger_technology-share_new_LDV_PHEV-gasoline': {
+    enUS: 'Plug-in Hybrid Gasoline Cars',
+    deDE: 'Plug-in-Hybrid-Benzinfahrzeuge',
+    frFR: 'Voitures hybrides rechargeables à essence',
+  },
+  'tra_passenger_technology-share_new_aviation_BEV': {
+    enUS: 'Electric Aircraft',
+    deDE: 'Elektroflugzeuge',
+    frFR: 'Avions électriques',
+  },
+  'tra_passenger_technology-share_new_aviation_H2': {
+    enUS: 'Hydrogen Aircraft',
+    deDE: 'Wasserstoffflugzeuge',
+    frFR: 'Avions à hydrogène',
+  },
   'tra_passenger_veh-efficiency_new_LDV_BEV': {
     enUS: 'Electric Cars',
     deDE: 'Elektrofahrzeuge',
