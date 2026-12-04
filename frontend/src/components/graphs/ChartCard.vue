@@ -238,13 +238,13 @@ const chartOption = computed(() => {
           xAxis: new Date(1990, 0, 1).getTime(), // January 1st, 1990
         },
         {
-          xAxis: new Date(2024, 0, 1).getTime(), // January 1st, 2024
+          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
         },
       ],
       [
         {
           name: t('forecast'),
-          xAxis: new Date(2024, 0, 1).getTime(), // January 1st, 2024
+          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
         },
         {
           xAxis: new Date(maxYear, 11, 31).getTime(), // December 31st of max year
@@ -253,7 +253,7 @@ const chartOption = computed(() => {
     ],
   };
 
-  // Create mark area configuration for the transition period (2023-2025)
+  // Create mark area configuration for the transition period (2025-2030)
   const transitionMarkArea = {
     silent: true,
     itemStyle: {
@@ -266,10 +266,10 @@ const chartOption = computed(() => {
     data: [
       [
         {
-          xAxis: new Date(2023, 0, 1).getTime(),
+          xAxis: new Date(2025, 0, 1).getTime(),
         },
         {
-          xAxis: new Date(2025, 0, 1).getTime(),
+          xAxis: new Date(2030, 0, 1).getTime(),
         },
       ],
     ],
