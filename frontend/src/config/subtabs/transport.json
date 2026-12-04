@@ -142,7 +142,31 @@
         "deDE": "Flotte"
       },
       "route": "fleet",
-      "charts": ["CarFleetPerTechnology"],
+      "toggle": {
+        "default": "by-mode",
+        "options": [
+          {
+            "value": "by-mode",
+            "label": {
+              "enUS": "By mode",
+              "frFR": "Par mode",
+              "deDE": "Nach Verkehrsträger"
+            }
+          },
+          {
+            "value": "by-fuel",
+            "label": {
+              "enUS": "By fuel",
+              "frFR": "Par carburant",
+              "deDE": "Nach Kraftstoff"
+            }
+          }
+        ],
+        "charts": {
+          "by-mode": ["FleetbyMode"],
+          "by-fuel": ["CarFleetPerTechnology"]
+        }
+      },
       "moreInfo": [
         "PassengerVehiclesFleet",
         "PassengerFleetOtherModes",
@@ -541,6 +565,41 @@
         }
       ]
     },
+    "FleetbyMode": {
+      "title": {
+        "enUS": "Number of vehicles in the fleet by mode",
+        "frFR": "Nombre de véhicules dans le parc par mode",
+        "deDE": "Anzahl der Fahrzeuge in der Flotte nach Verkehrsträger"
+      },
+      "unit": "Millions vehicles",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_vehicle-fleet_2W[millions]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV[millions]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_aviation[millions]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_bus[millions]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_metrotram[millions]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_rail[millions]",
+          "color": "#5470c6"
+        }
+      ]
+    },
     "PassengerDistancePerMode": {
       "title": {
         "enUS": "Passenger distance per mode",
@@ -776,39 +835,39 @@
       "type": "StackedArea",
       "outputs": [
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_ICE-gasoline[millions]",
+          "id": "tra_passenger_vehicle-fleet_ICE-gasoline[millions]",
           "color": "#fc8452"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_ICE-gas[millions]",
+          "id": "tra_passenger_vehicle-fleet_ICE-gas[millions]",
           "color": "#9a60b4"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_ICE-diesel[millions]",
+          "id": "tra_passenger_vehicle-fleet_ICE-diesel[millions]",
           "color": "#c4622f"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_PHEV-gasoline[millions]",
+          "id": "tra_passenger_vehicle-fleet_PHEV-gasoline[millions]",
           "color": "#fdb08f"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_PHEV-diesel[millions]",
+          "id": "tra_passenger_vehicle-fleet_PHEV-diesel[millions]",
           "color": "#dd9468"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_FCEV[millions]",
+          "id": "tra_passenger_vehicle-fleet_FCEV[millions]",
           "color": "#73c0de"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_LDV_BEV[millions]",
+          "id": "tra_passenger_vehicle-fleet_BEV[millions]",
           "color": "#5470c6"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_2W[millions]",
+          "id": "tra_passenger_vehicle-fleet_mt[millions]",
           "color": "#ea7ccc"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_bus[millions]",
+          "id": "tra_passenger_vehicle-fleet_CEV[millions]",
           "color": "#fac858"
         }
       ]

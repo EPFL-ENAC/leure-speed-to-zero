@@ -7513,6 +7513,11 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Plug-in-Hybrid-Benzinfahrzeuge',
     frFR: 'Voitures hybrides rechargeables à essence',
   },
+  'tra_passenger_vehicle-fleet_LDV[millions]': {
+    enUS: 'Cars',
+    deDE: 'wagen',
+    frFR: 'Voitures',
+  },
   'tra_passenger_vehicle-fleet_2W[millions]': {
     enUS: 'Motorbikes',
     deDE: 'Motorräder',
