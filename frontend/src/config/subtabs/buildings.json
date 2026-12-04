@@ -69,7 +69,7 @@
       },
       "moreInfo": {
         "fuel": ["SHGHGEmissionsPerBuildingType", "GHGEmissionshotwaterPerCarrier"],
-        "enduse": []
+        "enduse": ["GHGEmissionsResPerEndUse"]
       }
     },
     {
@@ -94,6 +94,7 @@
       },
       "moreInfo": {
         "fuel": [
+          "EnergyDemandResPerEndUse",
           "EnergyDemandResPerFuel",
           "EnergyDemandNonResPerFuel",
           "EnergyDemandPerCarrier",
@@ -101,7 +102,13 @@
           "HotWaterRes",
           "NonResByFuel"
         ],
-        "enduse": ["AppliancesLightRes", "NonResByType", "SHEnergyDemandPerBuildingType"]
+        "enduse": [
+          "EnergyDemandResPerEndUse",
+          "EnergyDemandResPerFuel",
+          "AppliancesLightRes",
+          "NonResByType",
+          "SHEnergyDemandPerBuildingType"
+        ]
       }
     },
     {
@@ -190,6 +197,19 @@
         "bld_CO2-emissions_residential_hot-water[Mt]",
         "bld_CO2-emissions_services_heating[Mt]",
         "bld_CO2-emissions_services_hot-water[Mt]"
+      ]
+    },
+    "GHGEmissionsResPerEndUse": {
+      "title": {
+        "enUS": "Territorial CO₂ emissions of residential buildings, by end-use",
+        "frFR": "Émissions territoriales de CO₂ des bâtiments résidentiels, par usage",
+        "deDE": "Territoriale CO₂-Emissionen der Wohngebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        { "id": "bld_CO2-emissions_residential_heating[Mt]", "color": "#ee6666" },
+        { "id": "bld_CO2-emissions_residential_hot-water[Mt]", "color": "#fc8452" }
       ]
     },
     "GHGEmissionsheatingPerCarrier": {
@@ -307,6 +327,21 @@
         { "id": "bld_energy-demand_ambient-heat[TWh]", "color": "#c3e3b3" },
         { "id": "bld_energy-demand_other-tech[TWh]", "color": "#ea7ccc" },
         { "id": "bld_energy-demand_solar[TWh]", "color": "#fac858" }
+      ]
+    },
+    "EnergyDemandResPerEndUse": {
+      "title": {
+        "enUS": "Final energy demand of residential buildings, by end-use",
+        "frFR": "Demande d’énergie finale des bâtiments résidentiels, par usage",
+        "deDE": "Endenergiebedarf der Wohngebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_residential_space-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_residential_hot-water[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_residential_appliances[TWh]", "color": "#fac858" },
+        { "id": "bld_energy-demand_residential_lighting[TWh]", "color": "#fde4a6" }
       ]
     },
     "EnergyDemandResPerFuel": {
