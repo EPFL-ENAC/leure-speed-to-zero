@@ -4,18 +4,8 @@
     "climate": ["climate"],
     "lifestyles": ["climate", "lifestyles"],
     "transport": ["lifestyles", "transport"],
-    "buildings": ["climate", "lifestyles", "transport", "buildings"],
-    "industry": ["climate", "lifestyles", "transport", "buildings", "industry"],
-    "agriculture": ["climate", "lifestyles", "transport", "buildings", "industry", "agriculture"],
-    "energy": [
-      "climate",
-      "lifestyles",
-      "transport",
-      "buildings",
-      "industry",
-      "agriculture",
-      "energy"
-    ]
+    "buildings": ["climate", "lifestyles", "buildings"],
+    "energy": ["lifestyles", "climate", "transport", "buildings", "energy"]
   },
   "AVAILABLE_REGIONS": ["Vaud", "Switzerland", "Fribourg", "Schwyz", "EU27"]
 }
