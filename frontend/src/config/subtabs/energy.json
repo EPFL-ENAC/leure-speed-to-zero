@@ -16,7 +16,7 @@
         "frFR": "Vue cantonale",
         "deDE": "Kantonale Übersicht"
       },
-      "charts": ["PowerCapacityByTechCantonal"],
+      "charts": ["PowerProductionByTechCantonal", "PowerCapacityByTechCantonal"],
       "route": "power-cantonal-overview"
     }
   ],
@@ -58,6 +58,24 @@
         { "id": "pow_capacity_Nuclear[GW]", "color": "#ea7ccc" },
         { "id": "pow_capacity_Gas[GW]", "color": "#9a60b4" },
         { "id": "pow_capacity_Oil[GW]", "color": "#fc8452" }
+      ]
+    },
+    "PowerProductionByTechCantonal": {
+      "title": {
+        "enUS": "Power production by technology at cantonal level",
+        "frFR": "Production d'électricité par technologie au niveau cantonal",
+        "deDE": "Stromerzeugung nach Technologie auf Kantonsebene"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        { "id": "pow_production-cantonal_Hydro[TWh]", "color": "#73c0de" },
+        { "id": "pow_production-cantonal_Waste[TWh]", "color": "#3ba272" },
+        { "id": "pow_production-cantonal_WindOn[TWh]", "color": "#91cc75" },
+        { "id": "pow_production-cantonal_PV-roof[TWh]", "color": "#fac858" },
+        { "id": "pow_production-cantonal_Nuclear[TWh]", "color": "#ea7ccc" },
+        { "id": "pow_production-cantonal_Gas[TWh]", "color": "#9a60b4" },
+        { "id": "pow_production-cantonal_Oil[TWh]", "color": "#fc8452" }
       ]
     },
     "PowerCapacityByTechCantonal": {

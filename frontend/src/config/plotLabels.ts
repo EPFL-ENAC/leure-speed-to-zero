@@ -6383,6 +6383,41 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Gaskraftwerk',
     frFR: 'Gaz',
   },
+  'pow_production-cantonal_PV-roof[TWh]': {
+    enUS: 'PV-roof',
+    deDE: 'PV-dach',
+    frFR: 'PV toiture',
+  },
+  'pow_production-cantonal_WindOn[TWh]': {
+    enUS: 'Wind-onshore',
+    deDE: 'Onshore-Windkraft',
+    frFR: 'Éolien terrestre',
+  },
+  'pow_production-cantonal_Nuclear[TWh]': {
+    enUS: 'Nuclear',
+    deDE: 'Kernenergie',
+    frFR: 'Nucléaire',
+  },
+  'pow_production-cantonal_Hydro[TWh]': {
+    enUS: 'Hydro',
+    deDE: 'Wasserkraft',
+    frFR: 'Hydraulique',
+  },
+  'pow_production-cantonal_Oil[TWh]': {
+    enUS: 'Oil',
+    deDE: 'Öl',
+    frFR: 'Pétrole',
+  },
+  'pow_production-cantonal_Waste[TWh]': {
+    enUS: 'Waste',
+    deDE: 'Abfall',
+    frFR: 'Déchets',
+  },
+  'pow_production-cantonal_Gas[TWh]': {
+    enUS: 'Gas',
+    deDE: 'Gaskraftwerk',
+    frFR: 'Gaz',
+  },
   'bld_energy-consumption[TWh]': {
     enUS: 'Buildings',
     deDE: 'Gebäude',
