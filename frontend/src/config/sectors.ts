@@ -143,6 +143,7 @@ export const sectors: Sector[] = [
       'lever_fwaste',
       'lever_climate-smart-crop',
       'lever_climate-smart-livestock',
+      'lever_ruminant-feed',
       'lever_bioenergy-capacity',
       'lever_food-net-import',
     ],
