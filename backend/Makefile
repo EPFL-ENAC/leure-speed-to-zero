@@ -32,12 +32,21 @@ cleanup:
 check-model:
 	@uv run --no-sync python -c "import transition_compass_model; print('Model source:', transition_compass_model.__file__)"
 
+LOCAL_MODEL = ../../transition-compass-model
+
 run:
 	@echo "Starting FastAPI development server..."
 	@echo "Open your browser at http://localhost:8000/docs"
 	@echo "Press Ctrl+C to stop the server"
+	@# Re-link the local model: any plain `uv run`/`uv sync` swaps it back to the PyPI version
+	@if [ -d "$(LOCAL_MODEL)" ]; then \
+		uv pip install --quiet --editable $(LOCAL_MODEL) --python .venv/bin/python; \
+	fi
 	@echo "Model source: $$(uv run --no-sync python -c 'import transition_compass_model; print(transition_compass_model.__file__)')"
-	uv run --no-sync uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+	@# Watch the local model too, so edits there restart the server
+	uv run --no-sync uvicorn src.main:app --reload --reload-dir . \
+		$$([ -d "$(LOCAL_MODEL)/transition_compass_model" ] && echo "--reload-dir $(LOCAL_MODEL)/transition_compass_model") \
+		--host 0.0.0.0 --port 8000
 	@echo "Backend server stopped."
 
 
