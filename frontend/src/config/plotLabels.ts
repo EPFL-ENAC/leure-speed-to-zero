@@ -2548,6 +2548,26 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Wärmepumpe COP, F-G',
     frFR: 'COP pompe à chaleur, F-G',
   },
+  'bld_heating-mix-fossil_multi-family-households_B': {
+    enUS: 'Fossil heating share, multi-family, A-B',
+    deDE: 'Anteil fossile Heizung, Mehrfamilienhaus, A-B',
+    frFR: 'Part chauffage fossile, immeuble, A-B',
+  },
+  'bld_heating-mix-fossil_multi-family-households_F': {
+    enUS: 'Fossil heating share, multi-family, F-G',
+    deDE: 'Anteil fossile Heizung, Mehrfamilienhaus, F-G',
+    frFR: 'Part chauffage fossile, immeuble, F-G',
+  },
+  'bld_heating-mix-fossil_single-family-households_B': {
+    enUS: 'Fossil heating share, single-family, A-B',
+    deDE: 'Anteil fossile Heizung, Einfamilienhaus, A-B',
+    frFR: 'Part chauffage fossile, maison individuelle, A-B',
+  },
+  'bld_heating-mix-fossil_single-family-households_F': {
+    enUS: 'Fossil heating share, single-family, F-G',
+    deDE: 'Anteil fossile Heizung, Einfamilienhaus, F-G',
+    frFR: 'Part chauffage fossile, maison individuelle, F-G',
+  },
   'bld_heating-mix_multi-family-households_B_district-heating': {
     enUS: 'mfh, A-B, district-heating',
     deDE: 'Mehrfamilienhaus, A-B, Fernwärme',
