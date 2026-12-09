@@ -21,7 +21,8 @@ dependencies = [
     "deepl",
     "pyomo==6.9.5",
     "highspy>=1.12.0",
-    "transition-compass-model>=0.1.0",
+    "transition-compass-model==0.2.0",
+    "tcaf-model==1.0.0",
 ]
 
 [dependency-groups]
@@ -40,3 +41,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

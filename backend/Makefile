@@ -1,5 +1,25 @@
 .PHONY: install install-local run up format lint test docker-build docker-run cleanup check-model
 
+# Per-checkout overrides. A wtx worktree exports these from .env.worktree; the
+# main checkout keeps the defaults. TCM_PATH must be absolute from a worktree:
+# the relative default only resolves from a checkout sitting next to the model
+# repo.
+BACKEND_PORT ?= 8000
+TCM_PATH ?= ../../transition-compass-model
+TCM_BRANCH ?=
+
+# Only a worktree paired with a model worktree (wtx go --with) watches the
+# model for reloads: with the shared main checkout, someone else's edit would
+# restart every backend on the machine. Naming any --reload-dir drops
+# uvicorn's default (the working directory), so src has to be listed too.
+# The package directory is found, not hardcoded: a model checkout holds
+# transition_compass_model or tcaf_model depending on the build.
+TCM_PKG_DIR = $(patsubst %/model/,%,$(dir $(firstword $(wildcard $(TCM_PATH)/*/model/__init__.py))))
+RELOAD_DIRS =
+ifneq ($(strip $(TCM_BRANCH)),)
+RELOAD_DIRS = --reload-dir src --reload-dir $(TCM_PKG_DIR)
+endif
+
 # Define Python version and name
 PYTHON_VERSION = 3.12
 NAME = backend-web-rest-api
@@ -14,39 +34,32 @@ install:
 install-local:
 	@echo "Installing backend dependencies (local mode - editable)..."
 	uv sync --frozen
-	@if [ -d "../../transition-compass-model" ]; then \
-		echo "Local model found, installing as editable..."; \
-		uv pip install --editable ../../transition-compass-model --python .venv/bin/python; \
+	@if [ -d "$(TCM_PATH)" ]; then \
+		echo "Local model found at $(TCM_PATH), installing as editable..."; \
+		uv pip install --editable $(TCM_PATH) --python .venv/bin/python; \
 	else \
-		echo "Local model not found at ../../transition-compass-model, using PyPI version"; \
+		echo "Local model not found at $(TCM_PATH), using PyPI version"; \
 	fi
 	@echo "Backend dependencies installed!"
 
 # Cleanup any lingering processes
+# Only this checkout's port: pkill by process name also killed the backends of
+# every other worktree on the machine.
 cleanup:
-	@echo "Cleaning up any lingering FastAPI processes..."
-	@pkill -f "uvicorn src.main:app" 2>/dev/null || true
-	@pkill -f "WatchFiles" 2>/dev/null || true
+	@echo "Freeing this checkout's backend port ($(BACKEND_PORT))..."
+	@fuser -k -n tcp $(BACKEND_PORT) 2>/dev/null || true
 	@echo "Cleanup complete!"
 
+# Prints the model the backend really imports, MODEL_PROFILE included.
 check-model:
-	@uv run --no-sync python -c "import transition_compass_model; print('Model source:', transition_compass_model.__file__)"
-
-LOCAL_MODEL = ../../transition-compass-model
+	@uv run --no-sync python -c "from src.utils.model_package import model_package; print('Model source:', model_package.__file__)"
 
 run:
 	@echo "Starting FastAPI development server..."
-	@echo "Open your browser at http://localhost:8000/docs"
+	@echo "Open your browser at http://localhost:$(BACKEND_PORT)/docs"
 	@echo "Press Ctrl+C to stop the server"
-	@# Re-link the local model: any plain `uv run`/`uv sync` swaps it back to the PyPI version
-	@if [ -d "$(LOCAL_MODEL)" ]; then \
-		uv pip install --quiet --editable $(LOCAL_MODEL) --python .venv/bin/python; \
-	fi
-	@echo "Model source: $$(uv run --no-sync python -c 'import transition_compass_model; print(transition_compass_model.__file__)')"
-	@# Watch the local model too, so edits there restart the server
-	uv run --no-sync uvicorn src.main:app --reload --reload-dir . \
-		$$([ -d "$(LOCAL_MODEL)/transition_compass_model" ] && echo "--reload-dir $(LOCAL_MODEL)/transition_compass_model") \
-		--host 0.0.0.0 --port 8000
+	@echo "Model source: $$(uv run --no-sync python -c 'from src.utils.model_package import model_package; print(model_package.__file__)')"
+	uv run --no-sync uvicorn src.main:app --reload $(RELOAD_DIRS) --host 0.0.0.0 --port $(BACKEND_PORT)
 	@echo "Backend server stopped."
 
 

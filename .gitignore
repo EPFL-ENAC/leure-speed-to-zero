@@ -6,6 +6,29 @@ npm-shrinkwrap.json
 *.pdf
 *.zip
 *.code-workspace
-CLAUDE.md
 .claude/*
 BACKLOG.md
+
+# wtx: per-worktree dev environment (wtx.toml). .claude/* above already covers
+# the rendered settings and the worktrees themselves, which live at
+# .claude/worktrees/<branch>.
+
+# Per-worktree ports and model checkout, written by wtx
+.env.worktree
+
+# Server pane output mirrored by wtx
+.wt-logs/
+
+# One-shot agent briefs and local brief drafts
+PROMPT.md
+PROMPT.sent.md
+.wt-prompts/
+
+# wtx: per-worktree files, local to one checkout
+.claude/settings.local.json
+.claude/agents/Explore.md
+.claude/rules/wtx.md
+.claude/worktrees/
+opencode.json
+
+data/
