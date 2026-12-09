@@ -433,9 +433,9 @@ export const levers: Lever[] = [
   {
     code: 'lever_freight_technology-share_new',
     title: {
-      enUS: 'Freight technology',
-      frFR: 'Technologie du fret',
-      deDE: 'Lastertechnik',
+      enUS: 'New freight tech',
+      frFR: 'Nouvelle technologie du fret',
+      deDE: 'Neue Lastertechnik',
     },
     group: {
       enUS: 'Transport',
@@ -448,9 +448,9 @@ export const levers: Lever[] = [
       deDE: 'Technik und Brennstoffe',
     },
     popupText: {
-      enUS: 'Freight technology share refers to the proportion of freight transport that utilizes advanced or alternative technologies, such as electric or hydrogen-powered vehicles, compared to traditional fossil fuel-powered vehicles. Increasing the share of advanced technologies in freight transport can help reduce greenhouse gas emissions and improve overall energy efficiency in the logistics sector.',
-      frFR: "La part technologique du fret se rapporte à la proportion de transport de fret utilisant des technologies avancées ou alternatives (véhicules électriques ou à hydrogène) par rapport aux véhicules traditionnels. L'augmentation peut aider à réduire les émissions de gaz à effet de serre.",
-      deDE: 'Der Technologieanteil bei Frachttransport bezieht sich auf den Anteil von Fahrzeugen mit fortschrittlichen oder alternativen Technologien (z.B. elektrisch oder wasserstoffbetrieben) im Vergleich zu konventionellen Fahrzeugen. Eine Steigerung kann zur Reduktion von Treibhausgasemissionen beitragen.',
+      enUS: 'New freight technology sets the technology mix of newly registered freight vehicles each year: the share of new trucks and vans that are electric, hydrogen-powered or other alternatives, compared to conventional fossil fuel vehicles. The fleet on the road changes more slowly, as older vehicles are gradually replaced. A higher share of alternative technologies in new vehicles reduces greenhouse gas emissions and improves energy efficiency in freight transport over time.',
+      frFR: "La nouvelle technologie du fret définit la répartition technologique des véhicules de fret nouvellement immatriculés chaque année : la part des nouveaux camions et utilitaires électriques, à hydrogène ou utilisant d'autres alternatives, par rapport aux véhicules fossiles conventionnels. Le parc en circulation évolue plus lentement, à mesure que les anciens véhicules sont remplacés. Une part plus élevée de technologies alternatives dans les véhicules neufs réduit progressivement les émissions de gaz à effet de serre.",
+      deDE: 'Die neue Lastertechnik legt den Technologiemix der jährlich neu zugelassenen Güterfahrzeuge fest: den Anteil neuer Lastwagen und Lieferwagen mit Elektro-, Wasserstoff- oder anderen alternativen Antrieben im Vergleich zu konventionellen fossilen Fahrzeugen. Der Fahrzeugbestand verändert sich langsamer, da ältere Fahrzeuge nach und nach ersetzt werden. Ein höherer Anteil alternativer Antriebe bei Neufahrzeugen senkt die Treibhausgasemissionen im Güterverkehr mit der Zeit.',
     },
     range: [1, 2, 3, 4],
     type: 'num',

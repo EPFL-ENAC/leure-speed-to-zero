@@ -7,7 +7,7 @@
         "frFR": "Vue nationale",
         "deDE": "Nationale Übersicht"
       },
-      "charts": ["PowerProductionByTech", "PowerCapacityByTech", "PowerDemand"],
+      "charts": ["PowerProductionByTech", "PowerCapacityByTech"],
       "route": "power-production-tech"
     },
     {
@@ -16,7 +16,7 @@
         "frFR": "Vue cantonale",
         "deDE": "Kantonale Übersicht"
       },
-      "charts": ["PowerProductionByTechCantonal", "PowerCapacityByTechCantonal"],
+      "charts": ["PowerProductionByTechCantonal", "PowerCapacityByTechCantonal", "PowerDemand"],
       "route": "power-cantonal-overview"
     }
   ],

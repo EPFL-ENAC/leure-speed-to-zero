@@ -7513,6 +7513,36 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Bahn',
     frFR: 'Ferroviaire',
   },
+  'tra_freight_technology-share_new_HDVH_BEV': {
+    enUS: 'Electric heavy trucks',
+    deDE: 'Elektrische schwere Lkw',
+    frFR: 'Camions lourds électriques',
+  },
+  'tra_freight_technology-share_new_HDVH_FCEV': {
+    enUS: 'Fuel cell (hydrogen) heavy trucks',
+    deDE: 'Brennstoffzellen-Lkw schwer (Wasserstoff)',
+    frFR: 'Camions lourds à pile à combustible (hydrogène)',
+  },
+  'tra_freight_technology-share_new_HDVM_BEV': {
+    enUS: 'Electric medium trucks',
+    deDE: 'Elektrische mittelschwere Lkw',
+    frFR: 'Camions moyens électriques',
+  },
+  'tra_freight_technology-share_new_HDVM_FCEV': {
+    enUS: 'Fuel cell (hydrogen) medium trucks',
+    deDE: 'Brennstoffzellen-Lkw mittelschwer (Wasserstoff)',
+    frFR: 'Camions moyens à pile à combustible (hydrogène)',
+  },
+  'tra_freight_technology-share_new_HDVL_BEV': {
+    enUS: 'Electric light trucks',
+    deDE: 'Elektrische leichte Lkw',
+    frFR: 'Camions légers électriques',
+  },
+  'tra_freight_technology-share_new_HDVL_FCEV': {
+    enUS: 'Fuel cell (hydrogen) light trucks',
+    deDE: 'Brennstoffzellen-Lkw leicht (Wasserstoff)',
+    frFR: 'Camions légers à pile à combustible (hydrogène)',
+  },
   'tra_passenger_technology-share_new_LDV_BEV': {
     enUS: 'Electric Cars',
     deDE: 'Elektrofahrzeuge',
@@ -7522,6 +7552,11 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'Plug-in Hybrid Gasoline Cars',
     deDE: 'Plug-in-Hybrid-Benzinfahrzeuge',
     frFR: 'Voitures hybrides rechargeables à essence',
+  },
+  'tra_passenger_technology-share_new_LDV_PHEV-diesel': {
+    enUS: 'Plug-in Hybrid Diesel Cars',
+    deDE: 'Plug-in-Hybrid-Dieselfahrzeuge',
+    frFR: 'Voitures hybrides rechargeables diesel',
   },
   'tra_passenger_technology-share_new_aviation_BEV': {
     enUS: 'Electric Aircraft',
