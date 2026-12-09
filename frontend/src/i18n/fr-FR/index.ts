@@ -120,7 +120,7 @@ export default {
   contactDesc:
     "Pour toute question, retour d'information ou opportunité de collaboration, veuillez nous contacter via le site web de la faculté ENAC de l'EPFL.",
   contactTestingNote:
-    "Cette version est publiée uniquement à des fins de test et d'évaluation. Les commentaires et avis des utilisateurs sont explicitement encouragés et contribueront au développement et à l'amélioration future avant la sortie officielle prévue pour la mi-2026.",
+    "Cette version est publiée uniquement à des fins de test et d'évaluation. Les commentaires et avis des utilisateurs sont explicitement encouragés et contribueront au développement et à l'amélioration future avant la sortie officielle.",
   contactEmailText:
     'Pour toute demande ou commentaire, veuillez contacter Dr. Gino Baudry (EPFL) à ',
   lastUpdated: 'Dernière mise à jour',
@@ -129,9 +129,8 @@ export default {
     subtitle: 'Calculateur interactif de neutralité carbone pour la Suisse',
     description:
       'Explorez les trajectoires vers la neutralité carbone en ajustant les leviers politiques et en visualisant leur impact sur différents secteurs.',
-    disclaimer:
-      "Ceci est une version de développement fournie uniquement à des fins de test et d'évaluation. La version officielle est prévue pour mi-2026.",
-    disclaimerShort: 'Version dev (test uniquement). Sortie officielle : mi-2026.',
+    disclaimer: 'Ceci est une version de développement.',
+    disclaimerShort: 'Version dev.',
     featureLevers: 'Ajustez les leviers pour modéliser les interventions',
     featureVisualize: "Visualisez les émissions et les métriques d'énergie",
     featureCompare: 'Comparez les scénarios entre secteurs',

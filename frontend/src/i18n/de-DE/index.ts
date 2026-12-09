@@ -120,7 +120,7 @@ export default {
   contactDesc:
     'Für Fragen, Feedback oder Kooperationsmöglichkeiten kontaktieren Sie uns bitte über die Website der EPFL ENAC-Fakultät.',
   contactTestingNote:
-    'Diese Version wird nur zu Test- und Evaluierungszwecken veröffentlicht. Feedback und Beiträge von Benutzern sind ausdrücklich erwünscht und tragen zur weiteren Entwicklung und Verfeinerung vor der offiziellen Veröffentlichung bei, die für Mitte 2026 geplant ist.',
+    'Diese Version wird nur zu Test- und Evaluierungszwecken veröffentlicht. Feedback und Beiträge von Benutzern sind ausdrücklich erwünscht und tragen zur weiteren Entwicklung und Verfeinerung vor der offiziellen Veröffentlichung bei.',
   contactEmailText:
     'Für Anfragen oder Feedback wenden Sie sich bitte an Dr. Gino Baudry (EPFL) unter ',
   lastUpdated: 'Zuletzt aktualisiert',
@@ -129,9 +129,8 @@ export default {
     subtitle: 'Interaktiver Klimaneutralitätsrechner für die Schweiz',
     description:
       'Erkunden Sie Wege zur Netto-Null-Emission, indem Sie politische Hebel anpassen und deren Auswirkungen auf verschiedene Sektoren visualisieren.',
-    disclaimer:
-      'Dies ist eine Entwicklungsversion, die nur zu Test- und Evaluierungszwecken bereitgestellt wird. Die offizielle Version ist für Mitte 2026 geplant.',
-    disclaimerShort: 'Entwicklungsversion (nur Test). Release: Mitte 2026.',
+    disclaimer: 'Dies ist eine Entwicklungsversion.',
+    disclaimerShort: 'Entwicklungsversion.',
     featureLevers: 'Passen Sie Hebel an, um Interventionen zu modellieren',
     featureVisualize: 'Visualisieren Sie Emissionen und Energiekennzahlen',
     featureCompare: 'Vergleichen Sie Szenarien über Sektoren hinweg',
