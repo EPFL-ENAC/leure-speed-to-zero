@@ -250,6 +250,8 @@ const chartOption = computed(() => {
     },
     xAxis: {
       type: 'time',
+      // extend past Jan 1 of the last year so ECharts draws its tick label (same as ChartCard)
+      max: new Date(Math.max(...chartData.value[0]!.years), 11, 31).getTime(),
       axisLabel: { color: '#6b7280' }, // --text-muted
     },
     yAxis: {
