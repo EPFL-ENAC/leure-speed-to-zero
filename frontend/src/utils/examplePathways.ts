@@ -66,7 +66,7 @@ export const ExamplePathways: PathWay[] = [
     },
   },
   {
-    title: 'Schwyz Climate Plan Goal',
+    title: 'Schwyz Climate Plan Goals',
     description:
       'Fossil-free heating, new passenger tech, solar and wind at level 4; all other levers at level 1.',
     values: {
