@@ -5,6 +5,7 @@
     "lifestyles": ["climate", "lifestyles"],
     "transport": ["lifestyles", "transport"],
     "buildings": ["climate", "lifestyles", "buildings"],
+    "agriculture": ["lifestyles", "buildings", "transport", "agriculture"],
     "energy": ["lifestyles", "climate", "transport", "buildings", "energy"]
   },
   "AVAILABLE_REGIONS": ["Vaud", "Switzerland", "Fribourg", "Schwyz", "EU27"]
