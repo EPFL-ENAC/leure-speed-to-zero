@@ -45,6 +45,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('src/pages/sectors/TransportTab.vue'),
       },
       {
+        path: 'aviation/:subtab?',
+        name: 'aviation',
+        component: () => import('src/pages/sectors/AviationTab.vue'),
+      },
+      {
         path: 'energy/:subtab?',
         name: 'energy',
         component: () => import('pages/EnergyTab.vue'),

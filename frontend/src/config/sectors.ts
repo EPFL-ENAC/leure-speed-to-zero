@@ -52,7 +52,6 @@ export const sectors: Sector[] = [
     },
     levers: [
       'lever_pkm',
-      'lever_passenger_aviation-pkm',
       'lever_passenger_modal-share',
       'lever_passenger_occupancy',
       'lever_passenger_utilization-rate',
@@ -65,6 +64,21 @@ export const sectors: Sector[] = [
       'lever_freight_utilization-rate',
       'lever_freight_vehicle-efficiency_new',
     ],
+  },
+  {
+    label: {
+      enUS: 'Aviation',
+      frFR: 'Aviation',
+      deDE: 'Luftverkehr',
+    },
+    value: 'aviation',
+    icon: 'flight',
+    description: {
+      enUS: "Explore residents' passenger air travel: demand, fuels, energy and emissions",
+      frFR: 'Explorez les voyages aériens des résidents : demande, carburants, énergie et émissions',
+      deDE: 'Erkunden Sie die Flugreisen der Einwohner: Nachfrage, Treibstoffe, Energie und Emissionen',
+    },
+    levers: ['lever_passenger_aviation-pkm'],
   },
   {
     label: {

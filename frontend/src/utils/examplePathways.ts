@@ -71,11 +71,11 @@ export const ExamplePathways: PathWay[] = [
   {
     title: 'Schwyz Climate Plan Goals',
     description:
-      'Fossil-free heating, new passenger tech, solar and wind at level 4; all other levers at level 1.',
+      'Fossil-free heating, solar and wind at level 4; new passenger car technology at level 3 (75% electric in 2030, 100% from 2035); all other levers at level 1.',
     values: {
       ...Object.fromEntries(levers.map((l) => [l.code, 1])),
       'lever_heating-technology-fuel': 4,
-      'lever_passenger_technology-share_new': 2,
+      'lever_passenger_technology-share_new': 3,
       'lever_pv-capacity': 4,
       'lever_onshore-wind-capacity': 4,
     },

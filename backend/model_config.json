@@ -1,10 +1,11 @@
 {
   "MODEL_PRIMARY_REGION": "Schwyz",
-  "SECTORS": ["overall", "buildings", "transport", "energy", "agriculture"],
+  "SECTORS": ["overall", "buildings", "transport", "aviation", "energy", "agriculture"],
   "SECTORS_TO_RUN": {
     "climate": ["climate"],
     "lifestyles": ["climate", "lifestyles"],
     "transport": ["lifestyles", "transport"],
+    "aviation": ["lifestyles", "transport"],
     "buildings": ["climate", "lifestyles", "buildings"],
     "agriculture": ["lifestyles", "buildings", "transport", "agriculture"],
     "energy": ["lifestyles", "climate", "transport", "buildings", "energy"]

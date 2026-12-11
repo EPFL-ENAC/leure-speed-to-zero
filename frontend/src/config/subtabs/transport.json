@@ -10,9 +10,9 @@
       "route": "emissions",
       "maximize": false,
       "info": {
-        "enUS": "Direct (scope 1) greenhouse gas emissions in 2050 from all passenger and freight transport, aviation included. Electricity-related emissions are attributed to the power sector, not to transport. Aviation is counted on a residency basis, covering the full round trip of residents' flights.",
-        "frFR": "Émissions directes (périmètre 1) de gaz à effet de serre en 2050 pour l'ensemble du transport de passagers et de marchandises, aviation comprise. Les émissions liées à l'électricité sont attribuées au secteur de l'énergie et non aux transports. L'aviation est comptabilisée sur une base de résidence, couvrant l'aller-retour complet des vols des résidents.",
-        "deDE": "Direkte Treibhausgasemissionen (Scope 1) im Jahr 2050 aus dem gesamten Personen- und Güterverkehr, einschliesslich Luftverkehr. Strombedingte Emissionen werden dem Energiesektor zugerechnet, nicht dem Verkehr. Der Luftverkehr wird nach dem Wohnsitzprinzip erfasst und umfasst den gesamten Hin- und Rückflug der Einwohner."
+        "enUS": "Direct (scope 1) greenhouse gas emissions in 2050 from passenger and freight transport. Passenger aviation is excluded and shown on the Aviation page; freight aviation is included. Electricity-related emissions are attributed to the power sector, not to transport.",
+        "frFR": "Émissions directes (périmètre 1) de gaz à effet de serre en 2050 pour le transport de passagers et de marchandises. L'aviation de passagers est exclue et présentée sur la page Aviation ; le fret aérien est inclus. Les émissions liées à l'électricité sont attribuées au secteur de l'énergie et non aux transports.",
+        "deDE": "Direkte Treibhausgasemissionen (Scope 1) im Jahr 2050 aus dem Personen- und Güterverkehr. Der Passagierluftverkehr ist ausgenommen und auf der Seite Luftverkehr dargestellt; die Luftfracht ist enthalten. Strombedingte Emissionen werden dem Energiesektor zugerechnet, nicht dem Verkehr."
       }
     },
     {
@@ -25,9 +25,9 @@
       "route": "energy",
       "maximize": false,
       "info": {
-        "enUS": "Total final energy demand in 2050 across all passenger and freight transport modes, aviation included, over all energy carriers.",
-        "frFR": "Demande d'énergie finale totale en 2050 pour tous les modes de transport de passagers et de marchandises, aviation comprise, tous vecteurs énergétiques confondus.",
-        "deDE": "Gesamter Endenergiebedarf im Jahr 2050 über alle Personen- und Güterverkehrsträger, einschliesslich Luftverkehr, über alle Energieträger."
+        "enUS": "Total final energy demand in 2050 across passenger and freight transport modes, over all energy carriers. Passenger aviation is excluded and shown on the Aviation page; freight aviation is included.",
+        "frFR": "Demande d'énergie finale totale en 2050 pour les modes de transport de passagers et de marchandises, tous vecteurs énergétiques confondus. L'aviation de passagers est exclue et présentée sur la page Aviation ; le fret aérien est inclus.",
+        "deDE": "Gesamter Endenergiebedarf im Jahr 2050 über die Personen- und Güterverkehrsträger, über alle Energieträger. Der Passagierluftverkehr ist ausgenommen und auf der Seite Luftverkehr dargestellt; die Luftfracht ist enthalten."
       }
     },
     {
@@ -83,10 +83,9 @@
         "by-mode": [
           "TransportGHGEmissionsPerMode",
           "PassengerGHGEmissionsPerMode",
-          "FreightGHGEmissionsPerMode",
-          "PassengerAviationEmissionsLocal"
+          "FreightGHGEmissionsPerMode"
         ],
-        "by-fuel": ["TransportGHGEmissionsPerFuel", "PassengerAviationEmissionsTech"]
+        "by-fuel": ["TransportGHGEmissionsPerFuel"]
       }
     },
     {
@@ -130,8 +129,7 @@
         "by-fuel": [
           "TransportEnergyDemandPerFuel",
           "PassengerEnergyDemandPerFuel",
-          "FreightEnergyDemandPerFuel",
-          "PassengerAviationEnergyDemandPerTech"
+          "FreightEnergyDemandPerFuel"
         ]
       }
     },
@@ -170,7 +168,6 @@
       "moreInfo": [
         "PassengerVehiclesFleet",
         "PassengerFleetOtherModes",
-        "PassengerAviationFleetSeats",
         "TrucksTechnologyShare",
         "PassengerDistancePerMode",
         "PassengerDistanceVkmPerMode"
@@ -187,10 +184,6 @@
       "unit": "Mt",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_emissions-CO2e-main-mode_aviation-passenger[Mt]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_emissions-CO2e-main-mode_aviation-freight[Mt]",
           "color": "#c3a0d2"
@@ -261,10 +254,6 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_energy-demand-main-mode_aviation-passenger[TWh]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_energy-demand-main-mode_aviation-freight[TWh]",
           "color": "#c3a0d2"
@@ -339,10 +328,6 @@
       "unit": "Mt",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_emissions-CO2e_passenger_aviation[Mt]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_emissions-CO2e_freight_aviation[Mt]",
           "color": "#c3a0d2"
@@ -433,10 +418,6 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_passenger_energy-demand-by-mode_aviation[TWh]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_freight_energy-demand-by-mode_aviation[TWh]",
           "color": "#c3a0d2"
@@ -583,10 +564,6 @@
           "color": "#ee6666"
         },
         {
-          "id": "tra_passenger_vehicle-fleet_aviation[millions]",
-          "color": "#9a60b4"
-        },
-        {
           "id": "tra_passenger_vehicle-fleet_bus[millions]",
           "color": "#fac858"
         },
@@ -609,10 +586,6 @@
       "unit": "Billion km",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_passenger_transport-demand-by-mode_aviation[Bpkm]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_passenger_transport-demand-by-mode_LDV[Bpkm]",
           "color": "#ee6666"
@@ -684,10 +657,6 @@
       "type": "StackedArea",
       "outputs": [
         {
-          "id": "tra_passenger_energy-demand-by-mode_aviation[TWh]",
-          "color": "#9a60b4"
-        },
-        {
           "id": "tra_passenger_energy-demand-by-mode_LDV[TWh]",
           "color": "#ee6666"
         },
@@ -756,75 +725,6 @@
         }
       ]
     },
-    "PassengerAviationEnergyDemandPerTech": {
-      "title": {
-        "enUS": "Passenger aviation energy demand per technology",
-        "frFR": "Demande énergétique aviation passagers par technologie",
-        "deDE": "Passagier-Luftverkehr-Energiebedarf nach Technologie"
-      },
-      "unit": "TWh",
-      "type": "StackedArea",
-      "outputs": [
-        {
-          "id": "tra_passenger_energy-demand_aviation_kerosene[TWh]",
-          "color": "#fdb08f"
-        },
-        {
-          "id": "tra_passenger_energy-demand_aviation_SAF[TWh]",
-          "color": "#a5d9bd"
-        },
-        {
-          "id": "tra_passenger_energy-demand_aviation_hydrogen[TWh]",
-          "color": "#73c0de"
-        },
-        {
-          "id": "tra_passenger_energy-demand_aviation_electricity[TWh]",
-          "color": "#5470c6"
-        }
-      ]
-    },
-    "PassengerAviationEmissionsTech": {
-      "title": {
-        "enUS": "Passenger aviation emissions per technology",
-        "frFR": "Émissions aviation passagers par technologie",
-        "deDE": "Passagier-Luftverkehr-Emissionen nach Technologie"
-      },
-      "unit": "Mt",
-      "type": "StackedArea",
-      "outputs": [
-        {
-          "id": "tra_passenger_emissions_aviation_kerosene_CO2[Mt]",
-          "color": "#fdb08f"
-        },
-        {
-          "id": "tra_passenger_emissions_aviation_SAF_CO2[Mt]",
-          "color": "#a5d9bd"
-        },
-        {
-          "id": "tra_passenger_emissions_aviation_H2_CO2[Mt]",
-          "color": "#73c0de"
-        }
-      ]
-    },
-    "PassengerAviationEmissionsLocal": {
-      "title": {
-        "enUS": "Passenger aviation emissions scope",
-        "frFR": "Périmètre émissions aviation passagers",
-        "deDE": "Passagier-Luftverkehr-Emissionsumfang"
-      },
-      "unit": "Mt",
-      "type": "Line",
-      "outputs": [
-        {
-          "id": "tra_passenger-emissions-total_aviation[Mt]",
-          "color": "#c3a0d2"
-        },
-        {
-          "id": "tra_passenger-emissions-local_aviation[Mt]",
-          "color": "#9a60b4"
-        }
-      ]
-    },
     "PassengerVehiclesFleet": {
       "title": {
         "enUS": "Passenger vehicle fleet",
@@ -888,21 +788,6 @@
         {
           "id": "tra_passenger_vehicle-fleet_rail[millions]",
           "color": "#5470c6"
-        }
-      ]
-    },
-    "PassengerAviationFleetSeats": {
-      "title": {
-        "enUS": "Passenger aviation fleet (seats)",
-        "frFR": "Flotte aviation passagers (sièges)",
-        "deDE": "Passagierflotte Luftfahrt (Sitzplätze)"
-      },
-      "unit": "Thousand seats",
-      "type": "StackedArea",
-      "outputs": [
-        {
-          "id": "tra_passenger_aviation-fleet-seats[thousands]",
-          "color": "#9a60b4"
         }
       ]
     },
@@ -1040,10 +925,6 @@
       "unit": "Mt",
       "type": "StackedArea",
       "outputs": [
-        {
-          "id": "tra_emissions-CO2e_passenger_aviation[Mt]",
-          "color": "#9a60b4"
-        },
         {
           "id": "tra_emissions-CO2e_passenger_LDV[Mt]",
           "color": "#ee6666"

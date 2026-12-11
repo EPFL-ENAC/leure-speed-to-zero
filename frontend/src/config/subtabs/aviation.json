@@ -1,0 +1,165 @@
+{
+  "kpis": [
+    {
+      "name": {
+        "enUS": "Passenger aviation emissions",
+        "frFR": "Émissions de l'aviation de passagers",
+        "deDE": "Emissionen Passagierluftverkehr"
+      },
+      "unit": "Mt CO₂eq",
+      "route": "emissions",
+      "maximize": false,
+      "info": {
+        "enUS": "Direct greenhouse gas emissions in 2050 from residents' passenger flights. Aviation is counted on a residency basis, covering the full round trip of residents' flights.",
+        "frFR": "Émissions directes de gaz à effet de serre en 2050 des vols de passagers des résidents. L'aviation est comptabilisée sur une base de résidence, couvrant l'aller-retour complet des vols des résidents.",
+        "deDE": "Direkte Treibhausgasemissionen im Jahr 2050 aus den Passagierflügen der Einwohner. Der Luftverkehr wird nach dem Wohnsitzprinzip erfasst und umfasst den gesamten Hin- und Rückflug der Einwohner."
+      }
+    },
+    {
+      "name": {
+        "enUS": "Passenger aviation energy demand",
+        "frFR": "Demande énergétique de l'aviation de passagers",
+        "deDE": "Energiebedarf Passagierluftverkehr"
+      },
+      "unit": "TWh",
+      "route": "energy",
+      "maximize": false,
+      "info": {
+        "enUS": "Final energy demand in 2050 of residents' passenger flights, over all fuels (kerosene, sustainable aviation fuels, hydrogen, electricity).",
+        "frFR": "Demande d'énergie finale en 2050 des vols de passagers des résidents, tous carburants confondus (kérosène, carburants d'aviation durables, hydrogène, électricité).",
+        "deDE": "Endenergiebedarf im Jahr 2050 der Passagierflüge der Einwohner, über alle Treibstoffe (Kerosin, nachhaltige Flugtreibstoffe, Wasserstoff, Strom)."
+      }
+    }
+  ],
+  "subtabs": [
+    {
+      "title": {
+        "enUS": "Emissions",
+        "frFR": "Émissions",
+        "deDE": "Emissionen"
+      },
+      "route": "emissions",
+      "charts": ["PassengerAviationEmissionsTech"],
+      "moreInfo": ["PassengerAviationEmissionsLocal"]
+    },
+    {
+      "title": {
+        "enUS": "Energy",
+        "frFR": "Énergie",
+        "deDE": "Energie"
+      },
+      "route": "energy",
+      "charts": ["PassengerAviationEnergyDemandPerTech"]
+    },
+    {
+      "title": {
+        "enUS": "Demand and fleet",
+        "frFR": "Demande et flotte",
+        "deDE": "Nachfrage und Flotte"
+      },
+      "route": "demand",
+      "charts": ["PassengerAviationDemand", "PassengerAviationFleetSeats"]
+    }
+  ],
+  "charts": {
+    "PassengerAviationEmissionsTech": {
+      "title": {
+        "enUS": "Passenger aviation emissions per technology",
+        "frFR": "Émissions aviation passagers par technologie",
+        "deDE": "Passagier-Luftverkehr-Emissionen nach Technologie"
+      },
+      "unit": "Mt",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_emissions_aviation_kerosene_CO2[Mt]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_passenger_emissions_aviation_SAF_CO2[Mt]",
+          "color": "#a5d9bd"
+        },
+        {
+          "id": "tra_passenger_emissions_aviation_H2_CO2[Mt]",
+          "color": "#73c0de"
+        }
+      ]
+    },
+    "PassengerAviationEmissionsLocal": {
+      "title": {
+        "enUS": "Passenger aviation emissions scope",
+        "frFR": "Périmètre émissions aviation passagers",
+        "deDE": "Passagier-Luftverkehr-Emissionsumfang"
+      },
+      "unit": "Mt",
+      "type": "Line",
+      "outputs": [
+        {
+          "id": "tra_passenger-emissions-total_aviation[Mt]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_passenger-emissions-local_aviation[Mt]",
+          "color": "#9a60b4"
+        }
+      ]
+    },
+    "PassengerAviationEnergyDemandPerTech": {
+      "title": {
+        "enUS": "Passenger aviation energy demand per technology",
+        "frFR": "Demande énergétique aviation passagers par technologie",
+        "deDE": "Passagier-Luftverkehr-Energiebedarf nach Technologie"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_energy-demand_aviation_kerosene[TWh]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_passenger_energy-demand_aviation_SAF[TWh]",
+          "color": "#a5d9bd"
+        },
+        {
+          "id": "tra_passenger_energy-demand_aviation_hydrogen[TWh]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_energy-demand_aviation_electricity[TWh]",
+          "color": "#5470c6"
+        }
+      ]
+    },
+    "PassengerAviationFleetSeats": {
+      "title": {
+        "enUS": "Passenger aviation fleet (seats)",
+        "frFR": "Flotte aviation passagers (sièges)",
+        "deDE": "Passagierflotte Luftfahrt (Sitzplätze)"
+      },
+      "unit": "Thousand seats",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_aviation-fleet-seats[thousands]",
+          "color": "#9a60b4"
+        }
+      ]
+    },
+    "PassengerAviationDemand": {
+      "title": {
+        "enUS": "Passenger aviation distance",
+        "frFR": "Distance aérienne des passagers",
+        "deDE": "Passagierdistanz Luftverkehr"
+      },
+      "unit": "Billion km",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_transport-demand-by-mode_aviation[Bpkm]",
+          "color": "#9a60b4"
+        }
+      ]
+    }
+  }
+}
