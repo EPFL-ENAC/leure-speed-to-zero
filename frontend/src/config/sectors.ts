@@ -35,9 +35,6 @@ export const sectors: Sector[] = [
       'lever_building-renovation-rate',
       'lever_heating-technology-fuel',
       'lever_heating-efficiency',
-      'lever_appliance-own',
-      'lever_appliance-use',
-      'lever_appliance-efficiency',
     ],
   },
   {
@@ -55,7 +52,6 @@ export const sectors: Sector[] = [
     },
     levers: [
       'lever_pkm',
-      'lever_passenger_aviation-pkm',
       'lever_passenger_modal-share',
       'lever_passenger_occupancy',
       'lever_passenger_utilization-rate',
@@ -71,6 +67,21 @@ export const sectors: Sector[] = [
   },
   {
     label: {
+      enUS: 'Aviation',
+      frFR: 'Aviation',
+      deDE: 'Luftverkehr',
+    },
+    value: 'aviation',
+    icon: 'flight',
+    description: {
+      enUS: "Explore residents' passenger air travel: demand, fuels, energy and emissions",
+      frFR: 'Explorez les voyages aériens des résidents : demande, carburants, énergie et émissions',
+      deDE: 'Erkunden Sie die Flugreisen der Einwohner: Nachfrage, Treibstoffe, Energie und Emissionen',
+    },
+    levers: ['lever_passenger_aviation-pkm'],
+  },
+  {
+    label: {
       enUS: 'Energy',
       frFR: 'Énergie',
       deDE: 'Energie',
@@ -82,27 +93,50 @@ export const sectors: Sector[] = [
       frFR: "Explorez la production, la distribution et les modèles de consommation d'énergie",
       deDE: 'Erkunden Sie Energieproduktion, -verteilung und -verbrauchsmuster',
     },
-    levers: [
-      'lever_pkm',
-      'lever_passenger_technology-share_new',
-      'lever_building-renovation-rate',
-      'lever_heating-technology-fuel',
-    ],
+    levers: ['lever_pv-capacity', 'lever_onshore-wind-capacity', 'lever_nuclear-capacity'],
   },
+  // {
+  //   label: {
+  //     enUS: 'Forestry',
+  //     frFR: 'Foresterie',
+  //     deDE: 'Forstwirtschaft',
+  //   },
+  //   value: 'forestry',
+  //   icon: 'forest',
+  //   description: {
+  //     enUS: 'Understand carbon sequestration potential and sustainable forest management',
+  //     frFR: 'Comprenez le potentiel de séquestration du carbone et la gestion durable des forêts',
+  //     deDE: 'Verstehen Sie das Kohlenstoffbindungspotenzial und nachhaltige Waldwirtschaft',
+  //   },
+  //   levers: ['lever_harvest-rate'],
+  // },
   {
     label: {
-      enUS: 'Forestry',
-      frFR: 'Foresterie',
-      deDE: 'Forstwirtschaft',
+      enUS: 'Industry',
+      frFR: 'Industrie',
+      deDE: 'Industrie',
     },
-    value: 'forestry',
-    icon: 'forest',
+    value: 'industry',
+    icon: 'factory',
     description: {
-      enUS: 'Understand carbon sequestration potential and sustainable forest management',
-      frFR: 'Comprenez le potentiel de séquestration du carbone et la gestion durable des forêts',
-      deDE: 'Verstehen Sie das Kohlenstoffbindungspotenzial und nachhaltige Waldwirtschaft',
+      enUS: 'Analyze industrial production, material efficiency, and emission reduction strategies',
+      frFR: "Analysez la production industrielle, l'efficacité matérielle et les stratégies de réduction des émissions",
+      deDE: 'Analysieren Sie die Industrieproduktion, Materialeffizienz und Emissionsreduktionsstrategien',
     },
-    levers: ['lever_harvest-rate'],
+    levers: [
+      'lever_material-switch',
+      'lever_material-efficiency',
+      'lever_technology-development',
+      'lever_cc',
+      'lever_technology-share',
+      'lever_material-net-import',
+      'lever_product-net-import',
+      'lever_energy-carrier-mix',
+      'lever_eol-waste-management',
+      'lever_eol-material-recovery',
+      'lever_paperpack',
+      'lever_product-substitution-rate',
+    ],
   },
   {
     label: {
@@ -117,18 +151,32 @@ export const sectors: Sector[] = [
       frFR: 'Explorez les pratiques agricoles durables et les stratégies de réduction des émissions',
       deDE: 'Erkunden Sie nachhaltige landwirtschaftliche Praktiken und Strategien zur Emissionsreduzierung',
     },
-    disabled: true,
     levers: [
       'lever_kcal-req',
       'lever_diet',
       'lever_fwaste',
       'lever_climate-smart-crop',
       'lever_climate-smart-livestock',
+      'lever_ruminant-feed',
       'lever_bioenergy-capacity',
-      'lever_alt-protein',
-      'lever_biomass-hierarchy',
+      'lever_food-net-import',
     ],
   },
+  // {
+  //   label: {
+  //     enUS: 'LCA',
+  //     frFR: 'ACV',
+  //     deDE: 'LCA',
+  //   },
+  //   value: 'lca',
+  //   icon: 'eco',
+  //   description: {
+  //     enUS: 'Life Cycle Assessment',
+  //     frFR: 'Analyse du Cycle de Vie',
+  //     deDE: 'Lebenszyklusanalyse',
+  //   },
+  //   levers: ['lever_footprint'],
+  // },
   {
     label: {
       enUS: 'Dietary habits',

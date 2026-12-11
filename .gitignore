@@ -7,6 +7,7 @@ npm-shrinkwrap.json
 *.zip
 *.code-workspace
 .claude/*
+BACKLOG.md
 
 # wtx: per-worktree dev environment (wtx.toml). .claude/* above already covers
 # the rendered settings and the worktrees themselves, which live at

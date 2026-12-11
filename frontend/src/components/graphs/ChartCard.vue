@@ -1,12 +1,15 @@
 <template>
-  <q-card class="chart-card col" flat>
+  <q-card class="chart-card col" :class="{ fill }" flat>
     <q-card-section class="chart-section">
+      <div class="chart-header">
+        <div class="chart-title">{{ translatedTitle }}</div>
+        <slot name="header-actions" />
+      </div>
       <div v-if="!chartData.length" class="chart-placeholder">
         <q-icon name="mdi-chart-line-variant" size="2rem" color="grey-5" />
         <p>{{ $t('noDataAvailable') }}</p>
       </div>
       <div v-else class="chart-visualization">
-        <div class="chart-title">{{ translatedTitle }}</div>
         <v-chart
           ref="chartRef"
           class="chart"
@@ -91,6 +94,8 @@ const props = defineProps<{
   modelData: SectorData;
   chartId?: string;
   sectorName?: string;
+  // Stretch to the parent's height instead of the fixed default (single chart per subtab)
+  fill?: boolean;
 }>();
 
 const chartRef = ref<ECharts>();
@@ -346,7 +351,7 @@ const chartOption = computed(() => {
       show: true,
       position: 'top',
       fontSize: 11,
-      color: '#666',
+      color: '#6b7280', // --text-muted
     },
 
     data: [
@@ -356,13 +361,13 @@ const chartOption = computed(() => {
           xAxis: new Date(1990, 0, 1).getTime(), // January 1st, 1990
         },
         {
-          xAxis: new Date(2024, 0, 1).getTime(), // January 1st, 2024
+          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
         },
       ],
       [
         {
           name: t('forecast'),
-          xAxis: new Date(2024, 0, 1).getTime(), // January 1st, 2024
+          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
         },
         {
           xAxis: new Date(maxYear, 11, 31).getTime(), // December 31st of max year
@@ -371,7 +376,7 @@ const chartOption = computed(() => {
     ],
   };
 
-  // Create mark area configuration for the transition period (2023-2025)
+  // Create mark area configuration for the transition period (2025-2030)
   const transitionMarkArea = {
     silent: true,
     itemStyle: {
@@ -384,10 +389,10 @@ const chartOption = computed(() => {
     data: [
       [
         {
-          xAxis: new Date(2023, 0, 1).getTime(),
+          xAxis: new Date(2025, 0, 1).getTime(),
         },
         {
-          xAxis: new Date(2025, 0, 1).getTime(),
+          xAxis: new Date(2030, 0, 1).getTime(),
         },
       ],
     ],
@@ -475,12 +480,13 @@ const chartOption = computed(() => {
       type: 'scroll',
       orient: 'none',
       bottom: 0,
+      textStyle: { fontSize: 13, color: '#4b5563' }, // --text-body
       height: '10%',
       data: legendData,
       selected: legendSelected.value,
     },
     grid: {
-      top: '15%',
+      top: 50,
       left: '5%',
       right: '5%',
       bottom: '13%',
@@ -489,6 +495,7 @@ const chartOption = computed(() => {
     xAxis: {
       type: 'time',
       z: -1,
+      axisLabel: { fontSize: 12, color: '#6b7280' }, // --text-muted
       // boundaryGap: false,
     },
     yAxis: {
@@ -496,8 +503,10 @@ const chartOption = computed(() => {
       name: props.chartConfig.unit,
       nameLocation: 'end',
       z: -1,
-      nameTextStyle: { padding: [0, 0, 0, 5] },
+      nameTextStyle: { padding: [0, 0, 0, 5], fontSize: 13, color: '#6b7280' },
       axisLabel: {
+        fontSize: 12,
+        color: '#6b7280',
         formatter: function (value: number) {
           // Use scientific notation for values larger than 10,000 or smaller than 0.001
           if (Math.abs(value) >= 10000 || (Math.abs(value) > 0 && Math.abs(value) < 0.001)) {
@@ -520,12 +529,29 @@ const chartOption = computed(() => {
   flex-direction: column;
 }
 
+.chart-card.fill {
+  height: 100%;
+}
+
 .chart-section {
   flex-grow: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding-top: 8px;
 }
 
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0 0.5rem 0.25rem;
+}
+
 .chart-placeholder {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -533,7 +559,7 @@ const chartOption = computed(() => {
   height: 100%;
   background-color: #f9f9f9;
   border-radius: 8px;
-  color: #999;
+  color: var(--text-subtle);
 
   p {
     margin-top: 8px;
@@ -542,22 +568,17 @@ const chartOption = computed(() => {
 }
 
 .chart-visualization {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
 .chart-title {
-  position: absolute;
-  color: #6a6a6a;
-  top: 0px;
-  left: 2rem;
-  font-size: 13px;
-  font-weight: bold;
-  white-space: wrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: calc(100% - 150px);
+  color: var(--text-strong);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .chart {

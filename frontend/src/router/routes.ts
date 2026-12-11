@@ -45,6 +45,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('src/pages/sectors/TransportTab.vue'),
       },
       {
+        path: 'aviation/:subtab?',
+        name: 'aviation',
+        component: () => import('src/pages/sectors/AviationTab.vue'),
+      },
+      {
         path: 'energy/:subtab?',
         name: 'energy',
         component: () => import('pages/EnergyTab.vue'),
@@ -53,6 +58,11 @@ const routes: RouteRecordRaw[] = [
         path: 'forestry/:subtab?',
         name: 'forestry',
         component: () => import('src/pages/sectors/ForestryTab.vue'),
+      },
+      {
+        path: 'industry/:subtab?',
+        name: 'industry',
+        component: () => import('src/pages/sectors/IndustryTab.vue'),
       },
       {
         path: 'agriculture/:subtab?',
@@ -88,6 +98,11 @@ const routes: RouteRecordRaw[] = [
         path: 'overall/:subtab?',
         name: 'overall',
         component: () => import('src/pages/sectors/OverallTab.vue'),
+      },
+      {
+        path: 'lca/:subtab?',
+        name: 'lca',
+        component: () => import('src/pages/sectors/LcaTab.vue'),
       },
     ],
   },

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [[package]]
@@ -853,7 +853,7 @@ requires-dist = [
     { name = "requests" },
     { name = "scipy", specifier = "==1.15.3" },
     { name = "tcaf-model", specifier = "==1.0.0" },
-    { name = "transition-compass-model", specifier = "==0.2.0" },
+    { name = "transition-compass-model", specifier = "==0.3.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1708,7 +1708,7 @@ wheels = [
 
 [[package]]
 name = "transition-compass-model"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "amplpy" },
@@ -1732,9 +1732,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/54/65/d0876ac5a6d10cac0deeed0bcee4519459995e62b79d4dcdab28b6877add/transition_compass_model-0.2.0.tar.gz", hash = "sha256:dcf5575f7975abb7d069c426b9b244067c68add4040a34dd0794db420636cf8a", size = 5011605, upload-time = "2026-09-24T09:16:37.371Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fc/df/5c41fc3e35399faee3048e23024eff918f04e3200825fe6fac526ef8042f/transition_compass_model-0.3.0.tar.gz", hash = "sha256:d3caebf505885bdd5ec0c85033084d4879d6b62c7a547e306f7c1a9893323207", size = 14097507, upload-time = "2026-12-09T14:02:55.798Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/33/7ca69fda2f24b70bc6247a448ca90082dc51833d3194ce0fe7c3b3d2e9f9/transition_compass_model-0.2.0-py3-none-any.whl", hash = "sha256:ae078fadead8809fa573e1272cc09381812c71c50fef9e81f5ce381c2a8c1b83", size = 5221764, upload-time = "2026-09-24T09:16:34.748Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/c5/109741c80613821819602286d609d5892cf14ab6f4946d57cf99d20c74c9/transition_compass_model-0.3.0-py3-none-any.whl", hash = "sha256:0bb71aef31cd3864cb809649bd9b88eb62de34c617649fb04318f70b3c439a1d", size = 14431522, upload-time = "2026-12-09T14:02:53.202Z" },
 ]
 
 [[package]]
