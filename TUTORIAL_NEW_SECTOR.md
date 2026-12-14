@@ -127,7 +127,7 @@ if 'your-sector' in sectors:
 ## Debugging
 
 - **Reload config**: restart the backend after a change in `model_config.json`
-- **Test specific sector**: `GET /api/v1/run-model-clean-structure?sector=your-sector`. A 400 "Unknown sector" means that the sector is not in `SECTORS_TO_RUN`
+- **Test specific sector**: `GET /api/v1/run-model-clean-structure?sector=your-sector`. An empty `sectors` list means that the sector is not in `SECTORS_TO_RUN`
 
 ## Example: See Forestry
 
