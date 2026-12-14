@@ -1,7 +1,7 @@
 <template>
   <q-layout view="hHh Lpr lff">
     <!-- Mobile Header with Menu Button -->
-    <q-header v-if="$q.screen.lt.md" elevated class="bg-white text-dark">
+    <q-header v-if="$q.screen.lt.md" elevated class="bg-white text-gray-strong">
       <q-toolbar>
         <q-btn flat round dense icon="menu" @click="toggleNavigation" />
         <q-toolbar-title class="color-primary text-h6">{{
@@ -161,8 +161,8 @@ watch(
 }
 
 .vertical-nav-drawer {
-  width: clamp(180px, 16vw, 320px) !important;
-  min-width: 180px !important;
+  width: clamp(210px, 16vw, 320px) !important;
+  min-width: 210px !important;
   max-width: 320px !important;
   :deep(.q-drawer__content) {
     overflow: hidden;

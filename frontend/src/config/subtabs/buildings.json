@@ -2,261 +2,464 @@
   "kpis": [
     {
       "name": {
-        "enUS": "CO2 emissions",
-        "frFR": "Émissions de CO2",
-        "deDE": "CO2-Emissionen"
+        "enUS": "Total emissions",
+        "frFR": "Émissions totales",
+        "deDE": "Gesamtemissionen"
       },
       "unit": "Mt",
-      "route": "building-types-emissions",
+      "route": "emissions",
       "maximize": false,
-      "min": 0,
-      "max": 0.5,
-      "thresholds": {
-        "warning": 0.15,
-        "danger": 0.3
-      },
       "info": {
-        "enUS": "Total CO2 emissions in 2050 from residential buildings including space heating across all energy carriers. Lower values indicate better environmental performance and progress toward climate goals.",
-        "frFR": "Émissions totales de CO2 en 2050 des bâtiments résidentiels, y compris le chauffage des locaux pour tous les vecteurs énergétiques. Des valeurs plus faibles indiquent une meilleure performance environnementale et des progrès vers les objectifs climatiques.",
-        "deDE": "Gesamte CO2-Emissionen im Jahr 2050 aus Wohngebäuden einschließlich Raumheizung über alle Energieträger. Niedrigere Werte zeigen bessere Umweltleistung und Fortschritte in Richtung Klimaziele."
+        "enUS": "Total CO2 emissions in 2050 from the whole buildings sector, residential and non-residential combined, including space heating and hot water across all energy carriers. Lower values indicate better environmental performance and progress toward climate goals.",
+        "frFR": "Émissions totales de CO2 en 2050 pour l'ensemble du secteur du bâtiment, résidentiel et non résidentiel confondus, y compris le chauffage des locaux et l'eau chaude pour tous les vecteurs énergétiques. Des valeurs plus faibles indiquent une meilleure performance environnementale et des progrès vers les objectifs climatiques.",
+        "deDE": "Gesamte CO2-Emissionen im Jahr 2050 für den gesamten Gebäudesektor, Wohn- und Nichtwohngebäude zusammen, einschließlich Raumheizung und Warmwasser über alle Energieträger. Niedrigere Werte zeigen bessere Umweltleistung und Fortschritte in Richtung Klimaziele."
       }
     },
     {
       "name": {
-        "enUS": "Energy Demand for Space Heating",
-        "frFR": "Demande d'énergie pour chauffage des locaux",
-        "deDE": "Energiebedarf für Raumheizung"
+        "enUS": "Total energy demand",
+        "frFR": "Demande d'énergie totale",
+        "deDE": "Gesamter Energiebedarf"
       },
       "unit": "TWh",
-      "route": "energy-carriers",
+      "route": "energy",
       "maximize": false,
-      "min": 0,
-      "max": 4,
-      "thresholds": {
-        "warning": 1.5,
-        "danger": 2.5
-      },
       "info": {
-        "enUS": "Total energy delivered for space heating in residential buildings, in 2050. This includes all heating sources but excludes ambient heat extracted by heat pumps, reflecting only the actual energy input required for heating.",
-        "frFR": "Énergie totale fournie pour le chauffage des locaux dans les bâtiments résidentiels, en 2050. Cela inclut toutes les sources de chauffage mais exclut la chaleur ambiante extraite par les pompes à chaleur, reflétant uniquement l'apport énergétique réel nécessaire pour le chauffage.",
-        "deDE": "Gesamte gelieferte Energie für die Raumheizung in Wohngebäuden im Jahr 2050. Dies umfasst alle Heizquellen, schließt jedoch die von Wärmepumpen extrahierte Umgebungswärme aus und spiegelt nur den tatsächlich erforderlichen Energieeinsatz für die Heizung wider."
+        "enUS": "Total final energy demand in 2050 for the whole buildings sector, residential and non-residential combined: space heating, hot water, appliances, lighting and other electricity uses across all energy carriers.",
+        "frFR": "Demande totale d'énergie finale en 2050 pour l'ensemble du secteur du bâtiment, résidentiel et non résidentiel confondus : chauffage des locaux, eau chaude, appareils, éclairage et autres usages électriques, tous vecteurs énergétiques confondus.",
+        "deDE": "Gesamter Endenergiebedarf im Jahr 2050 für den gesamten Gebäudesektor, Wohn- und Nichtwohngebäude zusammen: Raumheizung, Warmwasser, Geräte, Beleuchtung und sonstige Stromnutzung über alle Energieträger."
       }
     },
     {
       "name": {
-        "enUS": "A-C class",
-        "frFR": "Classe A-C",
-        "deDE": "A-C-Klasse"
+        "enUS": "Floor Area Stock",
+        "frFR": "Parc de surface au sol",
+        "deDE": "Flächenbestand"
       },
-      "unit": "%",
-      "route": "building-types-area",
-      "maximize": true,
-      "min": 0,
-      "max": 100,
-      "thresholds": {
-        "warning": 60,
-        "danger": 40
-      },
-      "info": {
-        "enUS": "Share of residential floor area with high-quality thermal envelopes (categories A, B, C), in 2050. The rating reflects the building envelope's thermal resistance including insulation, windows, and thermal bridges based on CECB classification.",
-        "frFR": "Part de la surface résidentielle avec des enveloppes thermiques de haute qualité (catégories A, B, C), en 2050. La classification reflète la résistance thermique de l'enveloppe du bâtiment, incluant l'isolation, les fenêtres et les ponts thermiques selon la classification CECB.",
-        "deDE": "Anteil der Wohnfläche mit hochwertigen Gebäudehüllen (Kategorien A, B, C) im Jahr 2050. Die Bewertung spiegelt den Wärmewiderstand der Gebäudehülle wider, einschließlich Isolierung, Fenster und Wärmebrücken basierend auf der CECB-Klassifizierung."
-      }
-    },
-    {
-      "name": {
-        "enUS": "Unrenovated Envelope Share",
-        "frFR": "Part des enveloppes non rénovées",
-        "deDE": "Anteil nicht renovierter Gebäudehüllen"
-      },
-      "unit": "%",
-      "route": "renovation-construction",
+      "unit": "Mm²",
+      "route": "stock",
       "maximize": false,
-      "min": 0,
-      "max": 100,
-      "thresholds": {
-        "warning": 15,
-        "danger": 30
-      },
       "info": {
-        "enUS": "Share of residential floor area that has not undergone envelope renovation in 2050. This includes buildings whose envelope efficiency class has not improved since construction, indicating poor thermal performance.",
-        "frFR": "Part de la surface résidentielle qui n'a pas fait l'objet d'une rénovation de l'enveloppe en 2050. Cela inclut les bâtiments dont la classe d'efficacité de l'enveloppe ne s'est pas améliorée depuis la construction, indiquant une mauvaise performance thermique.",
-        "deDE": "Anteil der Wohnfläche, die im Jahr 2050 keine Hüllensanierung erfahren hat. Dies umfasst Gebäude, deren Effizienzklasse der Hülle sich seit dem Bau nicht verbessert hat, was auf eine schlechte thermische Leistung hinweist."
+        "enUS": "Total building floor area stock in 2050, residential and non-residential combined.",
+        "frFR": "Parc total de surface de plancher en 2050, résidentiel et non résidentiel confondus.",
+        "deDE": "Gesamter Gebäudeflächenbestand im Jahr 2050, Wohn- und Nichtwohngebäude zusammen."
       }
     }
   ],
   "subtabs": [
     {
-      "title": {
-        "enUS": "Heating emissions",
-        "frFR": "Émissions de chauffage",
-        "deDE": "Heizungsemissionen"
+      "title": { "enUS": "Emissions", "frFR": "Émissions", "deDE": "Emissionen" },
+      "route": "emissions",
+      "toggle": {
+        "default": "enduse",
+        "options": [
+          {
+            "value": "enduse",
+            "label": { "enUS": "End-use", "frFR": "Usage final", "deDE": "Verwendungszweck" }
+          },
+          {
+            "value": "fuel",
+            "label": { "enUS": "Fuel", "frFR": "Combustible", "deDE": "Brennstoff" }
+          }
+        ],
+        "charts": {
+          "fuel": ["GHGEmissionstotalPerCarrier"],
+          "enduse": ["GHGEmissionstotalPerEndUse"]
+        }
       },
-      "charts": ["SHGHGEmissionsPerBuildingType", "GHGEmissionsPerCarrier"],
-      "route": "building-types-emissions"
+      "moreInfo": {
+        "fuel": ["SHGHGEmissionsPerBuildingType", "GHGEmissionshotwaterPerCarrier"],
+        "enduse": ["GHGEmissionsResPerEndUse"]
+      }
     },
     {
-      "title": {
-        "enUS": "Energy mix",
-        "frFR": "Mix énergétique",
-        "deDE": "Energiemix"
+      "title": { "enUS": "Energy", "frFR": "Énergie", "deDE": "Energie" },
+      "route": "energy",
+      "toggle": {
+        "default": "enduse",
+        "options": [
+          {
+            "value": "enduse",
+            "label": { "enUS": "End-use", "frFR": "Usage final", "deDE": "Verwendungszweck" }
+          },
+          {
+            "value": "fuel",
+            "label": { "enUS": "Fuel", "frFR": "Combustible", "deDE": "Brennstoff" }
+          }
+        ],
+        "charts": {
+          "fuel": ["EnergyDemandTotalPerFuel"],
+          "enduse": ["EnergyDemandPerEndUse"]
+        }
       },
-      "charts": ["SHEnergyDemandPerCarrier", "EnergyDemandPerCarrier"],
-      "route": "energy-carriers"
+      "moreInfo": {
+        "fuel": [
+          "EnergyDemandResPerEndUse",
+          "EnergyDemandResPerFuel",
+          "EnergyDemandNonResPerFuel",
+          "EnergyDemandPerCarrier",
+          "SHEnergyDemandPerCarrier",
+          "HotWaterRes",
+          "NonResByFuel"
+        ],
+        "enduse": [
+          "EnergyDemandResPerEndUse",
+          "EnergyDemandResPerFuel",
+          "AppliancesLightRes",
+          "NonResByType",
+          "SHEnergyDemandPerBuildingType"
+        ]
+      }
     },
     {
-      "title": {
-        "enUS": "Floor area per building type",
-        "frFR": "Surface au sol par type de bâtiment",
-        "deDE": "Wohnfläche nach Gebäudetyp"
+      "title": { "enUS": "Stock", "frFR": "Parc", "deDE": "Bestand" },
+      "route": "stock",
+      "toggle": {
+        "default": "residential",
+        "options": [
+          {
+            "value": "residential",
+            "label": { "enUS": "Residential", "frFR": "Résidentiel", "deDE": "Wohngebäude" }
+          },
+          {
+            "value": "non-residential",
+            "label": {
+              "enUS": "Non-residential",
+              "frFR": "Non-résidentiel",
+              "deDE": "Nicht-Wohngebäude"
+            }
+          }
+        ],
+        "charts": {
+          "residential": ["FloorAreaCECBRes"],
+          "non-residential": ["FloorAreaCECBNonRes"]
+        }
       },
-      "charts": ["FloorAreaPerBuildingType", "SHEnergyDemandPerBuildingType"],
-      "route": "building-types-area"
-    },
-    {
-      "title": {
-        "enUS": "Building stock and Renovation",
-        "frFR": "Parc immobilier et rénovation",
-        "deDE": "Gebäudebestand und Renovierung"
-      },
-      "charts": ["FloorAreaBldType", "FloorAreaRenovationConstruction"],
-      "route": "renovation-construction"
-    },
-    {
-      "title": {
-        "enUS": "Residential, other",
-        "frFR": "Résidentiel, autre",
-        "deDE": "Wohngebäude, sonstiges"
-      },
-      "charts": ["HotWaterRes", "AppliancesLightRes"],
-      "route": "residential-other"
-    },
-    {
-      "title": {
-        "enUS": "Non-residential",
-        "frFR": "Non-résidentiel",
-        "deDE": "Nicht-Wohngebäude"
-      },
-      "charts": ["NonResByType", "NonResByFuel"],
-      "route": "non-residential"
+      "moreInfo": {
+        "residential": [
+          "FloorAreaBldType",
+          "FloorAreaRenovationConstructionRes",
+          "SHEnergyDemandPerBuildingType"
+        ],
+        "non-residential": [
+          "FloorAreaRenovationConstructionNonRes",
+          "SHEnergyDemandPerBuildingType"
+        ]
+      }
     }
   ],
   "charts": {
     "SHGHGEmissionsPerBuildingType": {
       "title": {
-        "enUS": "CO₂ emissions for residential space heating per building envelope CECB category",
-        "frFR": "Émissions de CO₂ pour le chauffage résidentiel par catégorie d’enveloppe CECB",
-        "deDE": "CO₂-Emissionen der Raumheizung im Wohnbereich nach GEAK-Gebäudehüllenkategorie"
+        "enUS": "Territorial CO₂ emissions from space heating of all buildings, by envelope category (CECB)",
+        "frFR": "Émissions territoriales de CO₂ liées au chauffage des locaux de tous les bâtiments, par catégorie d’enveloppe (CECB)",
+        "deDE": "Territoriale CO₂-Emissionen aus Raumheizung aller Gebäude, nach Gebäudehüllenkategorie (GEAK)"
       },
       "type": "StackedArea",
       "unit": "Mt",
       "outputs": [
-        { "id": "bld_CO2-emissions_heating_F[Mt]", "color": "#D32F2F" },
-        { "id": "bld_CO2-emissions_heating_E[Mt]", "color": "#F57C00" },
-        { "id": "bld_CO2-emissions_heating_D[Mt]", "color": "#FBC02D" },
-        { "id": "bld_CO2-emissions_heating_C[Mt]", "color": "#8BC34A" },
-        { "id": "bld_CO2-emissions_heating_B[Mt]", "color": "#388E3C" }
+        { "id": "bld_CO2-emissions_heating_F[Mt]", "color": "#ee6666" },
+        { "id": "bld_CO2-emissions_heating_E[Mt]", "color": "#fc8452" },
+        { "id": "bld_CO2-emissions_heating_D[Mt]", "color": "#fac858" },
+        { "id": "bld_CO2-emissions_heating_C[Mt]", "color": "#91cc75" },
+        { "id": "bld_CO2-emissions_heating_B[Mt]", "color": "#3ba272" }
       ]
     },
-    "GHGEmissionsPerCarrier": {
+    "GHGEmissionstotalPerCarrier": {
       "title": {
-        "enUS": "CO2 emissions for residential heating per carrier",
-        "frFR": "Émissions de CO2 pour le chauffage résidentiel par vecteur",
-        "deDE": "CO2-Emissionen für Raumheizung in Wohngebäuden nach Energieträger"
+        "enUS": "Territorial CO₂ emissions of all buildings, by energy carrier",
+        "frFR": "Émissions territoriales de CO₂ de tous les bâtiments, par vecteur énergétique",
+        "deDE": "Territoriale CO₂-Emissionen aller Gebäude, nach Energieträger"
       },
       "type": "StackedArea",
       "unit": "Mt",
       "outputs": [
-        { "id": "bld_CO2-emissions_heating_coal[Mt]", "color": "#434348" },
-        { "id": "bld_CO2-emissions_heating_electricity[Mt]", "color": "#f15c80" },
-        { "id": "bld_CO2-emissions_heating_heating-oil[Mt]", "color": "#2b908f" },
-        { "id": "bld_CO2-emissions_heating_gas[Mt]", "color": "#e4d354" },
-        { "id": "bld_CO2-emissions_heating_wood[Mt]", "color": "#5d4037" },
-        { "id": "bld_CO2-emissions_heating_district-heating[Mt]", "color": "#f45b5b" },
-        { "id": "bld_CO2-emissions_heating_heat-pump[Mt]", "color": "#aee791" },
-        { "id": "bld_CO2-emissions_heating_ambient-heat[Mt]", "color": "#7FAEC0" },
-        { "id": "bld_CO2-emissions_heating_other[Mt]", "color": "#f7a35c" },
-        { "id": "bld_CO2-emissions_heating_solar[Mt]", "color": "#e4d354" }
+        { "id": "bld_CO2-emissions_coal[Mt]", "color": "#6e7079" },
+        { "id": "bld_CO2-emissions_electricity[Mt]", "color": "#5470c6" },
+        { "id": "bld_CO2-emissions_heating-oil[Mt]", "color": "#fc8452" },
+        { "id": "bld_CO2-emissions_gas[Mt]", "color": "#9a60b4" },
+        { "id": "bld_CO2-emissions_wood[Mt]", "color": "#3ba272" },
+        { "id": "bld_CO2-emissions_district-heating[Mt]", "color": "#ee6666" },
+        { "id": "bld_CO2-emissions_heat-pump[Mt]", "color": "#91cc75" },
+        { "id": "bld_CO2-emissions_solar[Mt]", "color": "#fac858" }
+      ]
+    },
+    "GHGEmissionstotalPerEndUse": {
+      "title": {
+        "enUS": "Territorial CO₂ emissions of all buildings, by end-use",
+        "frFR": "Émissions territoriales de CO₂ de tous les bâtiments, par usage",
+        "deDE": "Territoriale CO₂-Emissionen aller Gebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        "bld_CO2-emissions_residential_heating[Mt]",
+        "bld_CO2-emissions_residential_hot-water[Mt]",
+        "bld_CO2-emissions_services_heating[Mt]",
+        "bld_CO2-emissions_services_hot-water[Mt]"
+      ]
+    },
+    "GHGEmissionsResPerEndUse": {
+      "title": {
+        "enUS": "Territorial CO₂ emissions of residential buildings, by end-use",
+        "frFR": "Émissions territoriales de CO₂ des bâtiments résidentiels, par usage",
+        "deDE": "Territoriale CO₂-Emissionen der Wohngebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        { "id": "bld_CO2-emissions_residential_heating[Mt]", "color": "#ee6666" },
+        { "id": "bld_CO2-emissions_residential_hot-water[Mt]", "color": "#fc8452" }
+      ]
+    },
+    "GHGEmissionsheatingPerCarrier": {
+      "title": {
+        "enUS": "CO₂ emissions from buildings per carrier",
+        "frFR": "Émissions de CO₂ des bâtiments par vecteur énergétique",
+        "deDE": "CO₂-Emissionen von Gebäuden nach Energieträger"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        { "id": "bld_CO2-emissions_coal[Mt]", "color": "#6e7079" },
+        { "id": "bld_CO2-emissions_electricity[Mt]", "color": "#5470c6" },
+        { "id": "bld_CO2-emissions_heating-oil[Mt]", "color": "#fc8452" },
+        { "id": "bld_CO2-emissions_gas[Mt]", "color": "#9a60b4" },
+        { "id": "bld_CO2-emissions_wood[Mt]", "color": "#3ba272" },
+        { "id": "bld_CO2-emissions_district-heating[Mt]", "color": "#ee6666" },
+        { "id": "bld_CO2-emissions_heat-pump[Mt]", "color": "#91cc75" },
+        { "id": "bld_CO2-emissions_solar[Mt]", "color": "#fac858" }
+      ]
+    },
+    "GHGEmissionsservicesPerCarrier": {
+      "title": {
+        "enUS": "Non-residential hot-water CO₂ Emissions by energy carrier",
+        "frFR": "Émissions de CO₂ non résidentielles liées à l’eau chaude par source d’énergie",
+        "deDE": "CO₂-Emissionen für Warmwasser im Nichtwohnsektor nach Energieträgern"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        { "id": "services_CO2-emissions_hot-water_coal[Mt]", "color": "#6e7079" },
+        { "id": "services_CO2-emissions_hot-water_electricity[Mt]", "color": "#5470c6" },
+        { "id": "services_CO2-emissions_hot-water_heating-oil[Mt]", "color": "#fc8452" },
+        { "id": "services_CO2-emissions_hot-water_gas[Mt]", "color": "#9a60b4" },
+        { "id": "services_CO2-emissions_hot-water_wood[Mt]", "color": "#3ba272" },
+        { "id": "services_CO2-emissions_hot-water_district-heating[Mt]", "color": "#ee6666" },
+        { "id": "services_CO2-emissions_hot-water_heat-pump[Mt]", "color": "#91cc75" },
+        { "id": "services_CO2-emissions_hot-water_solar[Mt]", "color": "#fac858" }
+      ]
+    },
+    "GHGEmissionshotwaterPerCarrier": {
+      "title": {
+        "enUS": "Territorial CO₂ emissions from hot water of residential buildings, by energy carrier",
+        "frFR": "Émissions territoriales de CO₂ liées à l’eau chaude des bâtiments résidentiels, par vecteur énergétique",
+        "deDE": "Territoriale CO₂-Emissionen aus Warmwasser der Wohngebäude, nach Energieträger"
+      },
+      "type": "StackedArea",
+      "unit": "Mt",
+      "outputs": [
+        { "id": "bld_hotwater_CO2-emissions_coal[Mt]", "color": "#6e7079" },
+        { "id": "bld_hotwater_CO2-emissions_electricity[Mt]", "color": "#5470c6" },
+        { "id": "bld_hotwater_CO2-emissions_heating-oil[Mt]", "color": "#fc8452" },
+        { "id": "bld_hotwater_CO2-emissions_gas[Mt]", "color": "#9a60b4" },
+        { "id": "bld_hotwater_CO2-emissions_wood[Mt]", "color": "#3ba272" },
+        { "id": "bld_hotwater_CO2-emissions_district-heating[Mt]", "color": "#ee6666" },
+        { "id": "bld_hotwater_CO2-emissions_heat-pump[Mt]", "color": "#91cc75" },
+        { "id": "bld_hotwater_CO2-emissions_solar[Mt]", "color": "#fac858" }
       ]
     },
     "SHEnergyDemandPerCarrier": {
       "title": {
-        "enUS": "Demand for residential space heating per heating technology",
-        "frFR": "Demande d'énergie pour le chauffage résidentiel par vecteur",
-        "deDE": "Energiebedarf für Raumheizung in Wohngebäuden nach Energieträger"
+        "enUS": "Useful heat demand for space heating of all buildings, by energy carrier",
+        "frFR": "Besoin de chaleur utile pour le chauffage des locaux de tous les bâtiments, par vecteur énergétique",
+        "deDE": "Nutzwärmebedarf für Raumheizung aller Gebäude, nach Energieträger"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        { "id": "bld_heating_coal[TWh]", "color": "#434348" },
-        { "id": "bld_heating_electricity[TWh]", "color": "#f15c80" },
-        { "id": "bld_heating_heating-oil[TWh]", "color": "#2b908f" },
-        { "id": "bld_heating_gas[TWh]", "color": "#e4d354" },
-        { "id": "bld_heating_wood[TWh]", "color": "#5d4037" },
-        { "id": "bld_heating_district-heating[TWh]", "color": "#f45b5b" },
-        { "id": "bld_heating_heat-pump[TWh]", "color": "#aee791" },
-        { "id": "bld_heating_solar[TWh]", "color": "#e4d354" },
-        { "id": "bld_heating_other[TWh]", "color": "#f7a35c" }
+        { "id": "bld_heating_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_heating_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_heating_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_heating_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_heating_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_heating_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_heating_heat-pump[TWh]", "color": "#91cc75" },
+        { "id": "bld_heating_solar[TWh]", "color": "#fac858" },
+        { "id": "bld_heating_other-tech[TWh]", "color": "#ea7ccc" }
+      ]
+    },
+    "EnergyDemandPerEndUse": {
+      "title": {
+        "enUS": "Final energy demand of all buildings, by end-use",
+        "frFR": "Demande d’énergie finale de tous les bâtiments, par usage",
+        "deDE": "Endenergiebedarf aller Gebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_residential_space-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_residential_hot-water[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_residential_appliances[TWh]", "color": "#fac858" },
+        { "id": "bld_energy-demand_residential_lighting[TWh]", "color": "#fde4a6" },
+        { "id": "bld_energy-demand_non-residential_space-heating[TWh]", "color": "#2f4a8f" },
+        { "id": "bld_energy-demand_non-residential_hot-water[TWh]", "color": "#5470c6" },
+        { "id": "bld_energy-demand_non-residential_appliances[TWh]", "color": "#73c0de" },
+        { "id": "bld_energy-demand_non-residential_lighting[TWh]", "color": "#b9e0ef" }
+      ]
+    },
+    "EnergyDemandTotalPerFuel": {
+      "title": {
+        "enUS": "Final energy demand of all buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale de tous les bâtiments, par vecteur énergétique",
+        "deDE": "Endenergiebedarf aller Gebäude, nach Energieträger"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_energy-demand_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_energy-demand_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_energy-demand_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_energy-demand_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_heat-pump[TWh]", "color": "#91cc75" },
+        { "id": "bld_energy-demand_ambient-heat[TWh]", "color": "#c3e3b3" },
+        { "id": "bld_energy-demand_other-tech[TWh]", "color": "#ea7ccc" },
+        { "id": "bld_energy-demand_solar[TWh]", "color": "#fac858" }
+      ]
+    },
+    "EnergyDemandResPerEndUse": {
+      "title": {
+        "enUS": "Final energy demand of residential buildings, by end-use",
+        "frFR": "Demande d’énergie finale des bâtiments résidentiels, par usage",
+        "deDE": "Endenergiebedarf der Wohngebäude, nach Verwendungszweck"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_residential_space-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_residential_hot-water[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_residential_appliances[TWh]", "color": "#fac858" },
+        { "id": "bld_energy-demand_residential_lighting[TWh]", "color": "#fde4a6" }
+      ]
+    },
+    "EnergyDemandResPerFuel": {
+      "title": {
+        "enUS": "Final energy demand of residential buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale des bâtiments résidentiels, par vecteur énergétique",
+        "deDE": "Endenergiebedarf der Wohngebäude, nach Energieträger"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_residential_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_energy-demand_residential_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_energy-demand_residential_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_residential_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_energy-demand_residential_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_energy-demand_residential_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_residential_heat-pump[TWh]", "color": "#91cc75" },
+        { "id": "bld_energy-demand_residential_ambient-heat[TWh]", "color": "#c3e3b3" },
+        { "id": "bld_energy-demand_residential_other-tech[TWh]", "color": "#ea7ccc" },
+        { "id": "bld_energy-demand_residential_solar[TWh]", "color": "#fac858" }
+      ]
+    },
+    "EnergyDemandNonResPerFuel": {
+      "title": {
+        "enUS": "Final energy demand of non-residential buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale des bâtiments non résidentiels, par vecteur énergétique",
+        "deDE": "Endenergiebedarf der Nichtwohngebäude, nach Energieträger"
+      },
+      "type": "StackedArea",
+      "unit": "TWh",
+      "outputs": [
+        { "id": "bld_energy-demand_non-residential_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_energy-demand_non-residential_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_energy-demand_non-residential_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_non-residential_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_energy-demand_non-residential_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_energy-demand_non-residential_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_non-residential_heat-pump[TWh]", "color": "#91cc75" },
+        { "id": "bld_energy-demand_non-residential_ambient-heat[TWh]", "color": "#c3e3b3" },
+        { "id": "bld_energy-demand_non-residential_other-tech[TWh]", "color": "#ea7ccc" },
+        { "id": "bld_energy-demand_non-residential_solar[TWh]", "color": "#fac858" }
       ]
     },
     "EnergyDemandPerCarrier": {
       "title": {
-        "enUS": "Final energy demand for residential heating per carrier",
-        "frFR": "Demande d'énergie pour le chauffage résidentiel par vecteur",
-        "deDE": "Energiebedarf für Raumheizung in Wohngebäuden nach Energieträger"
+        "enUS": "Final energy demand for space heating of all buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale pour le chauffage des locaux de tous les bâtiments, par vecteur énergétique",
+        "deDE": "Endenergiebedarf für Raumheizung aller Gebäude, nach Energieträger"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        { "id": "bld_energy-demand_heating_electricity[TWh]", "color": "#f15c80" },
-        { "id": "bld_energy-demand_heating_coal[TWh]", "color": "#434348" },
-        { "id": "bld_energy-demand_heating_heating-oil[TWh]", "color": "#2b908f" },
-        { "id": "bld_energy-demand_heating_gas[TWh]", "color": "#e4d354" },
-        { "id": "bld_energy-demand_heating_wood[TWh]", "color": "#5d4037" },
-        { "id": "bld_energy-demand_heating_district-heating[TWh]", "color": "#f45b5b" },
-        { "id": "bld_energy-demand_heating_heat-pump[TWh]", "color": "#aee791" },
-        { "id": "bld_energy-demand_heating_ambient-heat[TWh]", "color": "#7FAEC0" },
-        { "id": "bld_energy-demand_heating_other[TWh]", "color": "#f7a35c" },
-        { "id": "bld_energy-demand_heating_solar[TWh]", "color": "#e4d354" }
+        { "id": "bld_energy-demand_heating_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_energy-demand_heating_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_energy-demand_heating_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_energy-demand_heating_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_energy-demand_heating_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_energy-demand_heating_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_energy-demand_heating_heat-pump[TWh]", "color": "#91cc75" },
+        { "id": "bld_energy-demand_heating_ambient-heat[TWh]", "color": "#c3e3b3" },
+        { "id": "bld_energy-demand_heating_other-tech[TWh]", "color": "#ea7ccc" },
+        { "id": "bld_energy-demand_heating_solar[TWh]", "color": "#fac858" }
       ]
     },
-    "FloorAreaPerBuildingType": {
+    "FloorAreaCECBRes": {
       "title": {
-        "enUS": "Residential energy reference area per envelope CECB category",
-        "frFR": "Surface de référence énergétique résidentielle selon la catégorie d’enveloppe CECB",
-        "deDE": "Energiebezugsfläche von Wohngebäuden nach GEAK-Gebäudehüllenkategorie"
+        "enUS": "Energy reference area of residential buildings, by envelope category (CECB)",
+        "frFR": "Surface de référence énergétique des bâtiments résidentiels, par catégorie d’enveloppe (CECB)",
+        "deDE": "Energiebezugsfläche der Wohngebäude, nach Gebäudehüllenkategorie (GEAK)"
       },
       "type": "StackedArea",
       "unit": "Mm²",
       "outputs": [
-        { "id": "bld_floor-area_stock_F[Mm2]", "color": "#D32F2F" },
-        { "id": "bld_floor-area_stock_E[Mm2]", "color": "#F57C00" },
-        { "id": "bld_floor-area_stock_D[Mm2]", "color": "#FBC02D" },
-        { "id": "bld_floor-area_stock_C[Mm2]", "color": "#8BC34A" },
-        { "id": "bld_floor-area_stock_B[Mm2]", "color": "#388E3C" }
+        { "id": "bld_floor-area_stock_residential_F[Mm2]", "color": "#ee6666" },
+        { "id": "bld_floor-area_stock_residential_E[Mm2]", "color": "#fc8452" },
+        { "id": "bld_floor-area_stock_residential_D[Mm2]", "color": "#fac858" },
+        { "id": "bld_floor-area_stock_residential_C[Mm2]", "color": "#91cc75" },
+        { "id": "bld_floor-area_stock_residential_B[Mm2]", "color": "#3ba272" }
+      ]
+    },
+    "FloorAreaCECBNonRes": {
+      "title": {
+        "enUS": "Energy reference area of non-residential buildings, by envelope category (CECB)",
+        "frFR": "Surface de référence énergétique des bâtiments non résidentiels, par catégorie d’enveloppe (CECB)",
+        "deDE": "Energiebezugsfläche der Nichtwohngebäude, nach Gebäudehüllenkategorie (GEAK)"
+      },
+      "type": "StackedArea",
+      "unit": "Mm²",
+      "outputs": [
+        { "id": "bld_floor-area_stock_non-residential_F[Mm2]", "color": "#ee6666" },
+        { "id": "bld_floor-area_stock_non-residential_E[Mm2]", "color": "#fc8452" },
+        { "id": "bld_floor-area_stock_non-residential_D[Mm2]", "color": "#fac858" },
+        { "id": "bld_floor-area_stock_non-residential_C[Mm2]", "color": "#91cc75" },
+        { "id": "bld_floor-area_stock_non-residential_B[Mm2]", "color": "#3ba272" }
       ]
     },
     "SHEnergyDemandPerBuildingType": {
       "title": {
-        "enUS": "Demand for residential space heating per envelope category CECB",
-        "frFR": "Demande de chauffage résidentiel par catégorie d’enveloppe CECB",
-        "deDE": "Heizwärmebedarf von Wohngebäuden nach Gebäudehüllenkategorie des GEAK"
+        "enUS": "Useful heat demand for space heating of all buildings, by envelope category (CECB)",
+        "frFR": "Besoin de chaleur utile pour le chauffage des locaux de tous les bâtiments, par catégorie d’enveloppe (CECB)",
+        "deDE": "Nutzwärmebedarf für Raumheizung aller Gebäude, nach Gebäudehüllenkategorie (GEAK)"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        { "id": "bld_heating_F[TWh]", "color": "#D32F2F" },
-        { "id": "bld_heating_E[TWh]", "color": "#F57C00" },
-        { "id": "bld_heating_D[TWh]", "color": "#FBC02D" },
-        { "id": "bld_heating_C[TWh]", "color": "#8BC34A" },
-        { "id": "bld_heating_B[TWh]", "color": "#388E3C" }
+        { "id": "bld_heating_F[TWh]", "color": "#ee6666" },
+        { "id": "bld_heating_E[TWh]", "color": "#fc8452" },
+        { "id": "bld_heating_D[TWh]", "color": "#fac858" },
+        { "id": "bld_heating_C[TWh]", "color": "#91cc75" },
+        { "id": "bld_heating_B[TWh]", "color": "#3ba272" }
       ]
     },
     "FloorAreaBldType": {
       "title": {
-        "enUS": "Residential building stock by type",
-        "frFR": "Surface au sol par type de bâtiment",
-        "deDE": "Wohnfläche nach Gebäudetyp"
+        "enUS": "Energy reference area of residential buildings, by building type",
+        "frFR": "Surface de référence énergétique des bâtiments résidentiels, par type de bâtiment",
+        "deDE": "Energiebezugsfläche der Wohngebäude, nach Gebäudetyp"
       },
       "type": "StackedArea",
       "unit": "Mm²",
@@ -265,43 +468,57 @@
         "bld_floor-area_stock_multi-family-households[Mm2]"
       ]
     },
-    "FloorAreaRenovationConstruction": {
+    "FloorAreaRenovationConstructionRes": {
       "title": {
-        "enUS": "Renovated and constructed residential floor area",
-        "frFR": "Surface au sol par rénovation et construction",
-        "deDE": "Wohnfläche nach Renovierung und Neubau"
+        "enUS": "Energy reference area of residential buildings, by construction and renovation status",
+        "frFR": "Surface de référence énergétique des bâtiments résidentiels, par statut de construction et de rénovation",
+        "deDE": "Energiebezugsfläche der Wohngebäude, nach Neubau- und Renovierungsstatus"
       },
       "type": "StackedArea",
       "unit": "Mm²",
       "outputs": [
-        { "id": "bld_floor-area_new-cumulated[Mm2]", "color": "#bfdbf6" },
-        { "id": "bld_floor-area_renovated-cumulated[Mm2]", "color": "#7cb5ec" },
-        { "id": "bld_floor-area_unrenovated-cumulated[Mm2]", "color": "#398fe2" }
+        { "id": "bld_floor-area_residential_new-cumulated[Mm2]", "color": "#b6c3e8" },
+        { "id": "bld_floor-area_residential_renovated-cumulated[Mm2]", "color": "#5470c6" },
+        { "id": "bld_floor-area_residential_unrenovated-cumulated[Mm2]", "color": "#2f4a8f" }
+      ]
+    },
+    "FloorAreaRenovationConstructionNonRes": {
+      "title": {
+        "enUS": "Energy reference area of non-residential buildings, by construction and renovation status",
+        "frFR": "Surface de référence énergétique des bâtiments non résidentiels, par statut de construction et de rénovation",
+        "deDE": "Energiebezugsfläche der Nichtwohngebäude, nach Neubau- und Renovierungsstatus"
+      },
+      "type": "StackedArea",
+      "unit": "Mm²",
+      "outputs": [
+        { "id": "bld_floor-area_non-residential_new-cumulated[Mm2]", "color": "#b6c3e8" },
+        { "id": "bld_floor-area_non-residential_renovated-cumulated[Mm2]", "color": "#5470c6" },
+        { "id": "bld_floor-area_non-residential_unrenovated-cumulated[Mm2]", "color": "#2f4a8f" }
       ]
     },
     "HotWaterRes": {
       "title": {
-        "enUS": "Hot water - residential energy consumption",
-        "frFR": "Eau chaude résidentielle",
-        "deDE": "Warmwasser in Wohngebäuden"
+        "enUS": "Final energy demand for hot water of residential buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale pour l’eau chaude des bâtiments résidentiels, par vecteur énergétique",
+        "deDE": "Endenergiebedarf für Warmwasser der Wohngebäude, nach Energieträger"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        "bld_hot-water_energy-demand_electricity[TWh]",
-        "bld_hot-water_energy-demand_heating-oil[TWh]",
-        "bld_hot-water_energy-demand_gas[TWh]",
-        "bld_hot-water_energy-demand_district-heating[TWh]",
-        "bld_hot-water_energy-demand_wood[TWh]",
-        "bld_hot-water_energy-demand_solar[TWh]",
-        "bld_hot-water_energy-demand_heat-pump[TWh]"
+        { "id": "bld_hot-water_energy-demand_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_hot-water_energy-demand_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_hot-water_energy-demand_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_hot-water_energy-demand_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_hot-water_energy-demand_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_hot-water_energy-demand_solar[TWh]", "color": "#fac858" },
+        { "id": "bld_hot-water_energy-demand_heat-pump[TWh]", "color": "#91cc75" }
       ]
     },
     "AppliancesLightRes": {
       "title": {
-        "enUS": "Appliances and Lighting - residential electricity consumption",
-        "frFR": "Appareils et éclairage résidentiels",
-        "deDE": "Geräte und Beleuchtung in Wohngebäuden"
+        "enUS": "Electricity demand for appliances and lighting of residential buildings, by end-use",
+        "frFR": "Demande d’électricité pour les appareils et l’éclairage des bâtiments résidentiels, par usage",
+        "deDE": "Strombedarf für Geräte und Beleuchtung der Wohngebäude, nach Verwendungszweck"
       },
       "type": "StackedArea",
       "unit": "TWh",
@@ -309,36 +526,36 @@
     },
     "NonResByType": {
       "title": {
-        "enUS": "Non-residential energy consumption by end-use",
-        "frFR": "Énergie non-résidentielle par type",
-        "deDE": "Energie in Nicht-Wohngebäuden nach Typ"
+        "enUS": "Final energy demand of non-residential buildings, by end-use",
+        "frFR": "Demande d’énergie finale des bâtiments non résidentiels, par usage",
+        "deDE": "Endenergiebedarf der Nichtwohngebäude, nach Verwendungszweck"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        "bld_services_energy-consumption_elec[TWh]",
-        "bld_services_energy-consumption_lighting[TWh]",
-        "bld_services_energy-consumption_hot-water[TWh]",
-        "bld_services_energy-consumption_space-heating[TWh]"
+        "bld_energy-demand_non-residential_space-heating[TWh]",
+        "bld_energy-demand_non-residential_hot-water[TWh]",
+        "bld_energy-demand_non-residential_appliances[TWh]",
+        "bld_energy-demand_non-residential_lighting[TWh]"
       ]
     },
     "NonResByFuel": {
       "title": {
-        "enUS": "Non-residential energy consumption by fuel",
-        "frFR": "Énergie non-résidentielle par combustible",
-        "deDE": "Energie in Nicht-Wohngebäuden nach Brennstoff"
+        "enUS": "Final energy demand for hot water, appliances and lighting of non-residential buildings, by energy carrier",
+        "frFR": "Demande d’énergie finale pour l’eau chaude, les appareils et l’éclairage des bâtiments non résidentiels, par vecteur énergétique",
+        "deDE": "Endenergiebedarf für Warmwasser, Geräte und Beleuchtung der Nichtwohngebäude, nach Energieträger"
       },
       "type": "StackedArea",
       "unit": "TWh",
       "outputs": [
-        "bld_services_energy-consumption_coal[TWh]",
-        "bld_services_energy-consumption_heating-oil[TWh]",
-        "bld_services_energy-consumption_gas[TWh]",
-        "bld_services_energy-consumption_wood[TWh]",
-        "bld_services_energy-consumption_district-heating[TWh]",
-        "bld_services_energy-consumption_electricity[TWh]",
-        "bld_services_energy-consumption_solar[TWh]",
-        "bld_services_energy-consumption_heat-pump[TWh]"
+        { "id": "bld_services_energy-consumption_coal[TWh]", "color": "#6e7079" },
+        { "id": "bld_services_energy-consumption_heating-oil[TWh]", "color": "#fc8452" },
+        { "id": "bld_services_energy-consumption_gas[TWh]", "color": "#9a60b4" },
+        { "id": "bld_services_energy-consumption_wood[TWh]", "color": "#3ba272" },
+        { "id": "bld_services_energy-consumption_district-heating[TWh]", "color": "#ee6666" },
+        { "id": "bld_services_energy-consumption_electricity[TWh]", "color": "#5470c6" },
+        { "id": "bld_services_energy-consumption_solar[TWh]", "color": "#fac858" },
+        { "id": "bld_services_energy-consumption_heat-pump[TWh]", "color": "#91cc75" }
       ]
     }
   }

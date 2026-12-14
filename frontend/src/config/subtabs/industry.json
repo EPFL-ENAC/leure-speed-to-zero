@@ -1,0 +1,78 @@
+{
+  "kpis": [
+    {
+      "name": {
+        "enUS": "Total industry emissions",
+        "frFR": "Émissions totales de l'industrie",
+        "deDE": "Gesamtemissionen"
+      },
+      "unit": "Mt",
+      "route": "emissions",
+      "maximize": false,
+      "info": {
+        "enUS": "",
+        "frFR": "",
+        "deDE": ""
+      }
+    }
+  ],
+  "subtabs": [
+    {
+      "title": {
+        "enUS": "Emissions",
+        "frFR": "Émissions",
+        "deDE": "Emissionen"
+      },
+      "charts": ["IndustryEmissions"],
+      "route": "emissions"
+    },
+    {
+      "title": {
+        "enUS": "Production",
+        "frFR": "Production",
+        "deDE": "Produktion"
+      },
+      "charts": ["ProductionOverview"],
+      "route": "production"
+    }
+  ],
+  "charts": {
+    "ProductionOverview": {
+      "title": {
+        "enUS": "Industrial Production",
+        "frFR": "Production industrielle",
+        "deDE": "Industrieproduktion"
+      },
+      "type": "StackedArea",
+      "unit": "kt",
+      "outputs": [
+        "ind_material-production_aluminium[kt]",
+        "ind_material-production_cement[kt]",
+        "ind_material-production_chem[kt]",
+        "ind_material-production_copper[kt]",
+        "ind_material-production_fbt[kt]",
+        "ind_material-production_glass[kt]",
+        "ind_material-production_lime[kt]",
+        "ind_material-production_mae[kt]",
+        "ind_material-production_ois[kt]",
+        "ind_material-production_other[kt]",
+        "ind_material-production_paper[kt]",
+        "ind_material-production_steel[kt]",
+        "ind_material-production_textiles[kt]",
+        "ind_material-production_timber[kt]",
+        "ind_material-production_tra-equip[kt]",
+        "ind_material-production_wwp[kt]"
+      ]
+    },
+    "IndustryEmissions": {
+      "title": {
+        "enUS": "Industry CO2 Emissions",
+        "frFR": "Émissions CO2 de l'industrie",
+        "deDE": "Industrie CO2-Emissionen"
+      },
+      "type": "StackedArea",
+      "unit": "Mt CO2",
+      "outputs": ["ind_emissions_CH4[Mt]", "ind_emissions_CO2[Mt]", "ind_emissions_N2O[Mt]"]
+    }
+  }
+}

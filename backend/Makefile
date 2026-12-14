@@ -36,7 +36,7 @@ install-local:
 	uv sync --frozen
 	@if [ -d "$(TCM_PATH)" ]; then \
 		echo "Local model found at $(TCM_PATH), installing as editable..."; \
-		uv pip install --editable $(TCM_PATH); \
+		uv pip install --editable $(TCM_PATH) --python .venv/bin/python; \
 	else \
 		echo "Local model not found at $(TCM_PATH), using PyPI version"; \
 	fi

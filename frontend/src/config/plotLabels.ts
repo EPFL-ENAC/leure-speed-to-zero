@@ -1,6 +1,528 @@
 import { type TranslationObject } from 'src/utils/translationHelpers';
 
 export const plotLabels: Record<string, TranslationObject | string> = {
+  // Agriculture detail charts (More info)
+  'agr_lus_land_grassland[ha]': {
+    enUS: 'Grassland',
+    deDE: 'Grasland',
+    frFR: 'Prairies et pâturages',
+  },
+  'agr_land_cropland_algae[ha]': {
+    enUS: 'Algae',
+    deDE: 'Algen',
+    frFR: 'Algues',
+  },
+  'agr_land_cropland_cereal[ha]': {
+    enUS: 'Cereals',
+    deDE: 'Getreide',
+    frFR: 'Céréales',
+  },
+  'agr_land_cropland_fruit[ha]': {
+    enUS: 'Fruit',
+    deDE: 'Obst',
+    frFR: 'Fruits',
+  },
+  'agr_land_cropland_insect[ha]': {
+    enUS: 'Insects',
+    deDE: 'Insekten',
+    frFR: 'Insectes',
+  },
+  'agr_land_cropland_lgn-energycrop[ha]': {
+    enUS: 'Lignocellulosic energy crops',
+    deDE: 'Lignocellulose-Energiepflanzen',
+    frFR: 'Cultures énergétiques lignocellulosiques',
+  },
+  'agr_land_cropland_oilcrop[ha]': {
+    enUS: 'Oilseeds',
+    deDE: 'Ölsaaten',
+    frFR: 'Oléagineux',
+  },
+  'agr_land_cropland_pulse[ha]': {
+    enUS: 'Pulses',
+    deDE: 'Hülsenfrüchte',
+    frFR: 'Légumineuses',
+  },
+  'agr_land_cropland_rice[ha]': {
+    enUS: 'Rice',
+    deDE: 'Reis',
+    frFR: 'Riz',
+  },
+  'agr_land_cropland_starch[ha]': {
+    enUS: 'Potatoes & starchy roots',
+    deDE: 'Kartoffeln und Knollen',
+    frFR: 'Pommes de terre et tubercules',
+  },
+  'agr_land_cropland_sugarcrop[ha]': {
+    enUS: 'Sugar crops',
+    deDE: 'Zuckerpflanzen',
+    frFR: 'Plantes sucrières',
+  },
+  'agr_land_cropland_veg[ha]': {
+    enUS: 'Vegetables',
+    deDE: 'Gemüse',
+    frFR: 'Légumes',
+  },
+  'agr_land_cropland_fibres-plant-eq[ha]': {
+    enUS: 'Fibre crops',
+    deDE: 'Faserpflanzen',
+    frFR: 'Plantes à fibres',
+  },
+  'agr_food-net-import_cereal[%]': {
+    enUS: 'Cereals',
+    deDE: 'Getreide',
+    frFR: 'Céréales',
+  },
+  'agr_food-net-import_fruit[%]': {
+    enUS: 'Fruit',
+    deDE: 'Obst',
+    frFR: 'Fruits',
+  },
+  'agr_food-net-import_oilcrop[%]': {
+    enUS: 'Oilseeds',
+    deDE: 'Ölsaaten',
+    frFR: 'Oléagineux',
+  },
+  'agr_food-net-import_pulse[%]': {
+    enUS: 'Pulses',
+    deDE: 'Hülsenfrüchte',
+    frFR: 'Légumineuses',
+  },
+  'agr_food-net-import_rice[%]': {
+    enUS: 'Rice',
+    deDE: 'Reis',
+    frFR: 'Riz',
+  },
+  'agr_food-net-import_starch[%]': {
+    enUS: 'Potatoes & starchy roots',
+    deDE: 'Kartoffeln und Knollen',
+    frFR: 'Pommes de terre et tubercules',
+  },
+  'agr_food-net-import_veg[%]': {
+    enUS: 'Vegetables',
+    deDE: 'Gemüse',
+    frFR: 'Légumes',
+  },
+  'agr_food-net-import_oil-voil[%]': {
+    enUS: 'Vegetable oil (bioenergy)',
+    deDE: 'Pflanzenöl (Bioenergie)',
+    frFR: 'Huile végétale (bioénergie)',
+  },
+  'agr_food-net-import_pro-liv-abp-dairy-milk[%]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_food-net-import_pro-liv-abp-hens-egg[%]': {
+    enUS: 'Eggs',
+    deDE: 'Eier',
+    frFR: 'Œufs',
+  },
+  'agr_food-net-import_pro-liv-abp-processed-afat[%]': {
+    enUS: 'Animal fats',
+    deDE: 'Tierische Fette',
+    frFR: 'Graisses animales',
+  },
+  'agr_food-net-import_pro-liv-abp-processed-offal[%]': {
+    enUS: 'Offal',
+    deDE: 'Innereien',
+    frFR: 'Abats',
+  },
+  'agr_food-net-import_pro-liv-meat-bovine[%]': {
+    enUS: 'Beef & veal',
+    deDE: 'Rind- und Kalbfleisch',
+    frFR: 'Viande bovine',
+  },
+  'agr_food-net-import_pro-liv-meat-oth-animals[%]': {
+    enUS: 'Other meat',
+    deDE: 'Anderes Fleisch',
+    frFR: 'Autres viandes',
+  },
+  'agr_food-net-import_pro-liv-meat-pig[%]': {
+    enUS: 'Pork',
+    deDE: 'Schweinefleisch',
+    frFR: 'Viande de porc',
+  },
+  'agr_food-net-import_pro-liv-meat-poultry[%]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_food-net-import_pro-liv-meat-sheep[%]': {
+    enUS: 'Lamb & mutton',
+    deDE: 'Schaffleisch',
+    frFR: 'Viande ovine',
+  },
+  'agr_food-net-import_pro-bev-beer[%]': {
+    enUS: 'Beer',
+    deDE: 'Bier',
+    frFR: 'Bière',
+  },
+  'agr_food-net-import_pro-bev-bev-alc[%]': {
+    enUS: 'Spirits',
+    deDE: 'Spirituosen',
+    frFR: 'Spiritueux',
+  },
+  'agr_food-net-import_pro-bev-bev-fer[%]': {
+    enUS: 'Other fermented beverages',
+    deDE: 'Andere fermentierte Getränke',
+    frFR: 'Autres boissons fermentées',
+  },
+  'agr_food-net-import_pro-bev-wine[%]': {
+    enUS: 'Wine',
+    deDE: 'Wein',
+    frFR: 'Vin',
+  },
+  'agr_food-net-import_pro-crop-processed-sweet[%]': {
+    enUS: 'Sweeteners',
+    deDE: 'Süssungsmittel',
+    frFR: 'Édulcorants',
+  },
+  'agr_food-net-import_pro-crop-processed-sugar[%]': {
+    enUS: 'Sugar',
+    deDE: 'Zucker',
+    frFR: 'Sucre',
+  },
+  'agr_liv_n-stock_abp-dairy-milk[t]': {
+    enUS: 'Dairy cows',
+    deDE: 'Milchkühe',
+    frFR: 'Vaches laitières',
+  },
+  'agr_liv_n-stock_abp-hens-egg[t]': {
+    enUS: 'Laying hens',
+    deDE: 'Legehennen',
+    frFR: 'Poules pondeuses',
+  },
+  'agr_liv_n-stock_meat-bovine[t]': {
+    enUS: 'Beef cattle',
+    deDE: 'Mastrinder',
+    frFR: 'Bovins à viande',
+  },
+  'agr_liv_n-stock_meat-oth-animals[t]': {
+    enUS: 'Other animals',
+    deDE: 'Andere Tiere',
+    frFR: 'Autres animaux',
+  },
+  'agr_liv_n-stock_meat-pig[t]': {
+    enUS: 'Pigs',
+    deDE: 'Schweine',
+    frFR: 'Porcs',
+  },
+  'agr_liv_n-stock_meat-poultry[t]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_liv_n-stock_meat-sheep[t]': {
+    enUS: 'Sheep',
+    deDE: 'Schafe',
+    frFR: 'Ovins',
+  },
+  'agr_liv_CH4-emission_abp-dairy-milk_enteric[t]': {
+    enUS: 'Dairy cows – enteric fermentation',
+    deDE: 'Milchkühe – Verdauung',
+    frFR: 'Vaches laitières – fermentation entérique',
+  },
+  'agr_liv_CH4-emission_abp-dairy-milk_treated[t]': {
+    enUS: 'Dairy cows – manure management',
+    deDE: 'Milchkühe – Hofdüngermanagement',
+    frFR: 'Vaches laitières – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_abp-hens-egg_treated[t]': {
+    enUS: 'Laying hens – manure management',
+    deDE: 'Legehennen – Hofdüngermanagement',
+    frFR: 'Poules pondeuses – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_meat-bovine_enteric[t]': {
+    enUS: 'Beef cattle – enteric fermentation',
+    deDE: 'Mastrinder – Verdauung',
+    frFR: 'Bovins à viande – fermentation entérique',
+  },
+  'agr_liv_CH4-emission_meat-bovine_treated[t]': {
+    enUS: 'Beef cattle – manure management',
+    deDE: 'Mastrinder – Hofdüngermanagement',
+    frFR: 'Bovins à viande – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_meat-oth-animals_enteric[t]': {
+    enUS: 'Other animals – enteric fermentation',
+    deDE: 'Andere Tiere – Verdauung',
+    frFR: 'Autres animaux – fermentation entérique',
+  },
+  'agr_liv_CH4-emission_meat-oth-animals_treated[t]': {
+    enUS: 'Other animals – manure management',
+    deDE: 'Andere Tiere – Hofdüngermanagement',
+    frFR: 'Autres animaux – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_meat-pig_enteric[t]': {
+    enUS: 'Pigs – enteric fermentation',
+    deDE: 'Schweine – Verdauung',
+    frFR: 'Porcs – fermentation entérique',
+  },
+  'agr_liv_CH4-emission_meat-pig_treated[t]': {
+    enUS: 'Pigs – manure management',
+    deDE: 'Schweine – Hofdüngermanagement',
+    frFR: 'Porcs – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_meat-poultry_treated[t]': {
+    enUS: 'Poultry – manure management',
+    deDE: 'Geflügel – Hofdüngermanagement',
+    frFR: 'Volaille – gestion des effluents',
+  },
+  'agr_liv_CH4-emission_meat-sheep_enteric[t]': {
+    enUS: 'Sheep – enteric fermentation',
+    deDE: 'Schafe – Verdauung',
+    frFR: 'Ovins – fermentation entérique',
+  },
+  'agr_liv_CH4-emission_meat-sheep_treated[t]': {
+    enUS: 'Sheep – manure management',
+    deDE: 'Schafe – Hofdüngermanagement',
+    frFR: 'Ovins – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_abp-dairy-milk_applied[t]': {
+    enUS: 'Dairy cows – manure applied to soils',
+    deDE: 'Milchkühe – ausgebrachter Hofdünger',
+    frFR: 'Vaches laitières – effluents épandus',
+  },
+  'agr_liv_N2O-emission_abp-dairy-milk_pasture[t]': {
+    enUS: 'Dairy cows – pasture deposits',
+    deDE: 'Milchkühe – Weideausscheidungen',
+    frFR: 'Vaches laitières – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_abp-dairy-milk_treated[t]': {
+    enUS: 'Dairy cows – manure management',
+    deDE: 'Milchkühe – Hofdüngermanagement',
+    frFR: 'Vaches laitières – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_abp-hens-egg_applied[t]': {
+    enUS: 'Laying hens – manure applied to soils',
+    deDE: 'Legehennen – ausgebrachter Hofdünger',
+    frFR: 'Poules pondeuses – effluents épandus',
+  },
+  'agr_liv_N2O-emission_abp-hens-egg_pasture[t]': {
+    enUS: 'Laying hens – pasture deposits',
+    deDE: 'Legehennen – Weideausscheidungen',
+    frFR: 'Poules pondeuses – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_abp-hens-egg_treated[t]': {
+    enUS: 'Laying hens – manure management',
+    deDE: 'Legehennen – Hofdüngermanagement',
+    frFR: 'Poules pondeuses – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_meat-bovine_applied[t]': {
+    enUS: 'Beef cattle – manure applied to soils',
+    deDE: 'Mastrinder – ausgebrachter Hofdünger',
+    frFR: 'Bovins à viande – effluents épandus',
+  },
+  'agr_liv_N2O-emission_meat-bovine_pasture[t]': {
+    enUS: 'Beef cattle – pasture deposits',
+    deDE: 'Mastrinder – Weideausscheidungen',
+    frFR: 'Bovins à viande – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_meat-bovine_treated[t]': {
+    enUS: 'Beef cattle – manure management',
+    deDE: 'Mastrinder – Hofdüngermanagement',
+    frFR: 'Bovins à viande – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_meat-oth-animals_applied[t]': {
+    enUS: 'Other animals – manure applied to soils',
+    deDE: 'Andere Tiere – ausgebrachter Hofdünger',
+    frFR: 'Autres animaux – effluents épandus',
+  },
+  'agr_liv_N2O-emission_meat-oth-animals_pasture[t]': {
+    enUS: 'Other animals – pasture deposits',
+    deDE: 'Andere Tiere – Weideausscheidungen',
+    frFR: 'Autres animaux – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_meat-oth-animals_treated[t]': {
+    enUS: 'Other animals – manure management',
+    deDE: 'Andere Tiere – Hofdüngermanagement',
+    frFR: 'Autres animaux – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_meat-pig_applied[t]': {
+    enUS: 'Pigs – manure applied to soils',
+    deDE: 'Schweine – ausgebrachter Hofdünger',
+    frFR: 'Porcs – effluents épandus',
+  },
+  'agr_liv_N2O-emission_meat-pig_treated[t]': {
+    enUS: 'Pigs – manure management',
+    deDE: 'Schweine – Hofdüngermanagement',
+    frFR: 'Porcs – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_meat-poultry_applied[t]': {
+    enUS: 'Poultry – manure applied to soils',
+    deDE: 'Geflügel – ausgebrachter Hofdünger',
+    frFR: 'Volaille – effluents épandus',
+  },
+  'agr_liv_N2O-emission_meat-poultry_pasture[t]': {
+    enUS: 'Poultry – pasture deposits',
+    deDE: 'Geflügel – Weideausscheidungen',
+    frFR: 'Volaille – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_meat-poultry_treated[t]': {
+    enUS: 'Poultry – manure management',
+    deDE: 'Geflügel – Hofdüngermanagement',
+    frFR: 'Volaille – gestion des effluents',
+  },
+  'agr_liv_N2O-emission_meat-sheep_pasture[t]': {
+    enUS: 'Sheep – pasture deposits',
+    deDE: 'Schafe – Weideausscheidungen',
+    frFR: 'Ovins – dépôts au pâturage',
+  },
+  'agr_liv_N2O-emission_meat-sheep_treated[t]': {
+    enUS: 'Sheep – manure management',
+    deDE: 'Schafe – Hofdüngermanagement',
+    frFR: 'Ovins – gestion des effluents',
+  },
+  // Agriculture main charts (agriculture_TPE_interface sector summary)
+  'agr_emissions-CO2e-product_meat-bovine[Mt]': {
+    enUS: 'Beef & veal',
+    deDE: 'Rind- und Kalbfleisch',
+    frFR: 'Viande bovine',
+  },
+  'agr_emissions-CO2e-product_meat-pig[Mt]': {
+    enUS: 'Pork',
+    deDE: 'Schweinefleisch',
+    frFR: 'Viande de porc',
+  },
+  'agr_emissions-CO2e-product_meat-poultry[Mt]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_emissions-CO2e-product_meat-other[Mt]': {
+    enUS: 'Other meat',
+    deDE: 'Anderes Fleisch',
+    frFR: 'Autres viandes',
+  },
+  'agr_emissions-CO2e-product_dairy[Mt]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_emissions-CO2e-product_eggs[Mt]': {
+    enUS: 'Eggs',
+    deDE: 'Eier',
+    frFR: 'Œufs',
+  },
+  'agr_emissions-CO2e-product_crops-soils[Mt]': {
+    enUS: 'Crops & soils',
+    deDE: 'Kulturen und Böden',
+    frFR: 'Cultures et sols',
+  },
+  'agr_emissions-CO2e-product_fuel[Mt]': {
+    enUS: 'Fuel combustion',
+    deDE: 'Treibstoffverbrennung',
+    frFR: 'Combustion de carburants',
+  },
+  'agr_emissions-CO2e-gas_CO2[Mt]': {
+    enUS: 'CO₂',
+    deDE: 'CO₂',
+    frFR: 'CO₂',
+  },
+  'agr_emissions-CO2e-gas_CH4[Mt]': {
+    enUS: 'Methane (CH₄)',
+    deDE: 'Methan (CH₄)',
+    frFR: 'Méthane (CH₄)',
+  },
+  'agr_emissions-CO2e-gas_N2O[Mt]': {
+    enUS: 'Nitrous oxide (N₂O)',
+    deDE: 'Lachgas (N₂O)',
+    frFR: "Protoxyde d'azote (N₂O)",
+  },
+  'agr_energy-demand-carrier_diesel[TWh]': {
+    enUS: 'Diesel',
+    deDE: 'Diesel',
+    frFR: 'Diesel',
+  },
+  'agr_energy-demand-carrier_oil-other[TWh]': {
+    enUS: 'Other oil products',
+    deDE: 'Andere Erdölprodukte',
+    frFR: 'Autres produits pétroliers',
+  },
+  'agr_energy-demand-carrier_gas[TWh]': {
+    enUS: 'Natural gas',
+    deDE: 'Erdgas',
+    frFR: 'Gaz naturel',
+  },
+  'agr_energy-demand-carrier_coal[TWh]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'agr_energy-demand-carrier_bioenergy[TWh]': {
+    enUS: 'Bioenergy',
+    deDE: 'Bioenergie',
+    frFR: 'Bioénergie',
+  },
+  'agr_energy-demand-carrier_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Elektrizität',
+    frFR: 'Électricité',
+  },
+  'agr_energy-demand-carrier_other[TWh]': {
+    enUS: 'Other',
+    deDE: 'Andere',
+    frFR: 'Autres',
+  },
+  'agr_food-production_meat-bovine[Gkcal]': {
+    enUS: 'Beef & veal',
+    deDE: 'Rind- und Kalbfleisch',
+    frFR: 'Viande bovine',
+  },
+  'agr_food-production_meat-pig[Gkcal]': {
+    enUS: 'Pork',
+    deDE: 'Schweinefleisch',
+    frFR: 'Viande de porc',
+  },
+  'agr_food-production_meat-poultry[Gkcal]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_food-production_meat-other[Gkcal]': {
+    enUS: 'Other meat',
+    deDE: 'Anderes Fleisch',
+    frFR: 'Autres viandes',
+  },
+  'agr_food-production_dairy[Gkcal]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_food-production_eggs[Gkcal]': {
+    enUS: 'Eggs',
+    deDE: 'Eier',
+    frFR: 'Œufs',
+  },
+  'agr_food-production_cereals[Gkcal]': {
+    enUS: 'Cereals',
+    deDE: 'Getreide',
+    frFR: 'Céréales',
+  },
+  'agr_food-production_fruit-veg[Gkcal]': {
+    enUS: 'Fruit & vegetables',
+    deDE: 'Obst und Gemüse',
+    frFR: 'Fruits et légumes',
+  },
+  'agr_food-production_oilcrops[Gkcal]': {
+    enUS: 'Oilseeds',
+    deDE: 'Ölsaaten',
+    frFR: 'Oléagineux',
+  },
+  'agr_food-production_pulses[Gkcal]': {
+    enUS: 'Pulses',
+    deDE: 'Hülsenfrüchte',
+    frFR: 'Légumineuses',
+  },
+  'agr_food-production_starch[Gkcal]': {
+    enUS: 'Potatoes & starchy roots',
+    deDE: 'Kartoffeln und Knollen',
+    frFR: 'Pommes de terre et tubercules',
+  },
+  'agr_food-production_sugarcrops[Gkcal]': {
+    enUS: 'Sugar crops',
+    deDE: 'Zuckerpflanzen',
+    frFR: 'Plantes sucrières',
+  },
   'agr_bioenergy-capacity_bgs-tec_digestor[TWh]': {
     enUS: 'Biogas, digestor',
     deDE: 'Biogas, Vergärung',
@@ -995,6 +1517,201 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Behandeltes Gülle, Schafe',
     frFR: 'Fumier traité, moutons',
   },
+  'agr_liv_population_slau_abp-dairy-milk[lsu]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_liv_population_slau_abp-hens-egg[lsu]': {
+    enUS: 'Hens eggs',
+    deDE: 'Hühnereier',
+    frFR: 'Oeufs de poule',
+  },
+  'agr_liv_population_slau_meat-bovine[lsu]': {
+    enUS: 'Bovine',
+    deDE: 'Rinder',
+    frFR: 'Bovins',
+  },
+  'agr_liv_population_slau_meat-oth-animals[lsu]': {
+    enUS: 'Other animals',
+    deDE: 'Andere Tiere',
+    frFR: 'Autres animaux',
+  },
+  'agr_liv_population_slau_meat-pig[lsu]': {
+    enUS: 'Pigs',
+    deDE: 'Schweine',
+    frFR: 'Cochons',
+  },
+  'agr_liv_population_slau_meat-poultry[lsu]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_liv_population_slau_meat-sheep[lsu]': {
+    enUS: 'Sheeps',
+    deDE: 'Schafe',
+    frFR: 'Moutons',
+  },
+  'agr_domestic-production_afw_tpe_meat-bovine[t]': {
+    enUS: 'Bovine',
+    deDE: 'Rinder',
+    frFR: 'Bovins',
+  },
+  'agr_domestic-production_afw_tpe_meat-pig[t]': {
+    enUS: 'Pigs',
+    deDE: 'Schweine',
+    frFR: 'Cochons',
+  },
+  'agr_domestic-production_afw_tpe_meat-poultry[t]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_domestic-production_afw_tpe_meat-sheep[t]': {
+    enUS: 'Sheeps',
+    deDE: 'Schafe',
+    frFR: 'Moutons',
+  },
+  'agr_domestic-production_afw_tpe_meat-oth-animals[t]': {
+    enUS: 'Other animals',
+    deDE: 'Andere Tiere',
+    frFR: 'Autres animaux',
+  },
+  'agr_domestic-production_afw_tpe_abp-dairy-milk[t]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_domestic-production_afw_tpe_abp-hens-egg[t]': {
+    enUS: 'Hens eggs',
+    deDE: 'Hühnereier',
+    frFR: 'Oeufs de poule',
+  },
+  'agr_domestic-production_afw_tpe_cereal[t]': {
+    enUS: 'Cereal',
+    deDE: 'Getreide',
+    frFR: 'Céréales',
+  },
+  'agr_domestic-production_afw_tpe_fruit[t]': {
+    enUS: 'Fruits',
+    deDE: 'Obst',
+    frFR: 'Fruits',
+  },
+  'agr_domestic-production_afw_tpe_oilcrop[t]': {
+    enUS: 'Oilcrop',
+    deDE: 'Ölpflanze',
+    frFR: 'Culture oléagineuse',
+  },
+  'agr_domestic-production_afw_tpe_pulse[t]': {
+    enUS: 'Pulse',
+    deDE: 'Hülsenfrüchte',
+    frFR: 'légumineuses',
+  },
+  'agr_domestic-production_afw_tpe_starch[t]': {
+    enUS: 'Starch',
+    deDE: 'Stärke',
+    frFR: 'Amidon',
+  },
+  'agr_domestic-production_afw_tpe_sugarcrop[t]': {
+    enUS: 'Sugarcrop',
+    deDE: 'Zuckerrüben',
+    frFR: 'Plantes sucrières',
+  },
+  'agr_domestic-production_afw_tpe_veg[t]': {
+    enUS: 'Vegetables',
+    deDE: 'Gemüse',
+    frFR: 'Légumes',
+  },
+  'agr_domestic-production_afw_tpe_rice[t]': {
+    enUS: 'Rice',
+    deDE: 'Reis',
+    frFR: 'Riz',
+  },
+  'agr_demand_tpe_pro-liv-abp-processed-offal[t]': {
+    enUS: 'Offal',
+    deDE: 'Innereien',
+    frFR: 'Abats',
+  },
+  'agr_demand_tpe_pro-liv-meat-bovine[t]': {
+    enUS: 'Bovine',
+    deDE: 'Rinder',
+    frFR: 'Bovins',
+  },
+  'agr_demand_tpe_pro-liv-meat-pig[t]': {
+    enUS: 'Pigs',
+    deDE: 'Schweine',
+    frFR: 'Cochons',
+  },
+  'agr_demand_tpe_pro-liv-meat-poultry[t]': {
+    enUS: 'Poultry',
+    deDE: 'Geflügel',
+    frFR: 'Volaille',
+  },
+  'agr_demand_tpe_pro-liv-meat-sheep[t]': {
+    enUS: 'Sheeps',
+    deDE: 'Schafe',
+    frFR: 'Moutons',
+  },
+  'agr_demand_tpe_pro-liv-meat-oth-animals[t]': {
+    enUS: 'Other animals',
+    deDE: 'Andere Tiere',
+    frFR: 'Autres animaux',
+  },
+  'agr_demand_tpe_pro-liv-abp-dairy-milk[t]': {
+    enUS: 'Dairy products',
+    deDE: 'Milchprodukte',
+    frFR: 'Produits laitiers',
+  },
+  'agr_demand_tpe_pro-liv-abp-hens-egg[t]': {
+    enUS: 'Hens eggs',
+    deDE: 'Hühnereier',
+    frFR: 'Oeufs de poule',
+  },
+  'agr_demand_tpe_crop-cereal[t]': {
+    enUS: 'Cereal',
+    deDE: 'Getreide',
+    frFR: 'Céréales',
+  },
+  'agr_demand_tpe_crop-fruit[t]': {
+    enUS: 'Fruits',
+    deDE: 'Obst',
+    frFR: 'Fruits',
+  },
+  'agr_demand_tpe_crop-oilcrop[t]': {
+    enUS: 'Oilcrop',
+    deDE: 'Ölpflanze',
+    frFR: 'Culture oléagineuse',
+  },
+  'agr_demand_tpe_crop-pulse[t]': {
+    enUS: 'Pulse',
+    deDE: 'Hülsenfrüchte',
+    frFR: 'légumineuses',
+  },
+  'agr_demand_tpe_crop-starch[t]': {
+    enUS: 'Starch',
+    deDE: 'Stärke',
+    frFR: 'Amidon',
+  },
+  'agr_demand_tpe_crop-veg[t]': {
+    enUS: 'Vegetables',
+    deDE: 'Gemüse',
+    frFR: 'Légumes',
+  },
+  'agr_demand_tpe_rice[t]': {
+    enUS: 'Rice',
+    deDE: 'Reis',
+    frFR: 'Riz',
+  },
+  'agr_demand_tpe_oth-aq-animals[t]': {
+    enUS: 'Other aquatic animals',
+    deDE: 'Sonstige Wassertiere',
+    frFR: 'Autres animaux aquatiques',
+  },
+  'agr_demand_tpe_seafood[t]': {
+    enUS: 'Seafood',
+    deDE: 'Meeresfrüchte',
+    frFR: 'Fruits de mer',
+  },
   'agr_energy-cost[MEUR]': {
     enUS: 'Fossil fuel cost (Agriculture)',
     deDE: 'Kosten fossiler Brennstoffe (Landwirtschaft)',
@@ -1405,6 +2122,76 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'F, G',
     frFR: 'F, G',
   },
+  'bld_CO2-emissions_coal[Mt]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'bld_CO2-emissions_district-heating[Mt]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'bld_CO2-emissions_electricity[Mt]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'bld_CO2-emissions_gas[Mt]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'bld_CO2-emissions_heat-pump[Mt]': {
+    enUS: 'Heat-pump',
+    deDE: 'Wärmepumpe',
+    frFR: 'Pompe à chaleur',
+  },
+  'bld_CO2-emissions_heating-oil[Mt]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'bld_CO2-emissions_other[Mt]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autre',
+  },
+  'bld_CO2-emissions_solar[Mt]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'bld_CO2-emissions_wood[Mt]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
+  'bld_CO2-emissions_residential_heating[Mt]': {
+    enUS: 'Residential, space heating',
+    deDE: 'Wohngebäude, Raumheizung',
+    frFR: 'Résidentiel, chauffage des locaux',
+  },
+  'bld_CO2-emissions_residential_hot-water[Mt]': {
+    enUS: 'Residential, hot water',
+    deDE: 'Wohngebäude, Warmwasser',
+    frFR: 'Résidentiel, eau chaude',
+  },
+  'bld_CO2-emissions_services_heating[Mt]': {
+    enUS: 'Non-residential, space heating',
+    deDE: 'Nichtwohngebäude, Raumheizung',
+    frFR: 'Non résidentiel, chauffage des locaux',
+  },
+  'bld_CO2-emissions_services_hot-water[Mt]': {
+    enUS: 'Non-residential, hot water',
+    deDE: 'Nichtwohngebäude, Warmwasser',
+    frFR: 'Non résidentiel, eau chaude',
+  },
+  'bld_emissions-CO2e[Mt]': {
+    enUS: 'Buildings',
+    deDE: 'Gebäude',
+    frFR: 'Bâtiments',
+  },
   'bld_CO2-emissions_heating_coal[Mt]': {
     enUS: 'Coal',
     deDE: 'Kohle',
@@ -1450,6 +2237,96 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Holz',
     frFR: 'Bois',
   },
+  'services_CO2-emissions_hot-water_coal[Mt]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'services_CO2-emissions_hot-water_district-heating[Mt]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'services_CO2-emissions_hot-water_electricity[Mt]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'services_CO2-emissions_hot-water_gas[Mt]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'services_CO2-emissions_hot-water_heat-pump[Mt]': {
+    enUS: 'Heat-pump',
+    deDE: 'Wärmepumpe',
+    frFR: 'Pompe à chaleur',
+  },
+  'services_CO2-emissions_hot-water_heating-oil[Mt]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'services_CO2-emissions_hot-water_other[Mt]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autre',
+  },
+  'services_CO2-emissions_hot-water_solar[Mt]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'services_CO2-emissions_hot-water_wood[Mt]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
+  'bld_hotwater_CO2-emissions_coal[Mt]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'bld_hotwater_CO2-emissions_district-heating[Mt]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'bld_hotwater_CO2-emissions_electricity[Mt]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'bld_hotwater_CO2-emissions_gas[Mt]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'bld_hotwater_CO2-emissions_heat-pump[Mt]': {
+    enUS: 'Heat-pump',
+    deDE: 'Wärmepumpe',
+    frFR: 'Pompe à chaleur',
+  },
+  'bld_hotwater_CO2-emissions_heating-oil[Mt]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'bld_hotwater_CO2-emissions_other[Mt]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autre',
+  },
+  'bld_hotwater_CO2-emissions_solar[Mt]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'bld_hotwater_CO2-emissions_wood[Mt]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
   'bld_Tint-heating_B': {
     enUS: 'A, B',
     deDE: 'A, B',
@@ -1484,6 +2361,56 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'Ambient-heat',
     deDE: 'Umgebungswärme',
     frFR: 'Chaleur ambiante',
+  },
+  'bld_energy-demand_heating_other-tech[TWh]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autres',
+  },
+  'bld_heating_other-tech[TWh]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autres',
+  },
+  'bld_energy-demand_residential_space-heating[TWh]': {
+    enUS: 'Residential, space heating',
+    deDE: 'Wohngebäude, Raumheizung',
+    frFR: 'Résidentiel, chauffage des locaux',
+  },
+  'bld_energy-demand_residential_hot-water[TWh]': {
+    enUS: 'Residential, hot water',
+    deDE: 'Wohngebäude, Warmwasser',
+    frFR: 'Résidentiel, eau chaude',
+  },
+  'bld_energy-demand_residential_appliances[TWh]': {
+    enUS: 'Residential, appliances',
+    deDE: 'Wohngebäude, Geräte',
+    frFR: 'Résidentiel, appareils',
+  },
+  'bld_energy-demand_residential_lighting[TWh]': {
+    enUS: 'Residential, lighting',
+    deDE: 'Wohngebäude, Beleuchtung',
+    frFR: 'Résidentiel, éclairage',
+  },
+  'bld_energy-demand_non-residential_space-heating[TWh]': {
+    enUS: 'Non-residential, space heating',
+    deDE: 'Nichtwohngebäude, Raumheizung',
+    frFR: 'Non résidentiel, chauffage des locaux',
+  },
+  'bld_energy-demand_non-residential_hot-water[TWh]': {
+    enUS: 'Non-residential, hot water',
+    deDE: 'Nichtwohngebäude, Warmwasser',
+    frFR: 'Non résidentiel, eau chaude',
+  },
+  'bld_energy-demand_non-residential_appliances[TWh]': {
+    enUS: 'Non-residential, appliances',
+    deDE: 'Nichtwohngebäude, Geräte',
+    frFR: 'Non résidentiel, appareils',
+  },
+  'bld_energy-demand_non-residential_lighting[TWh]': {
+    enUS: 'Non-residential, lighting',
+    deDE: 'Nichtwohngebäude, Beleuchtung',
+    frFR: 'Non résidentiel, éclairage',
   },
   'bld_energy-demand_heating_coal[TWh]': {
     enUS: 'Coal',
@@ -1530,6 +2457,161 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Holz',
     frFR: 'Bois',
   },
+  'bld_energy-demand_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'bld_energy-demand_heat-pump[TWh]': {
+    enUS: 'Elec. (heat-pump)',
+    deDE: 'Elec. (Wärmepumpe)',
+    frFR: 'Élec. (pompe à chaleur)',
+  },
+  'bld_energy-demand_ambient-heat[TWh]': {
+    enUS: 'Ambient-heat',
+    deDE: 'Umgebungswärme',
+    frFR: 'Chaleur ambiante',
+  },
+  'bld_energy-demand_district-heating[TWh]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'bld_energy-demand_gas[TWh]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'bld_energy-demand_heating-oil[TWh]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'bld_energy-demand_coal[TWh]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'bld_energy-demand_wood[TWh]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
+  'bld_energy-demand_solar[TWh]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'bld_energy-demand_other-tech[TWh]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autres',
+  },
+  'bld_energy-demand_residential_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'bld_energy-demand_residential_heat-pump[TWh]': {
+    enUS: 'Elec. (heat-pump)',
+    deDE: 'Elec. (Wärmepumpe)',
+    frFR: 'Élec. (pompe à chaleur)',
+  },
+  'bld_energy-demand_residential_ambient-heat[TWh]': {
+    enUS: 'Ambient-heat',
+    deDE: 'Umgebungswärme',
+    frFR: 'Chaleur ambiante',
+  },
+  'bld_energy-demand_residential_district-heating[TWh]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'bld_energy-demand_residential_gas[TWh]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'bld_energy-demand_residential_heating-oil[TWh]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'bld_energy-demand_residential_coal[TWh]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'bld_energy-demand_residential_wood[TWh]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
+  'bld_energy-demand_residential_solar[TWh]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'bld_energy-demand_residential_other-tech[TWh]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autres',
+  },
+  'bld_energy-demand_non-residential_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'bld_energy-demand_non-residential_heat-pump[TWh]': {
+    enUS: 'Elec. (heat-pump)',
+    deDE: 'Elec. (Wärmepumpe)',
+    frFR: 'Élec. (pompe à chaleur)',
+  },
+  'bld_energy-demand_non-residential_ambient-heat[TWh]': {
+    enUS: 'Ambient-heat',
+    deDE: 'Umgebungswärme',
+    frFR: 'Chaleur ambiante',
+  },
+  'bld_energy-demand_non-residential_district-heating[TWh]': {
+    enUS: 'District-heating',
+    deDE: 'Fernwärme',
+    frFR: 'Chauffage à distance',
+  },
+  'bld_energy-demand_non-residential_gas[TWh]': {
+    enUS: 'Gas',
+    deDE: 'Gas',
+    frFR: 'Gaz',
+  },
+  'bld_energy-demand_non-residential_heating-oil[TWh]': {
+    enUS: 'Heating-oil',
+    deDE: 'Heizöl',
+    frFR: 'Huile de chauffage',
+  },
+  'bld_energy-demand_non-residential_coal[TWh]': {
+    enUS: 'Coal',
+    deDE: 'Kohle',
+    frFR: 'Charbon',
+  },
+  'bld_energy-demand_non-residential_wood[TWh]': {
+    enUS: 'Wood',
+    deDE: 'Holz',
+    frFR: 'Bois',
+  },
+  'bld_energy-demand_non-residential_solar[TWh]': {
+    enUS: 'Solar-heat',
+    deDE: 'Solarwärme',
+    frFR: 'Chaleur solaire',
+  },
+  'bld_energy-demand_non-residential_other-tech[TWh]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autres',
+  },
+  'bld_energy-demand_total[TWh]': {
+    enUS: 'Buildings',
+    deDE: 'Gebäude',
+    frFR: 'Bâtiments',
+  },
   'bld_energy-demand_hot-water_electricity[TWh]': {
     enUS: 'Electricity hot water',
     deDE: 'Elektrizität Warmwasser',
@@ -1544,6 +2626,86 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'NaN',
     deDE: 'NaN',
     frFR: 'NaN',
+  },
+  'bld_floor-area_stock_residential_F[Mm2]': {
+    enUS: 'F, G',
+    deDE: 'F, G',
+    frFR: 'F, G',
+  },
+  'bld_floor-area_stock_residential_E[Mm2]': {
+    enUS: 'E',
+    deDE: 'E',
+    frFR: 'E',
+  },
+  'bld_floor-area_stock_residential_D[Mm2]': {
+    enUS: 'D',
+    deDE: 'D',
+    frFR: 'D',
+  },
+  'bld_floor-area_stock_residential_C[Mm2]': {
+    enUS: 'C',
+    deDE: 'C',
+    frFR: 'C',
+  },
+  'bld_floor-area_stock_residential_B[Mm2]': {
+    enUS: 'A, B',
+    deDE: 'A, B',
+    frFR: 'A, B',
+  },
+  'bld_floor-area_residential_new-cumulated[Mm2]': {
+    enUS: 'New',
+    deDE: 'Neu',
+    frFR: 'Neuf',
+  },
+  'bld_floor-area_residential_renovated-cumulated[Mm2]': {
+    enUS: 'Renovated since 1990',
+    deDE: 'Seit 1990 renoviert',
+    frFR: 'Rénové depuis 1990',
+  },
+  'bld_floor-area_residential_unrenovated-cumulated[Mm2]': {
+    enUS: 'Unrenovated',
+    deDE: 'Unrenoviert',
+    frFR: 'Non rénové',
+  },
+  'bld_floor-area_stock_non-residential_F[Mm2]': {
+    enUS: 'F, G',
+    deDE: 'F, G',
+    frFR: 'F, G',
+  },
+  'bld_floor-area_stock_non-residential_E[Mm2]': {
+    enUS: 'E',
+    deDE: 'E',
+    frFR: 'E',
+  },
+  'bld_floor-area_stock_non-residential_D[Mm2]': {
+    enUS: 'D',
+    deDE: 'D',
+    frFR: 'D',
+  },
+  'bld_floor-area_stock_non-residential_C[Mm2]': {
+    enUS: 'C',
+    deDE: 'C',
+    frFR: 'C',
+  },
+  'bld_floor-area_stock_non-residential_B[Mm2]': {
+    enUS: 'A, B',
+    deDE: 'A, B',
+    frFR: 'A, B',
+  },
+  'bld_floor-area_non-residential_new-cumulated[Mm2]': {
+    enUS: 'New',
+    deDE: 'Neu',
+    frFR: 'Neuf',
+  },
+  'bld_floor-area_non-residential_renovated-cumulated[Mm2]': {
+    enUS: 'Renovated since 1990',
+    deDE: 'Seit 1990 renoviert',
+    frFR: 'Rénové depuis 1990',
+  },
+  'bld_floor-area_non-residential_unrenovated-cumulated[Mm2]': {
+    enUS: 'Unrenovated',
+    deDE: 'Unrenoviert',
+    frFR: 'Non rénové',
   },
   'bld_floor-area_new-cumulated[Mm2]': {
     enUS: 'New',
@@ -1619,6 +2781,26 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'Heat-pump COP, F-G',
     deDE: 'Wärmepumpe COP, F-G',
     frFR: 'COP pompe à chaleur, F-G',
+  },
+  'bld_heating-mix-fossil_multi-family-households_B': {
+    enUS: 'Fossil heating share, multi-family, A-B',
+    deDE: 'Anteil fossile Heizung, Mehrfamilienhaus, A-B',
+    frFR: 'Part chauffage fossile, immeuble, A-B',
+  },
+  'bld_heating-mix-fossil_multi-family-households_F': {
+    enUS: 'Fossil heating share, multi-family, F-G',
+    deDE: 'Anteil fossile Heizung, Mehrfamilienhaus, F-G',
+    frFR: 'Part chauffage fossile, immeuble, F-G',
+  },
+  'bld_heating-mix-fossil_single-family-households_B': {
+    enUS: 'Fossil heating share, single-family, A-B',
+    deDE: 'Anteil fossile Heizung, Einfamilienhaus, A-B',
+    frFR: 'Part chauffage fossile, maison individuelle, A-B',
+  },
+  'bld_heating-mix-fossil_single-family-households_F': {
+    enUS: 'Fossil heating share, single-family, F-G',
+    deDE: 'Anteil fossile Heizung, Einfamilienhaus, F-G',
+    frFR: 'Part chauffage fossile, maison individuelle, F-G',
   },
   'bld_heating-mix_multi-family-households_B_district-heating': {
     enUS: 'mfh, A-B, district-heating',
@@ -2834,6 +4016,101 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'NaN',
     deDE: 'NaN',
     frFR: 'NaN',
+  },
+  'ind_emissions_CH4[Mt]': {
+    enUS: 'CH4',
+    deDE: 'CH4',
+    frFR: 'CH4',
+  },
+  'ind_emissions_CO2[Mt]': {
+    enUS: 'CO2',
+    deDE: 'CO2',
+    frFR: 'CO2',
+  },
+  'ind_emissions_N2O[Mt]': {
+    enUS: 'N2O',
+    deDE: 'N2O',
+    frFR: 'N2O',
+  },
+  'ind_material-production_aluminium[kt]': {
+    enUS: 'Aluminium',
+    deDE: 'Aluminium',
+    frFR: 'Aluminium',
+  },
+  'ind_material-production_cement[kt]': {
+    enUS: 'Cement',
+    deDE: 'Zement',
+    frFR: 'Ciment',
+  },
+  'ind_material-production_chem[kt]': {
+    enUS: 'Chemicals',
+    deDE: 'Chemie',
+    frFR: 'Chimie',
+  },
+  'ind_material-production_copper[kt]': {
+    enUS: 'Copper',
+    deDE: 'Kupfer',
+    frFR: 'Cuivre',
+  },
+  'ind_material-production_fbt[kt]': {
+    enUS: 'Food, beverages, tobacco',
+    deDE: 'Lebensmittel, Getränke, Tabak',
+    frFR: 'Aliments, boissons, tabac',
+  },
+  'ind_material-production_glass[kt]': {
+    enUS: 'Glass',
+    deDE: 'Glas',
+    frFR: 'Verre',
+  },
+  'ind_material-production_lime[kt]': {
+    enUS: 'Lime',
+    deDE: 'Kalk',
+    frFR: 'Chaux',
+  },
+  'ind_material-production_mae[kt]': {
+    enUS: 'Machinery equip.',
+    deDE: 'Maschinen und Geräte',
+    frFR: 'Matériel de machinerie',
+  },
+  'ind_material-production_ois[kt]': {
+    enUS: 'Other industries',
+    deDE: 'Sonstige Industrien',
+    frFR: 'Autres industries',
+  },
+  'ind_material-production_other[kt]': {
+    enUS: 'Other',
+    deDE: 'Sonstige',
+    frFR: 'Autre',
+  },
+  'ind_material-production_paper[kt]': {
+    enUS: 'Paper',
+    deDE: 'Papier',
+    frFR: 'Papier',
+  },
+  'ind_material-production_steel[kt]': {
+    enUS: 'Steel',
+    deDE: 'Stahl',
+    frFR: 'Acier',
+  },
+  'ind_material-production_textiles[kt]': {
+    enUS: 'Textiles',
+    deDE: 'Textilien',
+    frFR: 'Textiles',
+  },
+  'ind_material-production_timber[kt]': {
+    enUS: 'Timber',
+    deDE: 'Bauholz',
+    frFR: "Bois d'œuvre",
+  },
+  'ind_material-production_tra-equip[kt]': {
+    enUS: 'Transport equip.',
+    deDE: 'Transportausrüstung',
+    frFR: 'Équipement de transport',
+  },
+  'ind_material-production_wwp[kt]': {
+    enUS: 'Wood, wood products',
+    deDE: 'Holz, Holzprodukte',
+    frFR: 'Bois, produits du bois',
   },
   'ind_CO2-emissions-CC_aluminium_prim[Mt]': {
     enUS: 'Aluminium Primary',
@@ -5235,16 +6512,6 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Verluste',
     frFR: 'Pertes',
   },
-  'pow_production_Dam[TWh]': {
-    enUS: 'Dam',
-    deDE: 'Speicherkraftwerk',
-    frFR: 'Barrage',
-  },
-  'pow_production_RoR[TWh]': {
-    enUS: 'Run-of-River',
-    deDE: 'Laufwasserkraftwerk',
-    frFR: 'Au fil de l’eau',
-  },
   'pow_production_PV-roof[TWh]': {
     enUS: 'PV-roof',
     deDE: 'PV-dach',
@@ -5260,25 +6527,25 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Kernenergie',
     frFR: 'Nucléaire',
   },
+  'pow_production_Hydro[TWh]': {
+    enUS: 'Hydro',
+    deDE: 'Wasserkraft',
+    frFR: 'Hydraulique',
+  },
+  'pow_production_Oil[TWh]': {
+    enUS: 'Oil',
+    deDE: 'Öl',
+    frFR: 'Pétrole',
+  },
+  'pow_production_Waste[TWh]': {
+    enUS: 'Waste',
+    deDE: 'Abfall',
+    frFR: 'Déchets',
+  },
   'pow_production_Gas[TWh]': {
     enUS: 'Gas',
     deDE: 'Gaskraftwerk',
     frFR: 'Gaz',
-  },
-  'pow_production_GasCC-CCS[TWh]': {
-    enUS: 'Gas-CCS',
-    deDE: 'Gaskraftwerk mit CCS',
-    frFR: 'Gaz avec CSC',
-  },
-  'pow_capacity_Dam[GW]': {
-    enUS: 'Dam',
-    deDE: 'Speicherkraftwerk',
-    frFR: 'Barrage',
-  },
-  'pow_capacity_RoR[GW]': {
-    enUS: 'Run-of-River',
-    deDE: 'Laufwasserkraftwerk',
-    frFR: 'Au fil de l’eau',
   },
   'pow_capacity_PV-roof[GW]': {
     enUS: 'PV-roof',
@@ -5295,15 +6562,95 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Kernenergie',
     frFR: 'Nucléaire',
   },
+  'pow_capacity_Hydro[GW]': {
+    enUS: 'Hydro',
+    deDE: 'Wasserkraft',
+    frFR: 'Hydraulique',
+  },
+  'pow_capacity_Oil[GW]': {
+    enUS: 'Oil',
+    deDE: 'Öl',
+    frFR: 'Pétrole',
+  },
+  'pow_capacity_Waste[GW]': {
+    enUS: 'Waste',
+    deDE: 'Abfall',
+    frFR: 'Déchets',
+  },
   'pow_capacity_Gas[GW]': {
     enUS: 'Gas',
     deDE: 'Gaskraftwerk',
     frFR: 'Gaz',
   },
-  'pow_capacity_GasCC-CCS[GW]': {
-    enUS: 'Gas-CCS',
-    deDE: 'Gaskraftwerk mit CCS',
-    frFR: 'Gaz avec CSC',
+  'pow_capacity-cantonal_PV-roof[GW]': {
+    enUS: 'PV-roof',
+    deDE: 'PV-dach',
+    frFR: 'PV toiture',
+  },
+  'pow_capacity-cantonal_WindOn[GW]': {
+    enUS: 'Wind-onshore',
+    deDE: 'Onshore-Windkraft',
+    frFR: 'Éolien terrestre',
+  },
+  'pow_capacity-cantonal_Nuclear[GW]': {
+    enUS: 'Nuclear',
+    deDE: 'Kernenergie',
+    frFR: 'Nucléaire',
+  },
+  'pow_capacity-cantonal_Hydro[GW]': {
+    enUS: 'Hydro',
+    deDE: 'Wasserkraft',
+    frFR: 'Hydraulique',
+  },
+  'pow_capacity-cantonal_Oil[GW]': {
+    enUS: 'Oil',
+    deDE: 'Öl',
+    frFR: 'Pétrole',
+  },
+  'pow_capacity-cantonal_Waste[GW]': {
+    enUS: 'Waste',
+    deDE: 'Abfall',
+    frFR: 'Déchets',
+  },
+  'pow_capacity-cantonal_Gas[GW]': {
+    enUS: 'Gas',
+    deDE: 'Gaskraftwerk',
+    frFR: 'Gaz',
+  },
+  'pow_production-cantonal_PV-roof[TWh]': {
+    enUS: 'PV-roof',
+    deDE: 'PV-dach',
+    frFR: 'PV toiture',
+  },
+  'pow_production-cantonal_WindOn[TWh]': {
+    enUS: 'Wind-onshore',
+    deDE: 'Onshore-Windkraft',
+    frFR: 'Éolien terrestre',
+  },
+  'pow_production-cantonal_Nuclear[TWh]': {
+    enUS: 'Nuclear',
+    deDE: 'Kernenergie',
+    frFR: 'Nucléaire',
+  },
+  'pow_production-cantonal_Hydro[TWh]': {
+    enUS: 'Hydro',
+    deDE: 'Wasserkraft',
+    frFR: 'Hydraulique',
+  },
+  'pow_production-cantonal_Oil[TWh]': {
+    enUS: 'Oil',
+    deDE: 'Öl',
+    frFR: 'Pétrole',
+  },
+  'pow_production-cantonal_Waste[TWh]': {
+    enUS: 'Waste',
+    deDE: 'Abfall',
+    frFR: 'Déchets',
+  },
+  'pow_production-cantonal_Gas[TWh]': {
+    enUS: 'Gas',
+    deDE: 'Gaskraftwerk',
+    frFR: 'Gaz',
   },
   'bld_energy-consumption[TWh]': {
     enUS: 'Buildings',
@@ -5600,6 +6947,266 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Güterverkehr',
     frFR: 'Transport de marchandises',
   },
+  'tra_emissions-CO2e_passenger_metrotram[Mt]': {
+    enUS: 'Metro-Tram',
+    deDE: 'Metro-Tram',
+    frFR: 'Métro-Tram',
+  },
+  'tra_emissions-CO2e_freight_HDV[Mt]': {
+    enUS: 'Trucks',
+    deDE: 'Lastwagen',
+    frFR: 'Camions',
+  },
+  'tra_emissions-CO2e_freight_rail[Mt]': {
+    enUS: 'Rail (freight)',
+    deDE: 'Eisenbahn (Güter)',
+    frFR: 'Ferroviaire (fret)',
+  },
+  'tra_emissions-CO2e_freight_IWW[Mt]': {
+    enUS: 'Inland waterways',
+    deDE: 'Binnenschifffahrt',
+    frFR: 'Voies navigables',
+  },
+  'tra_emissions-CO2e_freight_marine[Mt]': {
+    enUS: 'Marine',
+    deDE: 'Seeverkehr',
+    frFR: 'Maritime',
+  },
+  'tra_emissions-CO2e_freight_aviation[Mt]': {
+    enUS: 'Aviation (freight)',
+    deDE: 'Luftverkehr (Güter)',
+    frFR: 'Aviation (fret)',
+  },
+  'tra_emissions-CO2e-by-fuel_diesel[Mt]': {
+    enUS: 'Diesel',
+    deDE: 'Diesel',
+    frFR: 'Diesel',
+  },
+  'tra_emissions-CO2e-by-fuel_gasoline[Mt]': {
+    enUS: 'Gasoline',
+    deDE: 'Benzin',
+    frFR: 'Essence',
+  },
+  'tra_emissions-CO2e-by-fuel_gas[Mt]': {
+    enUS: 'Natural gas',
+    deDE: 'Erdgas',
+    frFR: 'Gaz naturel',
+  },
+  'tra_emissions-CO2e-by-fuel_kerosene[Mt]': {
+    enUS: 'Kerosene',
+    deDE: 'Kerosin',
+    frFR: 'Kérosène',
+  },
+  'tra_emissions-CO2e-by-fuel_marine-fuel-oil[Mt]': {
+    enUS: 'Marine fuel oil',
+    deDE: 'Schiffsdiesel',
+    frFR: 'Fioul marin',
+  },
+  'tra_emissions-CO2e-by-fuel_hydrogen[Mt]': {
+    enUS: 'Hydrogen',
+    deDE: 'Wasserstoff',
+    frFR: 'Hydrogène',
+  },
+  'tra_emissions-CO2e-by-fuel_SAF[Mt]': {
+    enUS: 'Sustainable aviation fuel',
+    deDE: 'Nachhaltiger Flugkraftstoff',
+    frFR: "Carburant d'aviation durable",
+  },
+  'tra_energy-demand-by-fuel_diesel[TWh]': {
+    enUS: 'Diesel',
+    deDE: 'Diesel',
+    frFR: 'Diesel',
+  },
+  'tra_energy-demand-by-fuel_gasoline[TWh]': {
+    enUS: 'Gasoline',
+    deDE: 'Benzin',
+    frFR: 'Essence',
+  },
+  'tra_energy-demand-by-fuel_gas[TWh]': {
+    enUS: 'Natural gas',
+    deDE: 'Erdgas',
+    frFR: 'Gaz naturel',
+  },
+  'tra_energy-demand-by-fuel_kerosene[TWh]': {
+    enUS: 'Kerosene',
+    deDE: 'Kerosin',
+    frFR: 'Kérosène',
+  },
+  'tra_energy-demand-by-fuel_marine-fuel-oil[TWh]': {
+    enUS: 'Marine fuel oil',
+    deDE: 'Schiffsdiesel',
+    frFR: 'Fioul marin',
+  },
+  'tra_energy-demand-by-fuel_hydrogen[TWh]': {
+    enUS: 'Hydrogen',
+    deDE: 'Wasserstoff',
+    frFR: 'Hydrogène',
+  },
+  'tra_energy-demand-by-fuel_biofuels[TWh]': {
+    enUS: 'Biofuels',
+    deDE: 'Biokraftstoffe',
+    frFR: 'Biocarburants',
+  },
+  'tra_energy-demand-by-fuel_efuels[TWh]': {
+    enUS: 'E-fuels',
+    deDE: 'E-Fuels',
+    frFR: 'E-carburants',
+  },
+  'tra_energy-demand-by-fuel_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'tra_emissions-CO2e-main-mode_aviation-passenger[Mt]': {
+    enUS: 'Aviation (passenger)',
+    deDE: 'Luftverkehr (Personen)',
+    frFR: 'Aviation (passagers)',
+  },
+  'tra_emissions-CO2e-main-mode_aviation-freight[Mt]': {
+    enUS: 'Aviation (freight)',
+    deDE: 'Luftverkehr (Güter)',
+    frFR: 'Aviation (fret)',
+  },
+  'tra_emissions-CO2e-main-mode_trucks[Mt]': {
+    enUS: 'Trucks',
+    deDE: 'Lastwagen',
+    frFR: 'Camions',
+  },
+  'tra_emissions-CO2e-main-mode_cars[Mt]': {
+    enUS: 'Cars',
+    deDE: 'Autos',
+    frFR: 'Voitures',
+  },
+  'tra_emissions-CO2e-main-mode_other-freight[Mt]': {
+    enUS: 'Other (freight)',
+    deDE: 'Andere (Güter)',
+    frFR: 'Autres (fret)',
+  },
+  'tra_emissions-CO2e-main-mode_other-passenger[Mt]': {
+    enUS: 'Other (passenger)',
+    deDE: 'Andere (Personen)',
+    frFR: 'Autres (passagers)',
+  },
+  'tra_emissions-CO2e-main-mode_rail-passenger[Mt]': {
+    enUS: 'Rail (passenger)',
+    deDE: 'Eisenbahn (Personen)',
+    frFR: 'Ferroviaire (passagers)',
+  },
+  'tra_emissions-CO2e-main-mode_rail-freight[Mt]': {
+    enUS: 'Rail (freight)',
+    deDE: 'Eisenbahn (Güter)',
+    frFR: 'Ferroviaire (fret)',
+  },
+  'tra_energy-demand-main-mode_aviation-passenger[TWh]': {
+    enUS: 'Aviation (passenger)',
+    deDE: 'Luftverkehr (Personen)',
+    frFR: 'Aviation (passagers)',
+  },
+  'tra_energy-demand-main-mode_aviation-freight[TWh]': {
+    enUS: 'Aviation (freight)',
+    deDE: 'Luftverkehr (Güter)',
+    frFR: 'Aviation (fret)',
+  },
+  'tra_energy-demand-main-mode_trucks[TWh]': {
+    enUS: 'Trucks',
+    deDE: 'Lastwagen',
+    frFR: 'Camions',
+  },
+  'tra_energy-demand-main-mode_cars[TWh]': {
+    enUS: 'Cars',
+    deDE: 'Autos',
+    frFR: 'Voitures',
+  },
+  'tra_energy-demand-main-mode_other-freight[TWh]': {
+    enUS: 'Other (freight)',
+    deDE: 'Andere (Güter)',
+    frFR: 'Autres (fret)',
+  },
+  'tra_energy-demand-main-mode_other-passenger[TWh]': {
+    enUS: 'Other (passenger)',
+    deDE: 'Andere (Personen)',
+    frFR: 'Autres (passagers)',
+  },
+  'tra_energy-demand-main-mode_rail-passenger[TWh]': {
+    enUS: 'Rail (passenger)',
+    deDE: 'Eisenbahn (Personen)',
+    frFR: 'Ferroviaire (passagers)',
+  },
+  'tra_energy-demand-main-mode_rail-freight[TWh]': {
+    enUS: 'Rail (freight)',
+    deDE: 'Eisenbahn (Güter)',
+    frFR: 'Ferroviaire (fret)',
+  },
+  'tra_emissions-CO2e-main-fuel_kerosene[Mt]': {
+    enUS: 'Kerosene',
+    deDE: 'Kerosin',
+    frFR: 'Kérosène',
+  },
+  'tra_emissions-CO2e-main-fuel_diesel[Mt]': {
+    enUS: 'Diesel',
+    deDE: 'Diesel',
+    frFR: 'Diesel',
+  },
+  'tra_emissions-CO2e-main-fuel_other-fossil[Mt]': {
+    enUS: 'Other fossil',
+    deDE: 'Andere fossile',
+    frFR: 'Autres fossiles',
+  },
+  'tra_emissions-CO2e-main-fuel_gasoline[Mt]': {
+    enUS: 'Gasoline',
+    deDE: 'Benzin',
+    frFR: 'Essence',
+  },
+  'tra_emissions-CO2e-main-fuel_other-renewable[Mt]': {
+    enUS: 'Other renewable',
+    deDE: 'Andere erneuerbare',
+    frFR: 'Autres renouvelables',
+  },
+  'tra_energy-demand-main-fuel_kerosene[TWh]': {
+    enUS: 'Kerosene',
+    deDE: 'Kerosin',
+    frFR: 'Kérosène',
+  },
+  'tra_energy-demand-main-fuel_diesel[TWh]': {
+    enUS: 'Diesel',
+    deDE: 'Diesel',
+    frFR: 'Diesel',
+  },
+  'tra_energy-demand-main-fuel_other-fossil[TWh]': {
+    enUS: 'Other fossil',
+    deDE: 'Andere fossile',
+    frFR: 'Autres fossiles',
+  },
+  'tra_energy-demand-main-fuel_gasoline[TWh]': {
+    enUS: 'Gasoline',
+    deDE: 'Benzin',
+    frFR: 'Essence',
+  },
+  'tra_energy-demand-main-fuel_other-renewable[TWh]': {
+    enUS: 'Other renewable',
+    deDE: 'Andere erneuerbare',
+    frFR: 'Autres renouvelables',
+  },
+  'tra_energy-demand-main-fuel_electricity[TWh]': {
+    enUS: 'Electricity',
+    deDE: 'Strom',
+    frFR: 'Électricité',
+  },
+  'tra_emissions-CO2e_passenger-land[Mt]': {
+    enUS: 'Transport passenger (land)',
+    deDE: 'Personenverkehr (Land)',
+    frFR: 'Transport passagers (terrestre)',
+  },
+  'tra_energy-demand_passenger-land[TWh]': {
+    enUS: 'Transport passenger (land)',
+    deDE: 'Personenverkehr (Land)',
+    frFR: 'Transport passagers (terrestre)',
+  },
+  'tra_energy-demand_freight[TWh]': {
+    enUS: 'Freight',
+    deDE: 'Güterverkehr',
+    frFR: 'Transport de marchandises',
+  },
   'tra_emissions-CO2e_passenger[Mt]': {
     enUS: 'Passenger',
     deDE: 'Personenverkehr',
@@ -5616,9 +7223,9 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Voitures',
   },
   'tra_emissions-CO2e_passenger_aviation[Mt]': {
-    enUS: 'Aviation',
-    deDE: 'Luftverkehr',
-    frFR: 'Aviation',
+    enUS: 'Aviation (passenger)',
+    deDE: 'Luftverkehr (Personen)',
+    frFR: 'Aviation (passagers)',
   },
   'tra_emissions-CO2e_passenger_bus[Mt]': {
     enUS: 'Bus',
@@ -5626,31 +7233,31 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Bus',
   },
   'tra_emissions-CO2e_passenger_rail[Mt]': {
-    enUS: 'Rail',
-    deDE: 'Eisenbahn',
-    frFR: 'Ferroviaire',
+    enUS: 'Rail (passenger)',
+    deDE: 'Eisenbahn (Personen)',
+    frFR: 'Ferroviaire (passagers)',
   },
-  'tra_emissions_freight_HDV_CO2[Mt]': {
+  'tra_freight_emissions_HDV_CO2[Mt]': {
     enUS: 'Trucks',
     deDE: 'Lastkraftwagen',
     frFR: 'Camions',
   },
-  'tra_emissions_freight_IWW_CO2[Mt]': {
+  'tra_freight_emissions_IWW_CO2[Mt]': {
     enUS: 'Internal waterways',
     deDE: 'Inlandswasserstraßen',
     frFR: 'Voies navigables intérieures',
   },
-  'tra_emissions_freight_aviation_CO2[Mt]': {
+  'tra_freight_emissions_aviation_CO2[Mt]': {
     enUS: 'Aviation',
     deDE: 'Luftverkehr',
     frFR: 'Aviation',
   },
-  'tra_emissions_freight_marine_CO2[Mt]': {
+  'tra_freight_emissions_marine_CO2[Mt]': {
     enUS: 'Marine',
     deDE: 'Seeverkehr',
     frFR: 'Maritime',
   },
-  'tra_emissions_freight_rail_CO2[Mt]': {
+  'tra_freight_emissions_rail_CO2[Mt]': {
     enUS: 'Rail',
     deDE: 'Eisenbahn',
     frFR: 'Ferroviaire',
@@ -5726,9 +7333,9 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Voies navigables intérieures',
   },
   'tra_freight_energy-demand-by-mode_aviation[TWh]': {
-    enUS: 'Aviation',
-    deDE: 'Luftfahrt',
-    frFR: 'Aviation',
+    enUS: 'Aviation (freight)',
+    deDE: 'Luftfahrt (Güter)',
+    frFR: 'Aviation (fret)',
   },
   'tra_freight_energy-demand-by-mode_marine[TWh]': {
     enUS: 'Marine',
@@ -5736,9 +7343,9 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Marine',
   },
   'tra_freight_energy-demand-by-mode_rail[TWh]': {
-    enUS: 'Rail',
-    deDE: 'Eisenbahn',
-    frFR: 'Ferroviaire',
+    enUS: 'Rail (freight)',
+    deDE: 'Eisenbahn (Güter)',
+    frFR: 'Ferroviaire (fret)',
   },
   'tra_freight_technology-share-fleet_HDVH_BEV[%]': {
     enUS: 'Electric truck',
@@ -5885,6 +7492,21 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Biodiesel',
     frFR: 'Biodiesel',
   },
+  'tra_passenger_energy-demand-by-fuel_biogasoline[TWh]': {
+    enUS: 'Biogasoline',
+    deDE: 'Biobenzin',
+    frFR: 'Bioessence',
+  },
+  'tra_passenger_energy-demand-by-fuel_kerosenebio[TWh]': {
+    enUS: 'Bio-kerosene',
+    deDE: 'Bio-Kerosin',
+    frFR: 'Biokérosène',
+  },
+  'tra_freight_energy-demand-by-fuel_biogasoline[TWh]': {
+    enUS: 'Biogasoline',
+    deDE: 'Biobenzin',
+    frFR: 'Bioessence',
+  },
   'tra_passenger_energy-demand-by-fuel_bioethanol[TWh]': {
     enUS: 'Bioethanol',
     deDE: 'Bioethanol',
@@ -5941,9 +7563,9 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Voitures',
   },
   'tra_passenger_energy-demand-by-mode_aviation[TWh]': {
-    enUS: 'Aviation',
-    deDE: 'Luftfahrt',
-    frFR: 'Aviation',
+    enUS: 'Aviation (passenger)',
+    deDE: 'Luftfahrt (Personen)',
+    frFR: 'Aviation (passagers)',
   },
   'tra_passenger_energy-demand-by-mode_bus[TWh]': {
     enUS: 'Bus',
@@ -5956,9 +7578,9 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     frFR: 'Métro-Tram',
   },
   'tra_passenger_energy-demand-by-mode_rail[TWh]': {
-    enUS: 'Rail',
-    deDE: 'Eisenbahn',
-    frFR: 'Ferroviaire',
+    enUS: 'Rail (passenger)',
+    deDE: 'Eisenbahn (Personen)',
+    frFR: 'Ferroviaire (passagers)',
   },
   'tra_passenger_energy-demand_aviation_SAF[TWh]': {
     enUS: 'SAF-fueled',
@@ -6125,6 +7747,61 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     deDE: 'Bahn',
     frFR: 'Ferroviaire',
   },
+  'tra_freight_technology-share_new_HDVH_BEV': {
+    enUS: 'Electric heavy trucks',
+    deDE: 'Elektrische schwere Lkw',
+    frFR: 'Camions lourds électriques',
+  },
+  'tra_freight_technology-share_new_HDVH_FCEV': {
+    enUS: 'Fuel cell (hydrogen) heavy trucks',
+    deDE: 'Brennstoffzellen-Lkw schwer (Wasserstoff)',
+    frFR: 'Camions lourds à pile à combustible (hydrogène)',
+  },
+  'tra_freight_technology-share_new_HDVM_BEV': {
+    enUS: 'Electric medium trucks',
+    deDE: 'Elektrische mittelschwere Lkw',
+    frFR: 'Camions moyens électriques',
+  },
+  'tra_freight_technology-share_new_HDVM_FCEV': {
+    enUS: 'Fuel cell (hydrogen) medium trucks',
+    deDE: 'Brennstoffzellen-Lkw mittelschwer (Wasserstoff)',
+    frFR: 'Camions moyens à pile à combustible (hydrogène)',
+  },
+  'tra_freight_technology-share_new_HDVL_BEV': {
+    enUS: 'Electric light trucks',
+    deDE: 'Elektrische leichte Lkw',
+    frFR: 'Camions légers électriques',
+  },
+  'tra_freight_technology-share_new_HDVL_FCEV': {
+    enUS: 'Fuel cell (hydrogen) light trucks',
+    deDE: 'Brennstoffzellen-Lkw leicht (Wasserstoff)',
+    frFR: 'Camions légers à pile à combustible (hydrogène)',
+  },
+  'tra_passenger_technology-share_new_LDV_BEV': {
+    enUS: 'Electric Cars',
+    deDE: 'Elektrofahrzeuge',
+    frFR: 'Voitures électriques',
+  },
+  'tra_passenger_technology-share_new_LDV_PHEV-gasoline': {
+    enUS: 'Plug-in Hybrid Gasoline Cars',
+    deDE: 'Plug-in-Hybrid-Benzinfahrzeuge',
+    frFR: 'Voitures hybrides rechargeables à essence',
+  },
+  'tra_passenger_technology-share_new_LDV_PHEV-diesel': {
+    enUS: 'Plug-in Hybrid Diesel Cars',
+    deDE: 'Plug-in-Hybrid-Dieselfahrzeuge',
+    frFR: 'Voitures hybrides rechargeables diesel',
+  },
+  'tra_passenger_technology-share_new_aviation_BEV': {
+    enUS: 'Electric Aircraft',
+    deDE: 'Elektroflugzeuge',
+    frFR: 'Avions électriques',
+  },
+  'tra_passenger_technology-share_new_aviation_H2': {
+    enUS: 'Hydrogen Aircraft',
+    deDE: 'Wasserstoffflugzeuge',
+    frFR: 'Avions à hydrogène',
+  },
   'tra_passenger_veh-efficiency_new_LDV_BEV': {
     enUS: 'Electric Cars',
     deDE: 'Elektrofahrzeuge',
@@ -6159,6 +7836,11 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'Plug-in Hybrid Gasoline Cars',
     deDE: 'Plug-in-Hybrid-Benzinfahrzeuge',
     frFR: 'Voitures hybrides rechargeables à essence',
+  },
+  'tra_passenger_vehicle-fleet_LDV[millions]': {
+    enUS: 'Cars',
+    deDE: 'wagen',
+    frFR: 'Voitures',
   },
   'tra_passenger_vehicle-fleet_2W[millions]': {
     enUS: 'Motorbikes',
@@ -6204,6 +7886,26 @@ export const plotLabels: Record<string, TranslationObject | string> = {
     enUS: 'Buses',
     deDE: 'Busse',
     frFR: 'Bus',
+  },
+  'tra_passenger_vehicle-fleet_rail[millions]': {
+    enUS: 'Rail',
+    deDE: 'Schiene',
+    frFR: 'Rail',
+  },
+  'tra_passenger_vehicle-fleet_metrotram[millions]': {
+    enUS: 'Metro and tram',
+    deDE: 'Metro und Tram',
+    frFR: 'Métro et tram',
+  },
+  'tra_passenger_aviation-fleet-seats[thousands]': {
+    enUS: 'Aviation (seats)',
+    deDE: 'Luftfahrt (Sitzplätze)',
+    frFR: 'Aviation (sièges)',
+  },
+  'tra_passenger_vehicle-fleet_aviation[millions]': {
+    enUS: 'Aviation',
+    deDE: 'Luftfahrt',
+    frFR: 'Aviation',
   },
   'tra_pkm-cap': {
     enUS: 'Land transport demand per capita',

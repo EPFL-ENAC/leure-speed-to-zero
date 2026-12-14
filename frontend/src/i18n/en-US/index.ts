@@ -44,6 +44,9 @@ export default {
   noChartDataAvailable: 'No chart data available',
   noDataAvailable: 'No data available',
   downloadCSV: 'Download CSV',
+  moreInfo: 'More info',
+  lessInfo: 'Less info',
+  notYetAvailable: 'Not yet available for this view.',
   // Time periods
   historical: 'Historical',
   forecast: 'Forecast',
@@ -113,7 +116,7 @@ export default {
   contactDesc:
     'For questions, feedback, or collaboration opportunities, please contact us through the EPFL ENAC faculty website.',
   contactTestingNote:
-    'This version is released for testing and evaluation purposes only. Feedback and input from users are explicitly encouraged and will contribute to further development and refinement ahead of the official release planned for mid-2026.',
+    'This version is released for testing and evaluation purposes only. Feedback and input from users are explicitly encouraged and will contribute to further development and refinement ahead of the official release.',
   contactEmailText: 'For inquiries or feedback, please contact Dr. Gino Baudry (EPFL) at ',
   lastUpdated: 'Last updated',
   // Welcome Popup
@@ -121,9 +124,8 @@ export default {
     subtitle: 'Interactive carbon neutrality calculator for Switzerland',
     description:
       'Explore pathways to net-zero emissions by adjusting policy levers and visualizing their impact across different sectors.',
-    disclaimer:
-      'This is a development version, and it is provided for testing and evaluation purposes only. The official release version is planned for mid-2026.',
-    disclaimerShort: 'Dev version (testing only). Official release: mid-2026.',
+    disclaimer: 'This is a development version.',
+    disclaimerShort: 'Dev version.',
     featureLevers: 'Adjust policy levers to model interventions',
     featureVisualize: 'Visualize emissions and energy metrics',
     featureCompare: 'Compare scenarios across sectors',

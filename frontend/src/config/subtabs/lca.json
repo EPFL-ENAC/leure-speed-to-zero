@@ -1,0 +1,25 @@
+{
+  "kpis": [],
+  "subtabs": [
+    {
+      "title": { "enUS": "LCA", "frFR": "ACV", "deDE": "LCA" },
+      "charts": ["heavy-metals"],
+      "route": "route-name"
+    }
+  ],
+  "charts": {
+    "heavy-metals": {
+      "title": { "enUS": "Heavy Metals", "frFR": "Métaux lourds", "deDE": "Schwere Metalle" },
+      "type": "StackedArea",
+      "unit": "kWh",
+      "outputs": [
+        { "id": "heavy-metals_heavy-metals-to-soil-arsenic[kg]", "color": "#5470c6" },
+        { "id": "heavy-metals_heavy-metals-to-soil-cadmium[kg]", "color": "#91cc75" },
+        { "id": "heavy-metals_heavy-metals-to-soil-chromium[kg]", "color": "#fac858" },
+        { "id": "heavy-metals_heavy-metals-to-soil-lead[kg]", "color": "#ee6666" },
+        { "id": "heavy-metals_heavy-metals-to-soil-mercury[kg]", "color": "#73c0de" },
+        { "id": "heavy-metals_heavy-metals-to-soil-nickel[kg]", "color": "#3ba272" }
+      ]
+    }
+  }
+}

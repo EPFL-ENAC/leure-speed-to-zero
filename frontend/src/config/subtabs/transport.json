@@ -2,47 +2,32 @@
   "kpis": [
     {
       "name": {
-        "enUS": "Passenger land transport CO2",
-        "frFR": "CO2 transport terrestre passagers",
-        "deDE": "CO2 Landverkehr Passagiere"
+        "enUS": "Total transport emissions",
+        "frFR": "Émissions totales des transports",
+        "deDE": "Gesamtemissionen Verkehr"
       },
-      "unit": "Mt",
-      "route": "passenger-emissions-mode",
+      "unit": "Mt CO₂eq",
+      "route": "emissions",
       "maximize": false,
       "info": {
-        "enUS": "CO₂ emissions from how residents travel on land. Lower emissions mean better environmental outcomes and alignment with climate goals.",
-        "frFR": "Émissions de CO₂ provenant des déplacements terrestres des résidents. Des émissions plus faibles signifient de meilleurs résultats environnementaux et un alignement avec les objectifs climatiques.",
-        "deDE": "CO₂-Emissionen aus dem Landverkehr der Einwohner. Niedrigere Emissionen bedeuten bessere Umweltergebnisse und Übereinstimmung mit Klimazielen."
+        "enUS": "Direct (scope 1) greenhouse gas emissions in 2050 from passenger and freight transport. Passenger aviation is excluded and shown on the Aviation page; freight aviation is included. Electricity-related emissions are attributed to the power sector, not to transport.",
+        "frFR": "Émissions directes (périmètre 1) de gaz à effet de serre en 2050 pour le transport de passagers et de marchandises. L'aviation de passagers est exclue et présentée sur la page Aviation ; le fret aérien est inclus. Les émissions liées à l'électricité sont attribuées au secteur de l'énergie et non aux transports.",
+        "deDE": "Direkte Treibhausgasemissionen (Scope 1) im Jahr 2050 aus dem Personen- und Güterverkehr. Der Passagierluftverkehr ist ausgenommen und auf der Seite Luftverkehr dargestellt; die Luftfracht ist enthalten. Strombedingte Emissionen werden dem Energiesektor zugerechnet, nicht dem Verkehr."
       }
     },
     {
       "name": {
-        "enUS": "Passenger aviation CO2",
-        "frFR": "CO2 aviation passagers",
-        "deDE": "CO2 Luftverkehr Passagiere"
-      },
-      "unit": "Mt",
-      "route": "passenger-emissions-mode",
-      "maximize": false,
-      "info": {
-        "enUS": "The aviation emissions shown here represent the climate impact of flights taken by the resident population, including international trips. They are expressed as CO₂-equivalent emissions to account not only for CO₂ but also for other warming effects from aviation, such as water vapour, nitrogen oxides (NOₓ), contrails, and short-lived ozone. Following best-practice estimates, we assume the total climate impact of aviation is approximately three times the impact of CO₂ emissions alone.",
-        "frFR": "Les émissions d'aviation présentées ici représentent l'impact climatique des vols effectués par la population résidente, y compris les voyages internationaux. Elles sont exprimées en émissions équivalent CO₂ pour tenir compte non seulement du CO₂ mais aussi d'autres effets de réchauffement de l'aviation, tels que la vapeur d'eau, les oxydes d'azote (NOₓ), les traînées de condensation et l'ozone de courte durée. Selon les meilleures estimations, nous supposons que l'impact climatique total de l'aviation est environ trois fois supérieur à celui des seules émissions de CO₂.",
-        "deDE": "Die hier gezeigten Luftverkehrsemissionen repräsentieren die Klimawirkung von Flügen der ansässigen Bevölkerung, einschließlich internationaler Reisen. Sie werden als CO₂-Äquivalentemissionen ausgedrückt, um nicht nur CO₂, sondern auch andere Erwärmungseffekte der Luftfahrt wie Wasserdampf, Stickoxide (NOₓ), Kondensstreifen und kurzlebiges Ozon zu berücksichtigen. Nach bewährten Schätzungen gehen wir davon aus, dass die gesamte Klimawirkung der Luftfahrt etwa dreimal so groß ist wie die der CO₂-Emissionen allein."
-      }
-    },
-    {
-      "name": {
-        "enUS": "Passenger energy demand",
-        "frFR": "Demande énergétique passagers",
-        "deDE": "Energiebedarf Passagiere"
+        "enUS": "Total transport energy demand",
+        "frFR": "Demande énergétique totale des transports",
+        "deDE": "Gesamtenergiebedarf Verkehr"
       },
       "unit": "TWh",
-      "route": "passenger-energy-demand",
+      "route": "energy",
       "maximize": false,
       "info": {
-        "enUS": "Total energy demand for passenger transport.",
-        "frFR": "Demande énergétique totale pour le transport de passagers.",
-        "deDE": "Gesamter Energiebedarf für den Personenverkehr."
+        "enUS": "Total final energy demand in 2050 across passenger and freight transport modes, over all energy carriers. Passenger aviation is excluded and shown on the Aviation page; freight aviation is included.",
+        "frFR": "Demande d'énergie finale totale en 2050 pour les modes de transport de passagers et de marchandises, tous vecteurs énergétiques confondus. L'aviation de passagers est exclue et présentée sur la page Aviation ; le fret aérien est inclus.",
+        "deDE": "Gesamter Endenergiebedarf im Jahr 2050 über die Personen- und Güterverkehrsträger, über alle Energieträger. Der Passagierluftverkehr ist ausgenommen und auf der Seite Luftverkehr dargestellt; die Luftfracht ist enthalten."
       }
     },
     {
@@ -52,115 +37,546 @@
         "deDE": "Elektroauto-Anteil"
       },
       "unit": "%",
-      "route": "passenger-distance",
+      "route": "fleet",
       "maximize": true,
       "info": {
         "enUS": "Share of electric vehicles in the passenger car fleet.",
         "frFR": "Part des véhicules électriques dans le parc de voitures particulières.",
         "deDE": "Anteil der Elektrofahrzeuge am Pkw-Bestand."
       }
-    },
-    {
-      "name": {
-        "enUS": "Freight energy demand",
-        "frFR": "Demande énergétique fret",
-        "deDE": "Energiebedarf Fracht"
-      },
-      "unit": "TWh",
-      "route": "freight-energy-demand",
-      "maximize": false,
-      "info": {
-        "enUS": "Total energy demand for freight transport.",
-        "frFR": "Demande énergétique totale pour le transport de marchandises.",
-        "deDE": "Gesamter Energiebedarf für den Güterverkehr."
-      }
-    },
-    {
-      "name": {
-        "enUS": "Low emission truck share",
-        "frFR": "Part de camions à faibles émissions",
-        "deDE": "Anteil emissionsarmer LKW"
-      },
-      "unit": "%",
-      "route": "trucks-technology-share",
-      "maximize": true,
-      "info": {
-        "enUS": "Share of low-emission trucks in the freight vehicle fleet.",
-        "frFR": "Part des camions à faibles émissions dans le parc de véhicules de fret.",
-        "deDE": "Anteil emissionsarmer LKW am Nutzfahrzeugbestand."
-      }
     }
   ],
   "subtabs": [
     {
       "title": {
-        "enUS": "Passenger GHG emissions per mode",
-        "frFR": "Émissions de GES des passagers par mode",
-        "deDE": "Passagier-THG-Emissionen nach Verkehrsträger"
+        "enUS": "Emissions",
+        "frFR": "Émissions",
+        "deDE": "Emissionen"
       },
-      "charts": [
-        "PassengerGHGEmissionsPerMode",
-        "PassengerAviationEmissionsTech",
-        "PassengerAviationEmissionsLocal"
-      ],
-      "route": "passenger-emissions-mode"
+      "route": "emissions",
+      "toggle": {
+        "default": "by-mode",
+        "options": [
+          {
+            "value": "by-mode",
+            "label": {
+              "enUS": "By mode",
+              "frFR": "Par mode",
+              "deDE": "Nach Verkehrsträger"
+            }
+          },
+          {
+            "value": "by-fuel",
+            "label": {
+              "enUS": "By fuel",
+              "frFR": "Par carburant",
+              "deDE": "Nach Kraftstoff"
+            }
+          }
+        ],
+        "charts": {
+          "by-mode": ["TransportGHGEmissionsMainModes"],
+          "by-fuel": ["TransportGHGEmissionsMainFuels"]
+        }
+      },
+      "moreInfo": {
+        "by-mode": [
+          "TransportGHGEmissionsPerMode",
+          "PassengerGHGEmissionsPerMode",
+          "FreightGHGEmissionsPerMode"
+        ],
+        "by-fuel": ["TransportGHGEmissionsPerFuel"]
+      }
     },
     {
       "title": {
-        "enUS": "Passenger energy demand",
-        "frFR": "Demande énergétique des passagers",
-        "deDE": "Passagier-Energiebedarf"
+        "enUS": "Energy",
+        "frFR": "Énergie",
+        "deDE": "Energie"
       },
-      "charts": [
-        "PassengerEnergyDemandPerMode",
-        "PassengerEnergyDemandPerFuel",
-        "PassengerAviationEnergyDemandPerTech"
-      ],
-      "route": "passenger-energy-demand"
+      "route": "energy",
+      "toggle": {
+        "default": "by-mode",
+        "options": [
+          {
+            "value": "by-mode",
+            "label": {
+              "enUS": "By mode",
+              "frFR": "Par mode",
+              "deDE": "Nach Verkehrsträger"
+            }
+          },
+          {
+            "value": "by-fuel",
+            "label": {
+              "enUS": "By fuel",
+              "frFR": "Par carburant",
+              "deDE": "Nach Kraftstoff"
+            }
+          }
+        ],
+        "charts": {
+          "by-mode": ["TransportEnergyDemandMainModes"],
+          "by-fuel": ["TransportEnergyDemandMainFuels"]
+        }
+      },
+      "moreInfo": {
+        "by-mode": [
+          "TransportEnergyDemandPerMode",
+          "PassengerEnergyDemandPerMode",
+          "FreightEnergyDemandPerMode"
+        ],
+        "by-fuel": [
+          "TransportEnergyDemandPerFuel",
+          "PassengerEnergyDemandPerFuel",
+          "FreightEnergyDemandPerFuel"
+        ]
+      }
     },
     {
       "title": {
-        "enUS": "Passenger transport demand and fleet",
-        "frFR": "Demande de transport de passagers et flotte",
-        "deDE": "Passagier-Transportnachfrage und Flotte"
+        "enUS": "Fleet",
+        "frFR": "Flotte",
+        "deDE": "Flotte"
       },
-      "charts": [
+      "route": "fleet",
+      "toggle": {
+        "default": "by-mode",
+        "options": [
+          {
+            "value": "by-mode",
+            "label": {
+              "enUS": "By mode",
+              "frFR": "Par mode",
+              "deDE": "Nach Verkehrsträger"
+            }
+          },
+          {
+            "value": "by-fuel",
+            "label": {
+              "enUS": "By fuel",
+              "frFR": "Par carburant",
+              "deDE": "Nach Kraftstoff"
+            }
+          }
+        ],
+        "charts": {
+          "by-mode": ["FleetbyMode"],
+          "by-fuel": ["CarFleetPerTechnology"]
+        }
+      },
+      "moreInfo": [
+        "PassengerVehiclesFleet",
+        "PassengerFleetOtherModes",
+        "TrucksTechnologyShare",
         "PassengerDistancePerMode",
-        "PassengerDistanceVkmPerMode",
-        "PassengerVehiclesFleet"
-      ],
-      "route": "passenger-distance"
-    },
-    {
-      "title": {
-        "enUS": "Freight GHG emissions per mode",
-        "frFR": "Émissions de GES du fret par mode",
-        "deDE": "Fracht-THG-Emissionen nach Verkehrsträger"
-      },
-      "charts": ["FreightGHGEmissionsPerMode"],
-      "route": "freight-emissions-mode"
-    },
-    {
-      "title": {
-        "enUS": "Freight energy demand per mode",
-        "frFR": "Demande énergétique du fret par mode",
-        "deDE": "Fracht-Energiebedarf nach Verkehrsträger"
-      },
-      "charts": ["FreightEnergyDemandPerMode", "FreightEnergyDemandPerFuel"],
-      "route": "freight-energy-demand"
-    },
-    {
-      "title": {
-        "enUS": "Trucks technology share",
-        "frFR": "Part technologique des camions",
-        "deDE": "LKW-Technologieanteil"
-      },
-      "charts": ["TrucksTechnologyShare"],
-      "route": "trucks-technology-share"
+        "PassengerDistanceVkmPerMode"
+      ]
     }
   ],
-
   "charts": {
+    "TransportGHGEmissionsMainModes": {
+      "title": {
+        "enUS": "GHG emissions by mode",
+        "frFR": "Émissions de GES par mode",
+        "deDE": "THG-Emissionen nach Verkehrsträger"
+      },
+      "unit": "Mt",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_emissions-CO2e-main-mode_aviation-freight[Mt]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_trucks[Mt]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_cars[Mt]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_other-passenger[Mt]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_other-freight[Mt]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_rail-passenger[Mt]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-mode_rail-freight[Mt]",
+          "color": "#2f4a8f"
+        }
+      ]
+    },
+    "TransportGHGEmissionsMainFuels": {
+      "title": {
+        "enUS": "GHG emissions by fuel",
+        "frFR": "Émissions de GES par carburant",
+        "deDE": "THG-Emissionen nach Kraftstoff"
+      },
+      "unit": "Mt",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_emissions-CO2e-main-fuel_kerosene[Mt]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-fuel_diesel[Mt]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-fuel_other-fossil[Mt]",
+          "color": "#6e7079"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-fuel_gasoline[Mt]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_emissions-CO2e-main-fuel_other-renewable[Mt]",
+          "color": "#3ba272"
+        }
+      ]
+    },
+    "TransportEnergyDemandMainModes": {
+      "title": {
+        "enUS": "Energy demand by mode",
+        "frFR": "Demande énergétique par mode",
+        "deDE": "Energiebedarf nach Verkehrsträger"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_energy-demand-main-mode_aviation-freight[TWh]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_trucks[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_cars[TWh]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_other-passenger[TWh]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_other-freight[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_rail-passenger[TWh]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_energy-demand-main-mode_rail-freight[TWh]",
+          "color": "#2f4a8f"
+        }
+      ]
+    },
+    "TransportEnergyDemandMainFuels": {
+      "title": {
+        "enUS": "Energy demand by fuel",
+        "frFR": "Demande énergétique par carburant",
+        "deDE": "Energiebedarf nach Kraftstoff"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_energy-demand-main-fuel_kerosene[TWh]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_energy-demand-main-fuel_diesel[TWh]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_energy-demand-main-fuel_other-fossil[TWh]",
+          "color": "#6e7079"
+        },
+        {
+          "id": "tra_energy-demand-main-fuel_gasoline[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_energy-demand-main-fuel_other-renewable[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_energy-demand-main-fuel_electricity[TWh]",
+          "color": "#5470c6"
+        }
+      ]
+    },
+    "TransportGHGEmissionsPerMode": {
+      "title": {
+        "enUS": "GHG emissions per mode, passenger and freight",
+        "frFR": "Émissions de GES par mode, passagers et fret",
+        "deDE": "THG-Emissionen nach Verkehrsträger, Personen- und Güterverkehr"
+      },
+      "unit": "Mt",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_emissions-CO2e_freight_aviation[Mt]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_emissions-CO2e_freight_HDV[Mt]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_LDV[Mt]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_2W[Mt]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_bus[Mt]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_emissions-CO2e_freight_IWW[Mt]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_emissions-CO2e_freight_marine[Mt]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_rail[Mt]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_metrotram[Mt]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_emissions-CO2e_freight_rail[Mt]",
+          "color": "#2f4a8f"
+        }
+      ]
+    },
+    "TransportGHGEmissionsPerFuel": {
+      "title": {
+        "enUS": "GHG emissions per fuel, passenger and freight",
+        "frFR": "Émissions de GES par carburant, passagers et fret",
+        "deDE": "THG-Emissionen nach Kraftstoff, Personen- und Güterverkehr"
+      },
+      "unit": "Mt",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_emissions-CO2e-by-fuel_kerosene[Mt]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_diesel[Mt]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_gas[Mt]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_marine-fuel-oil[Mt]",
+          "color": "#8f4a24"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_gasoline[Mt]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_SAF[Mt]",
+          "color": "#a5d9bd"
+        },
+        {
+          "id": "tra_emissions-CO2e-by-fuel_hydrogen[Mt]",
+          "color": "#73c0de"
+        }
+      ]
+    },
+    "TransportEnergyDemandPerMode": {
+      "title": {
+        "enUS": "Energy demand per mode, passenger and freight",
+        "frFR": "Demande énergétique par mode, passagers et fret",
+        "deDE": "Energiebedarf nach Verkehrsträger, Personen- und Güterverkehr"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_freight_energy-demand-by-mode_aviation[TWh]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_HDV[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_LDV[TWh]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_2W[TWh]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_bus[TWh]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_IWW[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_marine[TWh]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_rail[TWh]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_metrotram[TWh]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_rail[TWh]",
+          "color": "#2f4a8f"
+        }
+      ]
+    },
+    "TransportEnergyDemandPerFuel": {
+      "title": {
+        "enUS": "Energy demand per fuel, passenger and freight",
+        "frFR": "Demande énergétique par carburant, passagers et fret",
+        "deDE": "Energiebedarf nach Kraftstoff, Personen- und Güterverkehr"
+      },
+      "unit": "TWh",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_energy-demand-by-fuel_kerosene[TWh]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_diesel[TWh]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_gas[TWh]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_marine-fuel-oil[TWh]",
+          "color": "#8f4a24"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_gasoline[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_biofuels[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_efuels[TWh]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_hydrogen[TWh]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_energy-demand-by-fuel_electricity[TWh]",
+          "color": "#5470c6"
+        }
+      ]
+    },
+    "CarFleetPerTechnology": {
+      "title": {
+        "enUS": "Car fleet per technology",
+        "frFR": "Parc de voitures par technologie",
+        "deDE": "Pkw-Bestand nach Technologie"
+      },
+      "unit": "Million vehicles",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_ICE-gasoline[millions]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_ICE-gas[millions]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_ICE-diesel[millions]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_PHEV-gasoline[millions]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_PHEV-diesel[millions]",
+          "color": "#dd9468"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_FCEV[millions]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV_BEV[millions]",
+          "color": "#5470c6"
+        }
+      ]
+    },
+    "FleetbyMode": {
+      "title": {
+        "enUS": "Number of vehicles in the fleet by mode",
+        "frFR": "Nombre de véhicules dans le parc par mode",
+        "deDE": "Anzahl der Fahrzeuge in der Flotte nach Verkehrsträger"
+      },
+      "unit": "Millions vehicles",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_vehicle-fleet_2W[millions]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_LDV[millions]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_bus[millions]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_metrotram[millions]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_rail[millions]",
+          "color": "#5470c6"
+        }
+      ]
+    },
     "PassengerDistancePerMode": {
       "title": {
         "enUS": "Passenger distance per mode",
@@ -170,14 +586,34 @@
       "unit": "Billion km",
       "type": "StackedArea",
       "outputs": [
-        "tra_passenger_transport-demand-by-mode_walk[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_bike[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_rail[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_metrotram[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_bus[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_2W[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_LDV[Bpkm]",
-        "tra_passenger_transport-demand-by-mode_aviation[Bpkm]"
+        {
+          "id": "tra_passenger_transport-demand-by-mode_LDV[Bpkm]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_2W[Bpkm]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_bus[Bpkm]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_rail[Bpkm]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_metrotram[Bpkm]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_bike[Bpkm]",
+          "color": "#91cc75"
+        },
+        {
+          "id": "tra_passenger_transport-demand-by-mode_walk[Bpkm]",
+          "color": "#c3e3b3"
+        }
       ]
     },
     "PassengerDistanceVkmPerMode": {
@@ -189,13 +625,26 @@
       "unit": "Billion vkm",
       "type": "StackedArea",
       "outputs": [
-        "tra_passenger_transport-demand-vkm_walk[Bvkm]",
-        "tra_passenger_transport-demand-vkm_bike[Bvkm]",
-        "tra_passenger_transport-demand-vkm_rail[Bvkm]",
-        "tra_passenger_transport-demand-vkm_metrotram[Bvkm]",
-        "tra_passenger_transport-demand-vkm_bus[Bvkm]",
-        "tra_passenger_transport-demand-vkm_2W[Bvkm]",
-        "tra_passenger_transport-demand-vkm_LDV[Bvkm]"
+        {
+          "id": "tra_passenger_transport-demand-vkm_LDV[Bvkm]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_transport-demand-vkm_2W[Bvkm]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_transport-demand-vkm_bus[Bvkm]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_passenger_transport-demand-vkm_rail[Bvkm]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_passenger_transport-demand-vkm_metrotram[Bvkm]",
+          "color": "#73c0de"
+        }
       ]
     },
     "PassengerEnergyDemandPerMode": {
@@ -207,12 +656,26 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        "tra_passenger_energy-demand-by-mode_rail[TWh]",
-        "tra_passenger_energy-demand-by-mode_metrotram[TWh]",
-        "tra_passenger_energy-demand-by-mode_bus[TWh]",
-        "tra_passenger_energy-demand-by-mode_2W[TWh]",
-        "tra_passenger_energy-demand-by-mode_LDV[TWh]",
-        "tra_passenger_energy-demand-by-mode_aviation[TWh]"
+        {
+          "id": "tra_passenger_energy-demand-by-mode_LDV[TWh]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_2W[TWh]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_bus[TWh]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_rail[TWh]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-mode_metrotram[TWh]",
+          "color": "#73c0de"
+        }
       ]
     },
     "PassengerEnergyDemandPerFuel": {
@@ -224,58 +687,42 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        "tra_passenger_energy-demand-by-fuel_electricity[TWh]",
-        "tra_passenger_energy-demand-by-fuel_hydrogen[TWh]",
-        "tra_passenger_energy-demand-by-fuel_biodiesel[TWh]",
-        "tra_passenger_energy-demand-by-fuel_bioethanol[TWh]",
-        "tra_passenger_energy-demand-by-fuel_biogas[TWh]",
-        "tra_passenger_energy-demand-by-fuel_biojetfuel[TWh]",
-        "tra_passenger_energy-demand-by-fuel_gas[TWh]",
-        "tra_passenger_energy-demand-by-fuel_diesel[TWh]",
-        "tra_passenger_energy-demand-by-fuel_gasoline[TWh]"
-      ]
-    },
-    "PassengerAviationEnergyDemandPerTech": {
-      "title": {
-        "enUS": "Passenger aviation energy demand per technology",
-        "frFR": "Demande énergétique aviation passagers par technologie",
-        "deDE": "Passagier-Luftverkehr-Energiebedarf nach Technologie"
-      },
-      "unit": "TWh",
-      "type": "StackedArea",
-      "outputs": [
-        "tra_passenger_energy-demand_aviation_electricity[TWh]",
-        "tra_passenger_energy-demand_aviation_hydrogen[TWh]",
-        "tra_passenger_energy-demand_aviation_SAF[TWh]",
-        "tra_passenger_energy-demand_aviation_kerosene[TWh]"
-      ]
-    },
-    "PassengerAviationEmissionsTech": {
-      "title": {
-        "enUS": "Passenger aviation emissions per technology",
-        "frFR": "Émissions aviation passagers par technologie",
-        "deDE": "Passagier-Luftverkehr-Emissionen nach Technologie"
-      },
-      "unit": "Mt",
-      "type": "StackedArea",
-      "outputs": [
-        "tra_passenger_emissions_aviation_BEV_CO2[Mt]",
-        "tra_passenger_emissions_aviation_H2_CO2[Mt]",
-        "tra_passenger_emissions_aviation_SAF_CO2[Mt]",
-        "tra_passenger_emissions_aviation_kerosene_CO2[Mt]"
-      ]
-    },
-    "PassengerAviationEmissionsLocal": {
-      "title": {
-        "enUS": "Passenger aviation emissions scope",
-        "frFR": "Périmètre émissions aviation passagers",
-        "deDE": "Passagier-Luftverkehr-Emissionsumfang"
-      },
-      "unit": "Mt",
-      "type": "Line",
-      "outputs": [
-        "tra_passenger-emissions-local_aviation[Mt]",
-        "tra_passenger-emissions-total_aviation[Mt]"
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_diesel[TWh]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_gas[TWh]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_gasoline[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_biodiesel[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_biogasoline[TWh]",
+          "color": "#6cc196"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_biogas[TWh]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_kerosenebio[TWh]",
+          "color": "#a5d9bd"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_hydrogen[TWh]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_energy-demand-by-fuel_electricity[TWh]",
+          "color": "#5470c6"
+        }
       ]
     },
     "PassengerVehiclesFleet": {
@@ -287,15 +734,61 @@
       "unit": "Million vehicles",
       "type": "StackedArea",
       "outputs": [
-        "tra_passenger_vehicle-fleet_bus[millions]",
-        "tra_passenger_vehicle-fleet_2W[millions]",
-        "tra_passenger_vehicle-fleet_LDV_BEV[millions]",
-        "tra_passenger_vehicle-fleet_LDV_FCEV[millions]",
-        "tra_passenger_vehicle-fleet_LDV_PHEV-diesel[millions]",
-        "tra_passenger_vehicle-fleet_LDV_PHEV-gasoline[millions]",
-        "tra_passenger_vehicle-fleet_LDV_ICE-gas[millions]",
-        "tra_passenger_vehicle-fleet_LDV_ICE-diesel[millions]",
-        "tra_passenger_vehicle-fleet_LDV_ICE-gasoline[millions]"
+        {
+          "id": "tra_passenger_vehicle-fleet_ICE-gasoline[millions]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_ICE-gas[millions]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_ICE-diesel[millions]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_PHEV-gasoline[millions]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_PHEV-diesel[millions]",
+          "color": "#dd9468"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_FCEV[millions]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_BEV[millions]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_mt[millions]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_CEV[millions]",
+          "color": "#fac858"
+        }
+      ]
+    },
+    "PassengerFleetOtherModes": {
+      "title": {
+        "enUS": "Passenger fleet - rail and tram/metro",
+        "frFR": "Flotte passagers - rail et métro/tram",
+        "deDE": "Passagierflotte - Bahn und Tram/Metro"
+      },
+      "unit": "Million vehicles",
+      "type": "StackedArea",
+      "outputs": [
+        {
+          "id": "tra_passenger_vehicle-fleet_metrotram[millions]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_passenger_vehicle-fleet_rail[millions]",
+          "color": "#5470c6"
+        }
       ]
     },
     "FreightEnergyDemandPerMode": {
@@ -307,11 +800,26 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        "tra_freight_energy-demand-by-mode_HDV[TWh]",
-        "tra_freight_energy-demand-by-mode_rail[TWh]",
-        "tra_freight_energy-demand-by-mode_IWW[TWh]",
-        "tra_freight_energy-demand-by-mode_marine[TWh]",
-        "tra_freight_energy-demand-by-mode_aviation[TWh]"
+        {
+          "id": "tra_freight_energy-demand-by-mode_aviation[TWh]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_HDV[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_IWW[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_marine[TWh]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-mode_rail[TWh]",
+          "color": "#2f4a8f"
+        }
       ]
     },
     "FreightEnergyDemandPerFuel": {
@@ -323,18 +831,54 @@
       "unit": "TWh",
       "type": "StackedArea",
       "outputs": [
-        "tra_freight_energy-demand-by-fuel_electricity[TWh]",
-        "tra_freight_energy-demand-by-fuel_hydrogen[TWh]",
-        "tra_freight_energy-demand-by-fuel_biodiesel[TWh]",
-        "tra_freight_energy-demand-by-fuel_bioethanol[TWh]",
-        "tra_freight_energy-demand-by-fuel_biogas[TWh]",
-        "tra_freight_energy-demand-by-fuel_biomarinefueloil[TWh]",
-        "tra_freight_energy-demand-by-fuel_biojetfuel[TWh]",
-        "tra_freight_energy-demand-by-fuel_gas[TWh]",
-        "tra_freight_energy-demand-by-fuel_diesel[TWh]",
-        "tra_freight_energy-demand-by-fuel_gasoline[TWh]",
-        "tra_freight_energy-demand-by-fuel_kerosene[TWh]",
-        "tra_freight_energy-demand-by-fuel_marinefueloil[TWh]"
+        {
+          "id": "tra_freight_energy-demand-by-fuel_kerosene[TWh]",
+          "color": "#fdb08f"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_diesel[TWh]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_gas[TWh]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_marinefueloil[TWh]",
+          "color": "#8f4a24"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_gasoline[TWh]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_biodiesel[TWh]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_biogasoline[TWh]",
+          "color": "#6cc196"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_biogas[TWh]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_biomarinefueloil[TWh]",
+          "color": "#91cc75"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_biojetfuel[TWh]",
+          "color": "#a5d9bd"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_hydrogen[TWh]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_freight_energy-demand-by-fuel_electricity[TWh]",
+          "color": "#5470c6"
+        }
       ]
     },
     "TrucksTechnologyShare": {
@@ -346,14 +890,30 @@
       "unit": "%",
       "type": "StackedArea",
       "outputs": [
-        "tra_freight_technology-share-fleet_HDVH_ICE-gasoline[%]",
-        "tra_freight_technology-share-fleet_HDVH_ICE-diesel[%]",
-        "tra_freight_technology-share-fleet_HDVH_ICE-gas[%]",
-        "tra_freight_technology-share-fleet_HDVH_PHEV-gasoline[%]",
-        "tra_freight_technology-share-fleet_HDVH_PHEV-diesel[%]",
-        "tra_freight_technology-share-fleet_HDVH_FCEV[%]",
-        "tra_freight_technology-share-fleet_HDVH_BEV[%]",
-        "tra_freight_technology-share-fleet_HDVH_CEV[%]"
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_ICE-diesel[%]",
+          "color": "#c4622f"
+        },
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_ICE-gas[%]",
+          "color": "#9a60b4"
+        },
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_PHEV-diesel[%]",
+          "color": "#dd9468"
+        },
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_FCEV[%]",
+          "color": "#73c0de"
+        },
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_BEV[%]",
+          "color": "#5470c6"
+        },
+        {
+          "id": "tra_freight_technology-share-fleet_HDVH_CEV[%]",
+          "color": "#b6c3e8"
+        }
       ]
     },
     "PassengerGHGEmissionsPerMode": {
@@ -365,11 +925,22 @@
       "unit": "Mt",
       "type": "StackedArea",
       "outputs": [
-        "tra_emissions-CO2e_passenger_rail[Mt]",
-        "tra_emissions-CO2e_passenger_bus[Mt]",
-        "tra_emissions-CO2e_passenger_2W[Mt]",
-        "tra_emissions-CO2e_passenger_LDV[Mt]",
-        "tra_emissions-CO2e_passenger_aviation[Mt]"
+        {
+          "id": "tra_emissions-CO2e_passenger_LDV[Mt]",
+          "color": "#ee6666"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_2W[Mt]",
+          "color": "#ea7ccc"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_bus[Mt]",
+          "color": "#fac858"
+        },
+        {
+          "id": "tra_emissions-CO2e_passenger_rail[Mt]",
+          "color": "#5470c6"
+        }
       ]
     },
     "FreightGHGEmissionsPerMode": {
@@ -381,11 +952,26 @@
       "unit": "Mt",
       "type": "StackedArea",
       "outputs": [
-        "tra_emissions_freight_aviation_CO2[Mt]",
-        "tra_emissions_freight_HDV_CO2[Mt]",
-        "tra_emissions_freight_IWW_CO2[Mt]",
-        "tra_emissions_freight_marine_CO2[Mt]",
-        "tra_emissions_freight_rail_CO2[Mt]"
+        {
+          "id": "tra_freight_emissions_aviation_CO2[Mt]",
+          "color": "#c3a0d2"
+        },
+        {
+          "id": "tra_freight_emissions_HDV_CO2[Mt]",
+          "color": "#fc8452"
+        },
+        {
+          "id": "tra_freight_emissions_IWW_CO2[Mt]",
+          "color": "#3ba272"
+        },
+        {
+          "id": "tra_freight_emissions_marine_CO2[Mt]",
+          "color": "#1f6b48"
+        },
+        {
+          "id": "tra_freight_emissions_rail_CO2[Mt]",
+          "color": "#2f4a8f"
+        }
       ]
     }
   }
