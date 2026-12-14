@@ -1,5 +1,76 @@
 # Changelog
 
+## [1.1.0](https://github.com/EPFL-ENAC/leure-speed-to-zero/compare/v1.0.0...v1.1.0) (2026-12-14)
+
+
+### Features
+
+* add a Blue food sub-tab to Production and fish to the True Cost charts ([6c19837](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/6c19837e1e4580341fa9479b9625ffa27bfb2090))
+* add a Processed food sub-tab to Dietary habits ([cc5c74d](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/cc5c74d364d386799f58078997f5eda9cf2c63dc))
+* add a Production/Self Sufficiency tab and a diet BAU-vs-target chart ([8651b05](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/8651b058fef2539e12c85a360ecb3f34be0ee968))
+* add contact section to AboutPage and localize testing notes in German, English, and French ([06bd117](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/06bd117c56cb2366478a2ed1597a2e52776a77f1))
+* add cost saved vs BAU chart to the True Cost total tab ([78e6d11](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/78e6d11a92903ea9c57ba753a005521ef59f0d7a))
+* add Crops and Livestock sub-tabs to the Production tab ([5bf5e17](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/5bf5e17e3b20f0ba2a26daba2fcb5d75ef70b576))
+* add disclaimer to WelcomePopup and localize in German, English, and French ([436fa1f](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/436fa1f7f3077cd4f2d6711bb83014a9f6458006))
+* add DisclaimerBanner component and localize disclaimer messages in German, English, and French ([ce7d0d4](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/ce7d0d488a6e1f3044481c82bc57c56d6d28b1e8))
+* add local / remote option to install model ([08c91c7](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/08c91c774370ddb7b74330f17e724a44908e8b53))
+* add low-waste variants of the three TCAF diet pathways ([01f9656](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/01f96560695fc1820bf24c2f462ab8b94b5548c1))
+* add Pathway comparison tab for the six TCAF diet pathways ([ad5930e](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/ad5930e07d2432b2342ba54045bdbf65fb8638cd))
+* add Population tab, food waste and energy requirement charts, fix true cost health ([608ee33](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/608ee3347d95288a67165b390b88106e4d730487))
+* add TCAF diet pathways (BAU, Swiss food pyramid, planetary health) ([51ec45f](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/51ec45fed851d10c11db0cb57aaf5bd7d4fc6f05))
+* add TCAF health-cost subtab to dietary-habits ([8d181d3](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/8d181d3204721ecd93e0b64e8b11d07ed2cf1630))
+* add the services floor area lever to the buildings tab ([b5f429f](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/b5f429fb44a3dde2f864dab840a6ca10380f7795))
+* add true cost per capita per year chart to the True Cost total tab ([f7c97e9](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/f7c97e961c8a69c44a675fc98a560d3282291c88))
+* add True Cost tab with Total, Health and Environment subtabs ([136fb53](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/136fb53722a27c979927e4ecbc42db1d3be9d011))
+* deployment profiles, and the TCAF site ([0e1d7ab](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/0e1d7ab624db15654ef507553db52f9ae4c5056e))
+* deployment profiles, and the TCAF site ([8cd07d5](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/8cd07d57e9552aab38dd56c2ee4bfd90f34df0fe))
+* enhance vertical navigation header layout and icon visibility ([80046a8](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/80046a82981b266f7a7a6608e4f1daef9fc39ee9))
+* harmonize border colors ([37d3339](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/37d333921f9b4c264c83d23b598329dde641c575))
+* install several models and pick one with the profile ([fbf6aaa](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/fbf6aaa94647d7f7b5b0e1e442c818db3baa3d31))
+* migrate urls to transition compass ([5d41814](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/5d41814f6cf228acf8a7589f228bf08c46607fdf))
+* set self-sufficiency levers to level 2 in the TCAF diet pathways ([1c8527f](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/1c8527fef2f6a808eae5cd6ea7198d5f4bf51a9e))
+* set self-sufficiency levers to the 50%-by-2050 target in TCAF pathways ([f7b3793](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/f7b3793291d8e4cb75b966281e58a76e308286cf))
+* show CHF cost charts in billion CHF instead of million CHF ([4db8b42](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/4db8b423969aef4ae588a77a64edeaeff92cce1a))
+* split oil crops and pulses in remaining food-group charts ([4d2f876](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/4d2f8769ace7af98b6144b1ddba75162bad9d3aa))
+* split oil crops and pulses in the Diet intake vs BAU chart ([860e590](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/860e5906a748c4cdb654ee4ce3dbeb37320fe643))
+* split oil crops and pulses in the pathway comparison diet chart ([c57e799](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/c57e7995a947a51976c8f8b93c13747f214cfa5a))
+* TCAF texts for the welcome pop-up and the banner ([819c4fc](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/819c4fcfdedabe6ba32b3999ec46742e1fe45894))
+* TCAF texts for the welcome pop-up and the banner ([590e199](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/590e199dd8e0af4a688749c36085c9bcd7987d0c))
+
+
+### Bug Fixes
+
+* chart the model's self-sufficiency ratio instead of production over food demand ([a455355](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/a455355da8cce6fec6faa7b72292ecbde47e0431))
+* checkout dev branch before patching pyproject.toml ([2573990](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/257399026070f6e3f2452c71911c35bfd4d4d1e4))
+* **dev:** make the push guard a real git hook, not a lefthook job ([58b893c](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/58b893c07453bd9729b82829bc4bd160afe689f2))
+* **dev:** make the push guard a real git hook, not a lefthook job ([9204ee1](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/9204ee1d5572e4367294d7fe2e6a2daec01d9fb6))
+* disable Agriculture sector and remove Agriculture's chart in overall ([65c4779](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/65c47791d4e47426e21c6fec6b599304da09206f))
+* exclude the synthetic BAU-2050 row from time-series diet charts ([81aea3b](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/81aea3ba20c9dae27ba8109bed1fc93f85f82866))
+* findings of the security review ([1b0ba0a](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/1b0ba0a4824f860042c8049d16658fc336f1aedb))
+* limit what the public model endpoints can cost ([328f942](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/328f942c6e4c2df91c5b05f5455b867fd980b200))
+* no error on the tabs the model has no data for ([061b66b](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/061b66bd88b34b89fa9b4e301b630b75a4a3f2f8))
+* no more level 0 for levers the frontend does not know ([d7793e2](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/d7793e2067a1b37e177d851853b928b7b730e5ac))
+* Redis password, and no open Redis or Traefik dashboard in compose ([f71e12c](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/f71e12c8ce921f2ca174bedb1038662f826f83cd))
+* remove 3 unneeded SectorData casts that break the frontend build ([bd69d10](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/bd69d10e351f8801252626d1f6c78d3362ef7c1e))
+* remove 3 unneeded SectorData casts that break the frontend build ([ec8e254](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/ec8e2546296659006442da0e710146c65ba5a5cb))
+* remove model bkp ([8edb7a8](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/8edb7a8536cf8250ab29c5fa82058112dd229c63))
+* remove the debug endpoints ([279d7da](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/279d7da345907c8c3c4620a8a36020cb7cf70032))
+* remove the old database scripts with the DeepL key ([cd32eba](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/cd32eba58f83d6b19a9ee468d21f8d2a6bad144d))
+* rename secret to LEURE_SPEED_TO_ZERO_BUMP_MODEL_TOKEN ([36ed8da](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/36ed8daac587b3eaac70dfee2323763bf84150d9))
+* restore the executable bit on scripts/*.sh ([5b2e9f0](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/5b2e9f065505df9eef3399664c5dca0999319dea))
+* source Production tab from lever-reactive sectors, not agriculture ([4ecc227](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/4ecc22793b1ea3dd3136e0154b296c742c32df72))
+* stop the endless model requests on the tabs with no data ([17015b7](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/17015b777058163270151fec1abf700ef3ce4344))
+* the land chart showed an empty series ([a18b546](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/a18b5467aa60b4f35723d95d30fa41dbc458a43e))
+* update package imports from leure-transition-compass-model to transition-compass-model for compatibility ([4078d00](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/4078d007acd60098045836fb5e735a3e148b8547))
+* update transition-compass-model repository URL to 2050Calculators ([58b10d7](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/58b10d76671d38111f714aefe0c1dab73ceacac5))
+* use dedicated BUMP_MODEL_TOKEN instead of CD_TOKEN ([cee751b](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/cee751bb335d2de82e893bea8524ce2a9b8440ec))
+* use package-relative path for datamatrix endpoint ([81e8e0d](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/81e8e0d212c0624dd7e6996f66faa0635dcda71c))
+
+
+### Reverts
+
+* set self-sufficiency levers back to level 1 (BAU) in TCAF pathways ([5f132e7](https://github.com/EPFL-ENAC/leure-speed-to-zero/commit/5f132e7f4a9f8c68dc7536de4485ce2c4080d7d4))
+
 ## [1.0.0](https://github.com/EPFL-ENAC/leure-speed-to-zero/compare/v0.8.0...v1.0.0) (2026-01-08)
 
 
