@@ -126,8 +126,7 @@ if 'your-sector' in sectors:
 
 ## Debugging
 
-- **Check sector config**: `GET /api/debug-sectors`
-- **Reload config**: `POST /api/reload-config`
+- **Reload config**: restart the backend after a change in `model_config.json`
 - **Test specific sector**: `GET /api/v1/run-model?sector=your-sector`
 
 ## Example: See Forestry

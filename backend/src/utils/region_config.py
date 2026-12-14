@@ -51,15 +51,3 @@ class RegionConfig:
         from src.utils.profile_config import profile_value
 
         return profile_value("AVAILABLE_REGIONS", ["Vaud", "Switzerland", "EU27"])
-
-    @classmethod
-    def force_reload(cls) -> dict:
-        """Force reload the configuration from file."""
-        _config_cache["data"] = None
-        _config_cache["mtime"] = 0
-        load_shared_config()
-        return {
-            "reloaded": True,
-            "current_region": cls.get_current_region(),
-            "available_regions": cls.get_available_regions(),
-        }
