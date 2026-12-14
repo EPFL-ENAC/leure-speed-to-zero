@@ -287,7 +287,9 @@ export const useLeverStore = defineStore('lever', () => {
   }
 
   async function ensureBauReference() {
-    if (bauReferenceSectorData.value || bauReferenceLoading) return;
+    // Not bauReferenceSectorData: it stays null when the model has no diet sector,
+    // and the page would ask for the same run again and again
+    if (bauReferenceAllSectorData.value || bauReferenceLoading) return;
     const pathway = ExamplePathways.find((p) => p.title === 'Business as usual (diet)');
     if (!pathway) return;
 
