@@ -15,33 +15,15 @@ Go to the google drive EPFL-Calc, there navigate to PathwayCalc/database/ here y
 You need to download it and extract it in your local directory PathwayCalc/\_database with name "data".
 Inside you should see the folders csv, xls, datamatrix. The folder datamatrix contains the empty subfolder geoscale.
 
-### Step 2: Virtual Envioronment
+### Step 2: Virtual environment
 
-Create a virtual environment (do once for all). The virtual environment is to be created using the file requirements.txt. In PyCharm, you can create a Python environment using a _requirements.txt_ file by following these steps:
+The dependencies are in `pyproject.toml`, their exact versions in `uv.lock`. Install [uv](https://docs.astral.sh/uv/), then run this in `backend/`:
 
-#### Open PathwayCalc as a project in PyCharm
+```bash
+uv sync
+```
 
-Access project settings: Navigate to the project settings by clicking on File -> Settings (on Windows/Linux) or PyCharm -> Preferences (on macOS).
-
-#### Configure Python interpreter:
-
-In the settings window, find the Project: <Your Project Name> section and select Python Interpreter under it. Click on the gear icon on the top-right corner of the Python interpreter dropdown and select Add.
-
-#### Choose new environment:
-
-In the Add Python Interpreter dialog, choose Virtualenv Environment, Pipenv Environment, or Conda Environment, depending on your preference. For this example, I'll use Virtualenv Environment.
-
-#### Select base interpreter:
-
-Choose the base interpreter (the Python interpreter you want to use) from the dropdown.If you don't have one installed, you can install it by clicking on the three dots (...) and selecting New Environment. Choose Python 3.9 which is compatible with the other requirements. An example for location of your interpreter is PathwayCalc/venv, and an example for the interpreter name is usr/local/bin/python3.9. Click OK. This action will create a folder in your project repository, where the interpreter is and packages will be saved (if the name of your interpreter is PathwayCalc/venv, this folder will be called "venv").
-
-#### Specify requirements file:
-
-Close the preferences window, then go to Tools and open Sync python requirements. In the first option "Package requirement file", select the file requirements.txt that you have in the project's folder. Its path will look something like .../PathwayCalc/requirements.txt. In the second option "Version in requirements", select "strong equality". And of the remaining options, select only the last one "keep existing version specifier". Once this is set, open the file .../PathwayCalc/requirements.txt with PyCharm (just double click on it in the Project's files). As you open it, PyCharm should then suggest you to install the missing packages (if it does not, go to Preferences -> Editor -> Inspector -> Unsatisfied package requirements -> Click the box and reset). Install the packages, this may take a few moments.
-
-#### Check environment:
-
-Once the download is complete, you can go back to settings and click Project: <Your Project Name> -> Python Interpreter. The name of the interpreter should be something like "Python 3.9 (name of your project)" and below you should see the full list of pacakges just downloaded. You can check that they correspond to the ones mentioned in .../PathwayCalc/requirements.txt. If they do not, repeat the steps above.
+It creates the environment in `backend/.venv`, with the right Python version. In PyCharm, pick `backend/.venv/bin/python` as the project interpreter.
 
 ### Step 3: Configuration
 
@@ -93,22 +75,15 @@ make cleanup    # Clean up lingering processes
 
 If you prefer manual setup or are using an IDE like PyCharm:
 
-1. **Create virtual environment:**
+1. **Install dependencies:**
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   uv sync
    ```
 
-2. **Install dependencies:**
-
+2. **Run the server:**
    ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the server:**
-   ```bash
-   uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+   uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
    ```
 
 ### Step 5: Legacy Instructions (PyCharm - Optional)
@@ -117,7 +92,7 @@ For users who prefer PyCharm IDE setup, you can follow the traditional virtual e
 
 1. **Open the project in PyCharm**
 2. **Configure Python interpreter** (File > Settings > Project > Python Interpreter)
-3. **Create virtual environment** and install requirements.txt
+3. **Create the virtual environment** with `uv sync`
 4. **Run the FastAPI application** using uvicorn
 
 **Note:** The modern Makefile approach (Step 4) is recommended as it's simpler and more reliable.
