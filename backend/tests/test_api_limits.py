@@ -76,8 +76,6 @@ def test_removed_routes(client, method, path):
     "path, status_code",
     [
         (f"{RUN_MODEL}?levers=12", 400),
-        (f"{RUN_MODEL}?sector=nope", 400),
-        (f"/v1/lever-data/{LEVER_KEYS[0]}?sector=nope", 400),
         (f"/v1/lever-data/{LEVER_KEYS[0]}?country=nope", 400),
         ("/v1/datamatrix/nope", 404),
     ],
@@ -90,8 +88,24 @@ def test_bad_input_is_refused(client, no_model, empty_cache, path, status_code):
     assert not empty_cache._store
 
 
-def test_unknown_lever_has_no_data(client, no_model, empty_cache):
-    response = client.get("/v1/lever-data/lever_nope")
+def test_sector_of_another_profile_is_empty(client, no_model, empty_cache):
+    """The frontend shows the tabs of every profile, they must not get an error."""
+    response = client.get(f"{RUN_MODEL}?sector=nope")
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "success",
+        "sectors": [],
+        "kpis": {},
+        "data": {},
+    }
+    assert not empty_cache._store
+
+
+@pytest.mark.parametrize(
+    "path", ["lever_nope", f"{LEVER_KEYS[0]}?sector=nope"], ids=["lever", "sector"]
+)
+def test_unknown_lever_has_no_data(client, no_model, empty_cache, path):
+    response = client.get(f"/v1/lever-data/{path}")
     assert response.status_code == 200
     assert response.json()["status"] == "unavailable"
     assert not empty_cache._store

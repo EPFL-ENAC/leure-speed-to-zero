@@ -135,6 +135,8 @@ def _busy() -> JSONResponse:
 
 
 def _is_unknown_sector(sector: str | None) -> bool:
+    # Normal for some pages: the frontend shows the tabs of every profile, but
+    # the model only has the sectors of its own. These pages are just empty.
     return bool(sector) and sector not in SectorConfig.get_available_sector_names()
 
 
@@ -192,7 +194,9 @@ async def run_model_clean_structure(
     except ValueError as exc:
         return _error(400, str(exc))
     if _is_unknown_sector(sector):
-        return _error(400, "Unknown sector")
+        return JSONResponse(
+            {"status": "success", "sectors": [], "kpis": {}, "data": {}}
+        )
 
     try:
         # Write the levers again, so the same setting has only one cache entry
@@ -302,9 +306,7 @@ async def get_lever_data(
     country = country or current_region
     if country not in [current_region, *RegionConfig.get_available_regions()]:
         return _error(400, "Unknown country")
-    if _is_unknown_sector(sector):
-        return _error(400, "Unknown sector")
-    if lever_name not in LEVER_KEYS:
+    if _is_unknown_sector(sector) or lever_name not in LEVER_KEYS:
         return _lever_unavailable(lever_name)
 
     try:
