@@ -18,7 +18,6 @@ dependencies = [
     "pydantic-settings>=2.9.1",
     "fastapi-cache2[redis]>=0.2.2",
     "requests",
-    "deepl",
     "pyomo==6.9.5",
     "highspy>=1.12.0",
     "transition-compass-model==0.2.0",

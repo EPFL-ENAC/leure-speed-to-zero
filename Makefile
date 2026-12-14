@@ -199,7 +199,6 @@ up:
 	@echo "Containers started!"
 	@echo "Frontend available at https://lgb-trsc.localhost"
 	@echo "Backend API available at https://lgb-trsc.localhost/api"
-	@echo "Traefik dashboard available at http://localhost:8080"
 
 # Worktrees, tmux sessions and agents are managed by wtx (wtx.toml): `wtx go
 # <branch>`, `wtx land <branch>`, `wtx curl <family> [path]`. See CLAUDE.md.

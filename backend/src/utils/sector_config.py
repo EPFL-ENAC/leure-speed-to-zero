@@ -108,21 +108,3 @@ class SectorConfig:
         """
         cls._load_config()
         return list(cls._config_cache.keys())
-
-    @classmethod
-    def force_reload(cls) -> Dict:
-        """
-        Force reload the sector configuration from disk.
-
-        Returns:
-            Dictionary with reloaded configuration info
-        """
-        cls._config_loaded = False
-        cls._config_cache = {}
-        cls._load_config()
-
-        return {
-            "sectors_configured": len(cls._config_cache),
-            "available_sectors": cls.get_available_sector_names(),
-            "execution_order": cls.get_all_available_sectors(),
-        }

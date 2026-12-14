@@ -70,7 +70,7 @@ Vue Components → Pinia Store (leversStore) → modelService API client → Bac
 ### Backend Structure
 
 - `src/main.py` - FastAPI app entry point with Redis/in-memory cache fallback
-- `src/api/routes.py` - API endpoints (/v1/run-model, /v1/lever-data/{name}, etc.)
+- `src/api/routes.py` - API endpoints (/v1/run-model-clean-structure, /v1/lever-data/{name}, etc.)
 - `transition-compass-model` - Climate model, installed as a Python package (not in this repo)
 
 ### Regional Configuration
@@ -126,7 +126,7 @@ Model research is done in the separate [transition-compass-model](https://github
 ## API Endpoints
 
 - `GET /health` - Health check
-- `GET /v1/run-model?levers=...&sector=...&country=...` - Run climate model
+- `GET /v1/run-model-clean-structure?levers=...&sector=...` - Run climate model
 - `GET /v1/lever-data/{leverName}` - Get lever visualization data
 - `GET /v1/datamatrix/{name}` - Get raw datamatrix
 - `GET /docs` - Swagger UI

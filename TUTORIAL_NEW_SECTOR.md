@@ -126,9 +126,8 @@ if 'your-sector' in sectors:
 
 ## Debugging
 
-- **Check sector config**: `GET /api/debug-sectors`
-- **Reload config**: `POST /api/reload-config`
-- **Test specific sector**: `GET /api/v1/run-model?sector=your-sector`
+- **Reload config**: restart the backend after a change in `model_config.json`
+- **Test specific sector**: `GET /api/v1/run-model-clean-structure?sector=your-sector`. An empty `sectors` list means that the sector is not in `SECTORS_TO_RUN`
 
 ## Example: See Forestry
 

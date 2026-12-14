@@ -134,18 +134,20 @@ When a new version of `transition-compass-model` is tagged (e.g. `v1.2.3`), a Gi
 
 ## API
 
-| Endpoint                                              | Description              |
-| ----------------------------------------------------- | ------------------------ |
-| `GET /health`                                         | Health check             |
-| `GET /v1/run-model?levers=...&sector=...&country=...` | Run climate model        |
-| `GET /v1/lever-data/{leverName}`                      | Lever visualization data |
-| `GET /v1/datamatrix/{name}`                           | Raw datamatrix           |
-| `GET /docs`                                           | Swagger UI               |
+| Endpoint                                                  | Description              |
+| --------------------------------------------------------- | ------------------------ |
+| `GET /health`                                             | Health check             |
+| `GET /v1/run-model-clean-structure?levers=...&sector=...` | Run climate model        |
+| `GET /v1/lever-data/{leverName}?sector=...&country=...`   | Lever visualization data |
+| `GET /v1/datamatrix/{name}`                               | Raw datamatrix           |
+| `GET /docs`                                               | Swagger UI               |
+
+The API is public. The model runs one job at a time (`MODEL_MAX_RUNNING`) and up to 20 jobs wait (`MODEL_MAX_WAITING`). When the line is full, the answer is a 503 with `Retry-After`.
 
 ## Configuration
 
 **Region**: Edit `model_config.json` (available: Vaud, Switzerland, EU27)
-**Redis**: Optional caching — `docker compose up -d redis`
+**Redis**: Optional caching — `docker compose up -d redis`. Set `REDIS_PASSWORD` if your Redis needs a password. Without Redis, the backend keeps up to 32 MB of answers in memory (`MEMORY_CACHE_MAX_MB`).
 
 ## Docker
 
