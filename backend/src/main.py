@@ -6,13 +6,13 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi_cache import FastAPICache
-from fastapi_cache.backends.inmemory import InMemoryBackend
 from fastapi_cache.backends.redis import RedisBackend
 from pydantic import ValidationError
 from redis import asyncio as aioredis
 
 from src.api.routes import router
 from src.config.settings import settings
+from src.utils.cache_backend import BoundedInMemoryBackend
 from src.utils.region_config import RegionConfig
 
 
@@ -56,7 +56,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         # If Redis connection fails, fall back to in-memory cache
         logger.warning(f"⚠️  Redis connection failed: {str(e)}")
         logger.warning("🔄 Falling back to in-memory cache...")
-        FastAPICache.init(InMemoryBackend(), prefix=cache_prefix)
+        FastAPICache.init(
+            BoundedInMemoryBackend(settings.MEMORY_CACHE_MAX_MB * 1024 * 1024),
+            prefix=cache_prefix,
+        )
         logger.info("✅ CACHE BACKEND: In-memory cache initialized as fallback")
         logger.info(
             f"📊 Cache features: Non-persistent, single instance only, basic performance, region: {current_region}"

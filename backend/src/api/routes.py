@@ -6,11 +6,14 @@ import time
 from pathlib import Path
 
 import orjson
-from fastapi import APIRouter
-from fastapi.responses import ORJSONResponse
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
 
 from src.api.lever_keys import LEVER_DEFAULTS, LEVER_KEYS, parse_lever_string
-from src.utils.cache_decorator import conditional_cache
+from src.config.settings import settings
+from src.utils.cache_decorator import BytesCoder, conditional_cache
+from src.utils.job_limiter import JobLimiter, TooManyJobs
+from src.utils.json_body import dump_json, gzip_json, gzip_json_response
 from src.utils.model_package import (
     DATAMATRIX_DIR,
     filter_country_and_load_data_from_pickles,
@@ -26,9 +29,6 @@ from src.utils.transform_model import (
     transform_lever_data_for_echarts,
 )
 
-_DATAMATRIX_DIR = DATAMATRIX_DIR
-
-
 router = APIRouter()
 logger = logging.getLogger("uvicorn")
 
@@ -40,15 +40,6 @@ async def health_check() -> dict:
         "status": "healthy",
     }
 
-
-# For a production implementation, you might want to:
-
-# Add support for customizing parameters via query params or request body
-# Make the endpoint asynchronous if the model takes a long time to run
-# Add proper error handling and validation
-# Implement caching for frequent requests with the same parameters
-# The file path to lever_position.json assumes the current working directory
-# is the project root. You may need to adjust this path.
 
 years_setting = [
     1990,
@@ -111,151 +102,109 @@ async def app_config() -> dict:
     }
 
 
-def _bad_levers(exc: ValueError) -> ORJSONResponse:
-    return ORJSONResponse(
-        content={"status": "error", "message": str(exc)}, status_code=400
+# The model is slow and the site is public, so every model run and every pickle
+# read goes through here
+jobs = JobLimiter(settings.MODEL_MAX_RUNNING, settings.MODEL_MAX_WAITING)
+
+# Names the datamatrix endpoint can read
+DATAMATRIX_NAMES = {
+    "agriculture",
+    "ammonia",
+    "buildings",
+    "climate",
+    "district-heating",
+    "emissions",
+    "industry",
+    "landuse",
+    "lifestyles",
+    "minerals_new",
+    "minerals",
+    "oil-refinery",
+    "transport",
+}
+
+
+def _error(status_code: int, message: str) -> JSONResponse:
+    return JSONResponse({"status": "error", "message": message}, status_code)
+
+
+def _busy() -> JSONResponse:
+    response = _error(503, "The server is busy, try again in a few seconds")
+    response.headers["Retry-After"] = "5"
+    return response
+
+
+def _is_unknown_sector(sector: str | None) -> bool:
+    return bool(sector) and sector not in SectorConfig.get_available_sector_names()
+
+
+def _sectors_to_run(sector: str | None) -> list[str]:
+    """The sectors this one needs, or all of them when there is no sector."""
+    if sector:
+        return SectorConfig.get_sectors_for(sector)
+    return SectorConfig.get_all_available_sectors()
+
+
+def _run_model(levers: str, sector: str | None) -> bytes:
+    lever_setting = parse_lever_string(levers)
+    sectors_to_run = _sectors_to_run(sector)
+    logger.info(f"Running the model for '{sector or 'all'}': {sectors_to_run}")
+
+    start = time.perf_counter()
+    output, KPI = runner(lever_setting, years_setting, DM_input, sectors_to_run, logger)
+    run_end = time.perf_counter()
+
+    cleaned_output = transform_datamatrix_to_clean_structure(output)
+    sectors = list(cleaned_output)
+    data = dump_json(cleaned_output)
+    # A TCAF output takes more than 100 MB, free it before the next step
+    del output, cleaned_output
+    body = gzip_json(
+        {
+            "fingerprint_result": hashlib.md5(data).hexdigest()[:12],
+            "fingerprint_input": hashlib.md5(orjson.dumps(lever_setting)).hexdigest()[
+                :12
+            ],
+            "status": "success",
+            "sectors": sectors,
+            "kpis": KPI,
+            "data": orjson.Fragment(data),
+        }
     )
+    logger.info(
+        f"Model run: {(run_end - start) * 1000:.0f}ms, "
+        f"output: {(time.perf_counter() - run_end) * 1000:.0f}ms"
+    )
+    return body
 
 
-@router.get("/v1/run-model")
-async def run_model(levers: str | None = None, sector: str | None = None):
-    try:
-        lever_setting = parse_lever_string(levers)
-    except ValueError as exc:
-        return _bad_levers(exc)
-
-    try:
-        logger.info(f"Levers input: {str(lever_setting)}")
-
-        # Get sectors to run based on requested sector or all if not specified
-        if sector:
-            sectors_to_run = SectorConfig.get_sectors_for(sector)
-            logger.info(f"Running sectors for '{sector}': {sectors_to_run}")
-        else:
-            sectors_to_run = SectorConfig.get_all_available_sectors()
-            logger.info(f"Running all sectors: {sectors_to_run}")
-
-        start = time.perf_counter()
-        output, KPI = runner(
-            lever_setting,
-            years_setting,
-            DM_input,
-            sectors_to_run,
-            logger,
-        )
-        duration = (time.perf_counter() - start) * 1000  # ms
-
-        serializable_output = {k: serialize_model_output(v) for k, v in output.items()}
-        output_str = orjson.dumps(serializable_output)
-        fingerprint_result = hashlib.md5(output_str).hexdigest()[:12]
-        fingerprint_input = hashlib.md5(orjson.dumps(lever_setting)).hexdigest()[:12]
-        response = ORJSONResponse(
-            content={
-                "fingerprint_result": fingerprint_result,
-                "fingerprint_input": fingerprint_input,
-                "status": "success",
-                "kpis": KPI,
-                "sectors": list(serializable_output.keys()),
-                "data": serializable_output,
-            }
-        )
-        response.headers["Server-Timing"] = f"runmodel;dur={duration:.2f}"
-        return response
-    except Exception as e:
-        logger.error(f"Model execution failed: {str(e)}")
-        response = ORJSONResponse(
-            content={"status": "error", "message": f"Failed to run model: {str(e)}"},
-            status_code=500,
-        )
-        response.headers["Server-Timing"] = "runmodel;dur=0"
-        return response
+@conditional_cache(expire=600, coder=BytesCoder)
+async def _cached_model_run(levers: str, sector: str | None) -> bytes:
+    return await jobs.run(_run_model, levers, sector)
 
 
 @router.get("/v1/run-model-clean-structure")
-@conditional_cache(expire=600)
 async def run_model_clean_structure(
-    levers: str | None = None, sector: str | None = None
+    request: Request, levers: str | None = None, sector: str | None = None
 ):
     try:
         lever_setting = parse_lever_string(levers)
     except ValueError as exc:
-        return _bad_levers(exc)
+        return _error(400, str(exc))
+    if _is_unknown_sector(sector):
+        return _error(400, "Unknown sector")
 
     try:
-        # Get sectors to run based on requested sector or all if not specified
-        if sector:
-            sectors_to_run = SectorConfig.get_sectors_for(sector)
-            logger.info(f"Running sectors for '{sector}': {sectors_to_run}")
-        else:
-            sectors_to_run = SectorConfig.get_all_available_sectors()
-            logger.info(f"Running all sectors: {sectors_to_run}")
-
-        start = time.perf_counter()
-        logger.info("Starting model run...")
-        logger.info(f"Sectors: {sectors_to_run}")
-        output, KPI = runner(
-            lever_setting,
-            years_setting,
-            DM_input,
-            sectors_to_run,
-            logger,
+        # Write the levers again, so the same setting has only one cache entry
+        body = await _cached_model_run(
+            "".join(str(level) for level in lever_setting.values()), sector or None
         )
-        logger.info(
-            f"Model run completed in {(time.perf_counter() - start) * 1000:.2f}ms"
-        )
-        logger.info(f"KPI: {KPI}")
-
-        duration = (time.perf_counter() - start) * 1000  # ms
-
-        # Use the transformer utility
-        logger.info("Starting data transformation...")
-        transform_start = time.perf_counter()
-        cleaned_output = transform_datamatrix_to_clean_structure(output)
-        transform_duration = (time.perf_counter() - transform_start) * 1000
-        logger.info(f"Data transformation completed in {transform_duration:.2f}ms")
-
-        # Log information about the transformed output
-        if isinstance(cleaned_output, dict):
-            logger.info(f"Transformed output contains {len(cleaned_output)} sectors")
-        else:
-            logger.warning("Transformed output is not a dictionary")
-
-        json_parse_start = time.perf_counter()
-        # Generate fingerprints
-        output_str = orjson.dumps(cleaned_output)
-        fingerprint_result = hashlib.md5(output_str).hexdigest()[:12]
-        fingerprint_input = hashlib.md5(orjson.dumps(lever_setting)).hexdigest()[:12]
-
-        response = ORJSONResponse(
-            content={
-                "fingerprint_result": fingerprint_result,
-                "fingerprint_input": fingerprint_input,
-                "status": "success",
-                "sectors": (
-                    list(cleaned_output.keys())
-                    if isinstance(cleaned_output, dict)
-                    else []
-                ),
-                "kpis": KPI,
-                "data": cleaned_output,
-            }
-        )
-        response.headers["Server-Timing"] = f"runmodel;dur={duration:.2f}"
-        logger.info("Returning transformed data response")
-        logger.info(
-            f"JSON serialization completed in {(time.perf_counter() - json_parse_start) * 1000:.2f}ms"
-        )
-        return response
-    except Exception as e:
-        logger.error(
-            f"Model execution failed: {str(e)}", exc_info=True
-        )  # Include full traceback
-        response = ORJSONResponse(
-            content={"status": "error", "message": f"Failed to run model: {str(e)}"},
-            status_code=500,
-        )
-        response.headers["Server-Timing"] = "runmodel;dur=0"
-        return response
+    except TooManyJobs:
+        return _busy()
+    except Exception:
+        logger.exception("Model execution failed")
+        return _error(500, "Failed to run the model")
+    return gzip_json_response(request, body)
 
 
 @router.get("/v1/version")
@@ -273,114 +222,96 @@ async def get_version():
     return {"version": version}
 
 
+def _read_datamatrix(name: str) -> bytes:
+    with open(DATAMATRIX_DIR / f"{name}.pickle", "rb") as f:
+        data = pickle.load(f)
+    return gzip_json({"status": "success", "data": serialize_model_output(data)})
+
+
+@conditional_cache(expire=600, coder=BytesCoder)
+async def _cached_datamatrix(name: str) -> bytes:
+    return await jobs.run(_read_datamatrix, name)
+
+
 @router.get("/v1/datamatrix/{name}")
-async def get_datamatrix(name: str):
+async def get_datamatrix(request: Request, name: str):
     """Return the content of a single datamatrix pickle file as a JSON-serializable object."""
+    if name not in DATAMATRIX_NAMES:
+        return _error(404, "Unknown datamatrix")
 
     try:
-        allowed = [
-            "agriculture",
-            "ammonia",
-            "buildings",
-            "climate",
-            "district-heating",
-            "emissions",
-            "industry",
-            "landuse",
-            "lifestyles",
-            "minerals_new",
-            "minerals",
-            "oil-refinery",
-            "transport",
-        ]
-        if name not in allowed:
-            return ORJSONResponse(
-                content={"status": "error", "message": f"Unknown datamatrix: {name}"},
-                status_code=404,
-            )
-        file = _DATAMATRIX_DIR / f"{name}.pickle"
+        body = await _cached_datamatrix(name)
+    except TooManyJobs:
+        return _busy()
+    except Exception:
+        logger.exception(f"Could not read the datamatrix {name}")
+        return _error(500, "Failed to read the datamatrix")
+    return gzip_json_response(request, body)
 
-        with open(file, "rb") as f:
-            data = pickle.load(f)
-        result = serialize_model_output(data)
-        return ORJSONResponse(content={"status": "success", "data": result})
-    except Exception as e:
-        return ORJSONResponse(
-            content={"status": "error", "message": str(e)}, status_code=500
-        )
+
+def _read_lever_data(lever_name: str, sector: str | None, country: str) -> bytes:
+    modules_list = _sectors_to_run(sector)
+    logger.info(
+        f"Getting lever data for {lever_name}, sector: {sector or 'all'}, "
+        f"country: {country}"
+    )
+    DM_lever = get_lever_data_to_plot(
+        lever_name=lever_name, DM_input=load_model_input([country], modules_list)
+    )
+    return gzip_json(
+        {
+            "status": "success",
+            "lever_name": lever_name,
+            "country": country,
+            "sector": sector,
+            "modules": modules_list,
+            "data": serialize_model_output(transform_lever_data_for_echarts(DM_lever)),
+        }
+    )
+
+
+@conditional_cache(expire=600, coder=BytesCoder)
+async def _cached_lever_data(
+    lever_name: str, sector: str | None, country: str
+) -> bytes:
+    return await jobs.run(_read_lever_data, lever_name, sector, country)
+
+
+def _lever_unavailable(lever_name: str) -> JSONResponse:
+    # A lever the loaded model has no plottable data for is normal: the lever
+    # list comes from the model and not every lever is charted yet. Say so with
+    # a 200, a chart that cannot be drawn is not a server error.
+    return JSONResponse(
+        {
+            "status": "unavailable",
+            "lever_name": lever_name,
+            "message": "No data to plot for this lever",
+        }
+    )
 
 
 @router.get("/v1/lever-data/{lever_name}")
 async def get_lever_data(
+    request: Request,
     lever_name: str,
     sector: str | None = None,
     country: str | None = None,
 ):
     """Get lever data for plotting and visualization."""
+    current_region = RegionConfig.get_current_region()
+    country = country or current_region
+    if country not in [current_region, *RegionConfig.get_available_regions()]:
+        return _error(400, "Unknown country")
+    if _is_unknown_sector(sector):
+        return _error(400, "Unknown sector")
+    if lever_name not in LEVER_KEYS:
+        return _lever_unavailable(lever_name)
+
     try:
-        # Use provided country or default to current region
-        if country is None:
-            country = RegionConfig.get_current_region()
-
-        # Get modules list based on sector
-        if sector:
-            modules_list = SectorConfig.get_sectors_for(sector)
-            logger.info(
-                f"Getting lever data for lever: {lever_name}, "
-                f"sector: {sector}, modules: {modules_list}, country: {country}"
-            )
-        else:
-            # Default to all sectors if no sector specified
-            modules_list = SectorConfig.get_all_available_sectors()
-            logger.info(
-                f"Getting lever data for lever: {lever_name}, "
-                f"all sectors, country: {country}"
-            )
-
-        # Load data
-        start = time.perf_counter()
-        DM_input = load_model_input([country], modules_list)
-        load_duration = (time.perf_counter() - start) * 1000
-
-        # Get lever data
-        start = time.perf_counter()
-        DM_lever = get_lever_data_to_plot(lever_name=lever_name, DM_input=DM_input)
-        lever_duration = (time.perf_counter() - start) * 1000
-        # Log detailed information about the lever data
-        logger.info(f"DM_lever structure: {type(DM_lever)}")
-        logger.info(
-            f"DM_lever keys: {list(DM_lever.keys()) if hasattr(DM_lever, 'keys') else 'Not a dict'}"
-        )
-
-        serializable_lever_data = serialize_model_output(
-            transform_lever_data_for_echarts(DM_lever)
-        )
-
-        response = ORJSONResponse(
-            content={
-                "status": "success",
-                "lever_name": lever_name,
-                "country": country,
-                "sector": sector,
-                "modules": modules_list,
-                "data": serializable_lever_data,
-            }
-        )
-
-        response.headers["Server-Timing"] = (
-            f"load;dur={load_duration:.2f}, lever;dur={lever_duration:.2f}"
-        )
-        return response
-
+        body = await _cached_lever_data(lever_name, sector or None, country)
+    except TooManyJobs:
+        return _busy()
     except Exception as e:
-        # A lever the loaded model has no plottable data for is normal: the
-        # lever list comes from the model and not every lever is charted yet.
-        # Say so with a 200, a chart that cannot be drawn is not a server error.
-        logger.warning(f"No lever data for {lever_name}: {str(e)}")
-        return ORJSONResponse(
-            content={
-                "status": "unavailable",
-                "lever_name": lever_name,
-                "message": f"No data to plot for this lever: {str(e)}",
-            },
-        )
+        logger.warning(f"No lever data for {lever_name}: {e}")
+        return _lever_unavailable(lever_name)
+    return gzip_json_response(request, body)

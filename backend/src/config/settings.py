@@ -10,6 +10,13 @@ class Settings(BaseSettings):
     REDIS_PORT: int = int(os.getenv("REDIS_PORT", 6379))
     # Default to True for production safety, explicitly disabled via Makefile in dev
     ENABLE_CACHE: bool = os.getenv("ENABLE_CACHE", "true").lower() == "true"
+    # Size limit of the in-memory cache, used when Redis is down
+    MEMORY_CACHE_MAX_MB: int = 32
+    # Model jobs running at the same time. One TCAF run needs about 200 MB and
+    # the pod has 512 MB, so more than one needs a bigger pod.
+    MODEL_MAX_RUNNING: int = 1
+    # Model jobs that can wait for their turn, the next ones get a 503
+    MODEL_MAX_WAITING: int = 20
 
 
 settings = Settings()

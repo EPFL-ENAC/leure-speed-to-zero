@@ -42,6 +42,9 @@ COPY . .
 # Set the path to include the virtual environment's binaries
 ENV PATH="/app/.venv/bin:$PATH"
 
+# Give more freed memory back after a model run: a TCAF run takes about 200 MB
+ENV MALLOC_ARENA_MAX=2
+
 EXPOSE 8081
 
 # Run the application using uv run
