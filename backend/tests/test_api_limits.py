@@ -12,12 +12,13 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from fastapi_cache import FastAPICache
+from pydantic import SecretStr
 
 from src.api import routes
 from src.api.lever_keys import LEVER_KEYS
 from src.config.settings import settings
 from src.main import app
-from src.utils.cache_backend import BoundedInMemoryBackend
+from src.utils.cache_backend import BoundedInMemoryBackend, create_redis_client
 from src.utils.job_limiter import JobLimiter, TooManyJobs
 from src.utils.json_body import gzip_json
 
@@ -202,3 +203,14 @@ def test_memory_cache_has_a_size_limit():
         assert list(backend._store) == ["key8", "key10"]
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    "password, sent", [(None, None), ("", None), ("p@ss/word#1", "p@ss/word#1")]
+)
+def test_redis_password(monkeypatch, password, sent):
+    secret = None if password is None else SecretStr(password)
+    monkeypatch.setattr(settings, "REDIS_PASSWORD", secret)
+    options = create_redis_client().connection_pool.connection_kwargs
+    assert options["password"] == sent
+    assert "p@ss" not in repr(settings)

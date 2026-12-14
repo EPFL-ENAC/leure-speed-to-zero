@@ -8,11 +8,10 @@ from fastapi.responses import JSONResponse
 from fastapi_cache import FastAPICache
 from fastapi_cache.backends.redis import RedisBackend
 from pydantic import ValidationError
-from redis import asyncio as aioredis
 
 from src.api.routes import router
 from src.config.settings import settings
-from src.utils.cache_backend import BoundedInMemoryBackend
+from src.utils.cache_backend import BoundedInMemoryBackend, create_redis_client
 from src.utils.region_config import RegionConfig
 
 
@@ -40,9 +39,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         logger.info(
             f"🔗 Attempting to connect to Redis at {settings.REDIS_HOST}:{settings.REDIS_PORT}"
         )
-        redis = aioredis.from_url(
-            f"redis://{settings.REDIS_HOST}:{settings.REDIS_PORT}"
-        )
+        redis = create_redis_client()
         # Test the connection
         await redis.ping()
         FastAPICache.init(RedisBackend(redis), prefix=cache_prefix)

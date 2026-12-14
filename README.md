@@ -147,7 +147,7 @@ The API is public. The model runs one job at a time (`MODEL_MAX_RUNNING`) and up
 ## Configuration
 
 **Region**: Edit `model_config.json` (available: Vaud, Switzerland, EU27)
-**Redis**: Optional caching — `docker compose up -d redis`. Without Redis, the backend keeps up to 32 MB of answers in memory (`MEMORY_CACHE_MAX_MB`).
+**Redis**: Optional caching — `docker compose up -d redis`. Set `REDIS_PASSWORD` if your Redis needs a password. Without Redis, the backend keeps up to 32 MB of answers in memory (`MEMORY_CACHE_MAX_MB`).
 
 ## Docker
 

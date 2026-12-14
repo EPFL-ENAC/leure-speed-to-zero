@@ -1,8 +1,21 @@
-"""Memory cache of this process, used when Redis is down."""
+"""The two places the cache can live: Redis, or the memory of this process."""
 
 from asyncio import Lock
 
 from fastapi_cache.backends.inmemory import InMemoryBackend, Value
+from redis import asyncio as aioredis
+
+from src.config.settings import settings
+
+
+def create_redis_client() -> aioredis.Redis:
+    """Redis client for the configured host, with the password if there is one."""
+    password = settings.REDIS_PASSWORD
+    return aioredis.Redis(
+        host=settings.REDIS_HOST,
+        port=settings.REDIS_PORT,
+        password=password.get_secret_value() if password else None,
+    )
 
 
 class BoundedInMemoryBackend(InMemoryBackend):
