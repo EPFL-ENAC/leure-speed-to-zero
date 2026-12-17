@@ -1,5 +1,6 @@
 {
   "MODEL_PRIMARY_REGION": "Schwyz",
+  "YEARS_SETTING": [1990, 2025, 2030, 2050, 5],
   "SECTORS": ["overall", "buildings", "transport", "aviation", "energy", "agriculture"],
   "SECTORS_TO_RUN": {
     "climate": ["climate"],
@@ -18,14 +19,8 @@
       "LOGO": "tcaf-logo.svg",
       "MODEL_PRIMARY_REGION": "Switzerland",
       "AVAILABLE_REGIONS": ["Switzerland"],
-      "SECTORS": [
-        "dietary-habits",
-        "true-cost",
-        "pathway-comparison",
-        "agriculture",
-        "production",
-        "population"
-      ],
+      "YEARS_SETTING": [1990, 2023, 2025, 2050, 5],
+      "SECTORS": ["dietary-habits", "true-cost", "pathway-comparison", "production", "population"],
       "SECTORS_TO_RUN": {
         "dietary-habits": [
           "population",
@@ -45,7 +40,6 @@
           "land-use",
           "TCAF"
         ],
-        "agriculture": ["population", "agriculture"],
         "population": ["population"],
         "production": [
           "population",

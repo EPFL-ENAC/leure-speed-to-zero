@@ -50,13 +50,8 @@ async def health_check() -> dict:
 # The file path to lever_position.json assumes the current working directory
 # is the project root. You may need to adjust this path.
 
-years_setting = [
-    1990,
-    2025,
-    2030,
-    2050,
-    5,
-]  # [start_year, current_year, future_year, end_year, step]
+# [start_year, current_year, future_year, end_year, step]: each model needs its own
+years_setting = profile_value("YEARS_SETTING")
 country_list = [RegionConfig.get_current_region()]
 
 # Get all possible sectors for data loading (use the most complete sector's dependencies)
@@ -108,6 +103,8 @@ async def app_config() -> dict:
         "sectors": profile_value("SECTORS", []),
         "lever_keys": LEVER_KEYS,
         "lever_defaults": LEVER_DEFAULTS,
+        "current_year": years_setting[1],
+        "future_year": years_setting[2],
     }
 
 

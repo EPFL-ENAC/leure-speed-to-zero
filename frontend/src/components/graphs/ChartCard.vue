@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { getCurrentRegion } from 'src/utils/region';
+import { getCurrentRegion, getCurrentYear, getFutureYear } from 'src/utils/region';
 import { computed, ref } from 'vue';
 import { use } from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
@@ -361,13 +361,13 @@ const chartOption = computed(() => {
           xAxis: new Date(1990, 0, 1).getTime(), // January 1st, 1990
         },
         {
-          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
+          xAxis: new Date(getCurrentYear(), 0, 1).getTime(), // last observed year of the model
         },
       ],
       [
         {
           name: t('forecast'),
-          xAxis: new Date(2026, 0, 1).getTime(), // January 1st, 2026
+          xAxis: new Date(getCurrentYear(), 0, 1).getTime(),
         },
         {
           xAxis: new Date(maxYear, 11, 31).getTime(), // December 31st of max year
@@ -376,7 +376,7 @@ const chartOption = computed(() => {
     ],
   };
 
-  // Create mark area configuration for the transition period (2025-2030)
+  // Transition period: from the last observed year to the first scenario year
   const transitionMarkArea = {
     silent: true,
     itemStyle: {
@@ -389,10 +389,10 @@ const chartOption = computed(() => {
     data: [
       [
         {
-          xAxis: new Date(2025, 0, 1).getTime(),
+          xAxis: new Date(getCurrentYear(), 0, 1).getTime(),
         },
         {
-          xAxis: new Date(2030, 0, 1).getTime(),
+          xAxis: new Date(getFutureYear(), 0, 1).getTime(),
         },
       ],
     ],

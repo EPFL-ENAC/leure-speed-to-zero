@@ -14,6 +14,9 @@ interface AppConfig {
   lever_keys: string[];
   // Default level of each lever, from the model.
   lever_defaults: Record<string, number>;
+  // Last observed year and first scenario year of the model.
+  current_year: number;
+  future_year: number;
 }
 
 // Default configuration (fallback)
@@ -26,6 +29,8 @@ const DEFAULT_CONFIG: AppConfig = {
   sectors: [],
   lever_keys: [],
   lever_defaults: {},
+  current_year: 2025,
+  future_year: 2030,
 };
 
 // Reactive state for the app configuration
@@ -51,6 +56,8 @@ export async function loadRegionConfig(): Promise<void> {
         sectors: response.data.sectors ?? [],
         lever_keys: response.data.lever_keys ?? [],
         lever_defaults: response.data.lever_defaults ?? {},
+        current_year: response.data.current_year ?? DEFAULT_CONFIG.current_year,
+        future_year: response.data.future_year ?? DEFAULT_CONFIG.future_year,
       };
       isLoaded.value = true;
       if (appConfig.value.title) {
@@ -75,6 +82,8 @@ export const isRegionConfigLoaded = () => isLoaded.value;
 
 // Profile helpers. An empty sector list means "no profile", show everything.
 export const getProfile = (): string => appConfig.value.profile;
+export const getCurrentYear = (): number => appConfig.value.current_year;
+export const getFutureYear = (): number => appConfig.value.future_year;
 export const getProfileTitle = (): string | null => appConfig.value.title;
 export const getProfileLogo = (): string | null => appConfig.value.logo;
 export const getProfileSectors = (): string[] => appConfig.value.sectors;
