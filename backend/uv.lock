@@ -4,10 +4,10 @@ requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
-    "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy'",
-    "python_full_version < '3.13' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy'",
     "python_full_version == '3.13.*' and platform_python_implementation == 'PyPy'",
+    "python_full_version < '3.13' and platform_python_implementation != 'PyPy'",
     "python_full_version < '3.13' and platform_python_implementation == 'PyPy'",
 ]
 
@@ -1538,7 +1538,7 @@ requires-dist = [
     { name = "requests" },
     { name = "scipy", specifier = "==1.15.3" },
     { name = "tcaf-model", specifier = "==1.0.0" },
-    { name = "transition-compass-model", specifier = "==0.2.0" },
+    { name = "transition-compass-model", specifier = "==0.4.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -2720,13 +2720,12 @@ wheels = [
 
 [[package]]
 name = "transition-compass-model"
-version = "0.2.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "amplpy" },
     { name = "amply" },
     { name = "datamatrix" },
-    { name = "deepl" },
     { name = "eurostat" },
     { name = "faostat" },
     { name = "highspy" },
@@ -2744,9 +2743,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/54/65/d0876ac5a6d10cac0deeed0bcee4519459995e62b79d4dcdab28b6877add/transition_compass_model-0.2.0.tar.gz", hash = "sha256:dcf5575f7975abb7d069c426b9b244067c68add4040a34dd0794db420636cf8a", size = 5011605, upload-time = "2026-09-24T09:16:37.371Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/50/e1/e8f3dc9872b1967ce28b95bbac17ccd73c03cc9d24706273741e3107349a/transition_compass_model-0.4.0.tar.gz", hash = "sha256:9a402fd616f2a5ef8e17ef5b6ec47029eaa3cb11c2b74d0e66ae31e7d938e597", size = 14100471, upload-time = "2026-12-17T12:40:39.057Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/33/7ca69fda2f24b70bc6247a448ca90082dc51833d3194ce0fe7c3b3d2e9f9/transition_compass_model-0.2.0-py3-none-any.whl", hash = "sha256:ae078fadead8809fa573e1272cc09381812c71c50fef9e81f5ce381c2a8c1b83", size = 5221764, upload-time = "2026-09-24T09:16:34.748Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/1a/b4eaa24ca612a6d0877048643db73797c22c22e9c6b94a8a84ea84cf937f/transition_compass_model-0.4.0-py3-none-any.whl", hash = "sha256:1ed3d6b81a2032a2d2cb6ea769f87b5056752aeeec537b7945004b47bd18f3bb", size = 14418503, upload-time = "2026-12-17T12:40:36.833Z" },
 ]
 
 [[package]]
