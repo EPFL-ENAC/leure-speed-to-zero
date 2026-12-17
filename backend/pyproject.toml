@@ -20,7 +20,7 @@ dependencies = [
     "requests",
     "pyomo==6.9.5",
     "highspy>=1.12.0",
-    "transition-compass-model==0.2.0",
+    "transition-compass-model==0.4.0",
     "tcaf-model==1.0.0",
 ]
 
